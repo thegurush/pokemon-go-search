@@ -1,0 +1,5954 @@
+[
+  {
+    "key": "venusaur_mega",
+    "species": 3,
+    "name": "Venusaur (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "venusaur_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10033.png",
+    "search": {
+      "terms": [
+        "3",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "grass",
+      "poison"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "charizard_mega_x",
+    "species": 6,
+    "name": "Charizard (Mega X)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "charizard_mega_x",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10034.png",
+    "search": {
+      "terms": [
+        "6",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "fire",
+      "dragon"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "charizard_mega_y",
+    "species": 6,
+    "name": "Charizard (Mega Y)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "charizard_mega_y",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10035.png",
+    "search": {
+      "terms": [
+        "6",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "MegaY",
+    "sourceTypes": [
+      "fire",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "blastoise_mega",
+    "species": 9,
+    "name": "Blastoise (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "blastoise_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10036.png",
+    "search": {
+      "terms": [
+        "9",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "water",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "beedrill_mega",
+    "species": 15,
+    "name": "Beedrill (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "beedrill_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10090.png",
+    "search": {
+      "terms": [
+        "15",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "bug",
+      "poison"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "pidgeot_mega",
+    "species": 18,
+    "name": "Pidgeot (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "pidgeot_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10073.png",
+    "search": {
+      "terms": [
+        "18",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "normal",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "rattata_alolan",
+    "species": 19,
+    "name": "Rattata (Alolan)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "rattata_alolan",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10091.png",
+    "search": {
+      "terms": [
+        "19",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Alola",
+    "sourceTypes": [
+      "dark",
+      "normal"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "raticate_alolan",
+    "species": 20,
+    "name": "Raticate (Alolan)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "raticate_alolan",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10092.png",
+    "search": {
+      "terms": [
+        "20",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Alola",
+    "sourceTypes": [
+      "dark",
+      "normal"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "pikachu_flying",
+    "species": 25,
+    "name": "Pikachu (Flying)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "pikachu_flying",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png",
+    "search": {
+      "terms": [
+        "25",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Flying_01",
+    "sourceTypes": [
+      "electric",
+      "none"
+    ],
+    "reviewed": false,
+    "spriteFallback": {
+      "reason": "No corresponding asset in the inspected PokeAPI form metadata; use base species art without changing the ranked name.",
+      "representedSpecies": 25
+    }
+  },
+  {
+    "key": "pikachu_horizons",
+    "species": 25,
+    "name": "Pikachu (Horizons)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "pikachu_horizons",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png",
+    "search": {
+      "terms": [
+        "25",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Horizons",
+    "sourceTypes": [
+      "electric",
+      "none"
+    ],
+    "reviewed": false,
+    "spriteFallback": {
+      "reason": "No corresponding asset in the inspected PokeAPI form metadata; use base species art without changing the ranked name.",
+      "representedSpecies": 25
+    }
+  },
+  {
+    "key": "pikachu_pop_star",
+    "species": 25,
+    "name": "Pikachu (Pop Star)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "pikachu_pop_star",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10082.png",
+    "search": {
+      "terms": [
+        "25",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Pop_star",
+    "sourceTypes": [
+      "electric",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "pikachu_rock_star",
+    "species": 25,
+    "name": "Pikachu (Rock Star)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "pikachu_rock_star",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10080.png",
+    "search": {
+      "terms": [
+        "25",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Rock_star",
+    "sourceTypes": [
+      "electric",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "pikachu_libre",
+    "species": 25,
+    "name": "Pikachu (Libre)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "pikachu_libre",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10084.png",
+    "search": {
+      "terms": [
+        "25",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Vs_2019",
+    "sourceTypes": [
+      "electric",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "raichu_alolan",
+    "species": 26,
+    "name": "Raichu (Alolan)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "raichu_alolan",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10100.png",
+    "search": {
+      "terms": [
+        "26",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Alola",
+    "sourceTypes": [
+      "electric",
+      "psychic"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "raichu_mega_x",
+    "species": 26,
+    "name": "Raichu (Mega X)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "raichu_mega_x",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10304.png",
+    "search": {
+      "terms": [
+        "26",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "electric",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "raichu_mega_y",
+    "species": 26,
+    "name": "Raichu (Mega Y)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "raichu_mega_y",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10305.png",
+    "search": {
+      "terms": [
+        "26",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "MegaY",
+    "sourceTypes": [
+      "electric",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "sandshrew_alolan",
+    "species": 27,
+    "name": "Sandshrew (Alolan)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "sandshrew_alolan",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10101.png",
+    "search": {
+      "terms": [
+        "27",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Alola",
+    "sourceTypes": [
+      "ice",
+      "steel"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "sandslash_alolan",
+    "species": 28,
+    "name": "Sandslash (Alolan)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "sandslash_alolan",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10102.png",
+    "search": {
+      "terms": [
+        "28",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Alola",
+    "sourceTypes": [
+      "ice",
+      "steel"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "vulpix_alolan",
+    "species": 37,
+    "name": "Vulpix (Alolan)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "vulpix_alolan",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10103.png",
+    "search": {
+      "terms": [
+        "37",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Alola",
+    "sourceTypes": [
+      "ice",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "ninetales_alolan",
+    "species": 38,
+    "name": "Ninetales (Alolan)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "ninetales_alolan",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10104.png",
+    "search": {
+      "terms": [
+        "38",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Alola",
+    "sourceTypes": [
+      "ice",
+      "fairy"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "diglett_alolan",
+    "species": 50,
+    "name": "Diglett (Alolan)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "diglett_alolan",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10105.png",
+    "search": {
+      "terms": [
+        "50",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Alola",
+    "sourceTypes": [
+      "ground",
+      "steel"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "dugtrio_alolan",
+    "species": 51,
+    "name": "Dugtrio (Alolan)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "dugtrio_alolan",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10106.png",
+    "search": {
+      "terms": [
+        "51",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Alola",
+    "sourceTypes": [
+      "ground",
+      "steel"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "meowth_alolan",
+    "species": 52,
+    "name": "Meowth (Alolan)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "meowth_alolan",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10107.png",
+    "search": {
+      "terms": [
+        "52",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Alola",
+    "sourceTypes": [
+      "dark",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "meowth_galarian",
+    "species": 52,
+    "name": "Meowth (Galarian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "meowth_galarian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10161.png",
+    "search": {
+      "terms": [
+        "52",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Galarian",
+    "sourceTypes": [
+      "steel",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "persian_alolan",
+    "species": 53,
+    "name": "Persian (Alolan)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "persian_alolan",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10108.png",
+    "search": {
+      "terms": [
+        "53",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Alola",
+    "sourceTypes": [
+      "dark",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "growlithe_hisuian",
+    "species": 58,
+    "name": "Growlithe (Hisuian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "growlithe_hisuian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10229.png",
+    "search": {
+      "terms": [
+        "58",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Hisuian",
+    "sourceTypes": [
+      "fire",
+      "rock"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "arcanine_hisuian",
+    "species": 59,
+    "name": "Arcanine (Hisuian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "arcanine_hisuian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10230.png",
+    "search": {
+      "terms": [
+        "59",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Hisuian",
+    "sourceTypes": [
+      "fire",
+      "rock"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "alakazam_mega",
+    "species": 65,
+    "name": "Alakazam (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "alakazam_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10037.png",
+    "search": {
+      "terms": [
+        "65",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "psychic",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "victreebel_mega",
+    "species": 71,
+    "name": "Victreebel (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "victreebel_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10279.png",
+    "search": {
+      "terms": [
+        "71",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "grass",
+      "poison"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "geodude_alolan",
+    "species": 74,
+    "name": "Geodude (Alolan)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "geodude_alolan",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10109.png",
+    "search": {
+      "terms": [
+        "74",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Alola",
+    "sourceTypes": [
+      "rock",
+      "electric"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "graveler_alolan",
+    "species": 75,
+    "name": "Graveler (Alolan)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "graveler_alolan",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10110.png",
+    "search": {
+      "terms": [
+        "75",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Alola",
+    "sourceTypes": [
+      "rock",
+      "electric"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "golem_alolan",
+    "species": 76,
+    "name": "Golem (Alolan)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "golem_alolan",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10111.png",
+    "search": {
+      "terms": [
+        "76",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Alola",
+    "sourceTypes": [
+      "rock",
+      "electric"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "ponyta_galarian",
+    "species": 77,
+    "name": "Ponyta (Galarian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "ponyta_galarian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10162.png",
+    "search": {
+      "terms": [
+        "77",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Galarian",
+    "sourceTypes": [
+      "psychic",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "rapidash_galarian",
+    "species": 78,
+    "name": "Rapidash (Galarian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "rapidash_galarian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10163.png",
+    "search": {
+      "terms": [
+        "78",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Galarian",
+    "sourceTypes": [
+      "psychic",
+      "fairy"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "slowpoke_galarian",
+    "species": 79,
+    "name": "Slowpoke (Galarian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "slowpoke_galarian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10164.png",
+    "search": {
+      "terms": [
+        "79",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Galarian",
+    "sourceTypes": [
+      "psychic",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "slowbro_galarian",
+    "species": 80,
+    "name": "Slowbro (Galarian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "slowbro_galarian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10165.png",
+    "search": {
+      "terms": [
+        "80",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Galarian",
+    "sourceTypes": [
+      "poison",
+      "psychic"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "slowbro_mega",
+    "species": 80,
+    "name": "Slowbro (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "slowbro_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10071.png",
+    "search": {
+      "terms": [
+        "80",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "water",
+      "psychic"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "farfetchd_galarian",
+    "species": 83,
+    "name": "Farfetch'd (Galarian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "farfetchd_galarian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10166.png",
+    "search": {
+      "terms": [
+        "83",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Galarian",
+    "sourceTypes": [
+      "fighting",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "grimer_alolan",
+    "species": 88,
+    "name": "Grimer (Alolan)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "grimer_alolan",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10112.png",
+    "search": {
+      "terms": [
+        "88",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Alola",
+    "sourceTypes": [
+      "poison",
+      "dark"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "muk_alolan",
+    "species": 89,
+    "name": "Muk (Alolan)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "muk_alolan",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10113.png",
+    "search": {
+      "terms": [
+        "89",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Alola",
+    "sourceTypes": [
+      "poison",
+      "dark"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "gengar_mega",
+    "species": 94,
+    "name": "Gengar (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "gengar_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10038.png",
+    "search": {
+      "terms": [
+        "94",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "ghost",
+      "poison"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "voltorb_hisuian",
+    "species": 100,
+    "name": "Voltorb (Hisuian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "voltorb_hisuian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10231.png",
+    "search": {
+      "terms": [
+        "100",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Hisuian",
+    "sourceTypes": [
+      "grass",
+      "electric"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "electrode_hisuian",
+    "species": 101,
+    "name": "Electrode (Hisuian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "electrode_hisuian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10232.png",
+    "search": {
+      "terms": [
+        "101",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Hisuian",
+    "sourceTypes": [
+      "electric",
+      "grass"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "exeggutor_alolan",
+    "species": 103,
+    "name": "Exeggutor (Alolan)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "exeggutor_alolan",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10114.png",
+    "search": {
+      "terms": [
+        "103",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Alola",
+    "sourceTypes": [
+      "grass",
+      "dragon"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "marowak_alolan",
+    "species": 105,
+    "name": "Marowak (Alolan)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "marowak_alolan",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10115.png",
+    "search": {
+      "terms": [
+        "105",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Alola",
+    "sourceTypes": [
+      "fire",
+      "ghost"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "weezing_galarian",
+    "species": 110,
+    "name": "Weezing (Galarian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "weezing_galarian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10167.png",
+    "search": {
+      "terms": [
+        "110",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Galarian",
+    "sourceTypes": [
+      "poison",
+      "fairy"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "kangaskhan_mega",
+    "species": 115,
+    "name": "Kangaskhan (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "kangaskhan_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10039.png",
+    "search": {
+      "terms": [
+        "115",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "normal",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "starmie_mega",
+    "species": 121,
+    "name": "Starmie (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "starmie_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10280.png",
+    "search": {
+      "terms": [
+        "121",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "water",
+      "psychic"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "mr_mime_galarian",
+    "species": 122,
+    "name": "Mr. Mime (Galarian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "mr_mime_galarian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10168.png",
+    "search": {
+      "terms": [
+        "122",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Galarian",
+    "sourceTypes": [
+      "ice",
+      "psychic"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "pinsir_mega",
+    "species": 127,
+    "name": "Pinsir (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "pinsir_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10040.png",
+    "search": {
+      "terms": [
+        "127",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "bug",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "tauros_combat",
+    "species": 128,
+    "name": "Tauros (Combat)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "tauros_combat",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10250.png",
+    "search": {
+      "terms": [
+        "128",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Paldea_combat",
+    "sourceTypes": [
+      "fighting",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "tauros_aqua",
+    "species": 128,
+    "name": "Tauros (Aqua)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "tauros_aqua",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10252.png",
+    "search": {
+      "terms": [
+        "128",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Paldea_aqua",
+    "sourceTypes": [
+      "fighting",
+      "water"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "tauros_blaze",
+    "species": 128,
+    "name": "Tauros (Blaze)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "tauros_blaze",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10251.png",
+    "search": {
+      "terms": [
+        "128",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Paldea_blaze",
+    "sourceTypes": [
+      "fighting",
+      "fire"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "gyarados_mega",
+    "species": 130,
+    "name": "Gyarados (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "gyarados_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10041.png",
+    "search": {
+      "terms": [
+        "130",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "water",
+      "dark"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "aerodactyl_mega",
+    "species": 142,
+    "name": "Aerodactyl (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "aerodactyl_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10042.png",
+    "search": {
+      "terms": [
+        "142",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "rock",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "articuno_galarian",
+    "species": 144,
+    "name": "Articuno (Galarian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "articuno_galarian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10169.png",
+    "search": {
+      "terms": [
+        "144",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Galarian",
+    "sourceTypes": [
+      "psychic",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "zapdos_galarian",
+    "species": 145,
+    "name": "Zapdos (Galarian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "zapdos_galarian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10170.png",
+    "search": {
+      "terms": [
+        "145",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Galarian",
+    "sourceTypes": [
+      "fighting",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "moltres_galarian",
+    "species": 146,
+    "name": "Moltres (Galarian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "moltres_galarian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10171.png",
+    "search": {
+      "terms": [
+        "146",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Galarian",
+    "sourceTypes": [
+      "dark",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "dragonite_mega",
+    "species": 149,
+    "name": "Dragonite (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "dragonite_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10281.png",
+    "search": {
+      "terms": [
+        "149",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "dragon",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "mewtwo_mega_x",
+    "species": 150,
+    "name": "Mewtwo (Mega X)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "mewtwo_mega_x",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10043.png",
+    "search": {
+      "terms": [
+        "150",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "psychic",
+      "fighting"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "mewtwo_mega_y",
+    "species": 150,
+    "name": "Mewtwo (Mega Y)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "mewtwo_mega_y",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10044.png",
+    "search": {
+      "terms": [
+        "150",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "MegaY",
+    "sourceTypes": [
+      "psychic",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "mewtwo_armored",
+    "species": 150,
+    "name": "Mewtwo (Armored)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "mewtwo_armored",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/150.png",
+    "search": {
+      "terms": [
+        "150",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "A",
+    "sourceTypes": [
+      "psychic",
+      "none"
+    ],
+    "reviewed": false,
+    "spriteFallback": {
+      "reason": "No corresponding asset in the inspected PokeAPI form metadata; use base species art without changing the ranked name.",
+      "representedSpecies": 150
+    }
+  },
+  {
+    "key": "typhlosion_hisuian",
+    "species": 157,
+    "name": "Typhlosion (Hisuian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "typhlosion_hisuian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10233.png",
+    "search": {
+      "terms": [
+        "157",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Hisuian",
+    "sourceTypes": [
+      "fire",
+      "ghost"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "ampharos_mega",
+    "species": 181,
+    "name": "Ampharos (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "ampharos_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10045.png",
+    "search": {
+      "terms": [
+        "181",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "electric",
+      "dragon"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "wooper_paldean",
+    "species": 194,
+    "name": "Wooper (Paldean)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "wooper_paldean",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10253.png",
+    "search": {
+      "terms": [
+        "194",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Paldea",
+    "sourceTypes": [
+      "poison",
+      "ground"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "slowking_galarian",
+    "species": 199,
+    "name": "Slowking (Galarian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "slowking_galarian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10172.png",
+    "search": {
+      "terms": [
+        "199",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Galarian",
+    "sourceTypes": [
+      "poison",
+      "psychic"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "steelix_mega",
+    "species": 208,
+    "name": "Steelix (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "steelix_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10072.png",
+    "search": {
+      "terms": [
+        "208",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "steel",
+      "ground"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "qwilfish_hisuian",
+    "species": 211,
+    "name": "Qwilfish (Hisuian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "qwilfish_hisuian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10234.png",
+    "search": {
+      "terms": [
+        "211",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Hisuian",
+    "sourceTypes": [
+      "dark",
+      "poison"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "scizor_mega",
+    "species": 212,
+    "name": "Scizor (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "scizor_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10046.png",
+    "search": {
+      "terms": [
+        "212",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "bug",
+      "steel"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "heracross_mega",
+    "species": 214,
+    "name": "Heracross (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "heracross_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10047.png",
+    "search": {
+      "terms": [
+        "214",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "bug",
+      "fighting"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "sneasel_hisuian",
+    "species": 215,
+    "name": "Sneasel (Hisuian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "sneasel_hisuian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10235.png",
+    "search": {
+      "terms": [
+        "215",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Hisuian",
+    "sourceTypes": [
+      "fighting",
+      "poison"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "corsola_galarian",
+    "species": 222,
+    "name": "Corsola (Galarian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "corsola_galarian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10173.png",
+    "search": {
+      "terms": [
+        "222",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Galarian",
+    "sourceTypes": [
+      "ghost",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "skarmory_mega",
+    "species": 227,
+    "name": "Skarmory (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "skarmory_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10284.png",
+    "search": {
+      "terms": [
+        "227",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "steel",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "houndoom_mega",
+    "species": 229,
+    "name": "Houndoom (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "houndoom_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10048.png",
+    "search": {
+      "terms": [
+        "229",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "dark",
+      "fire"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "tyranitar_mega",
+    "species": 248,
+    "name": "Tyranitar (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "tyranitar_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10049.png",
+    "search": {
+      "terms": [
+        "248",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "rock",
+      "dark"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "sceptile_mega",
+    "species": 254,
+    "name": "Sceptile (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "sceptile_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10065.png",
+    "search": {
+      "terms": [
+        "254",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "grass",
+      "dragon"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "blaziken_mega",
+    "species": 257,
+    "name": "Blaziken (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "blaziken_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10050.png",
+    "search": {
+      "terms": [
+        "257",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "fire",
+      "fighting"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "swampert_mega",
+    "species": 260,
+    "name": "Swampert (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "swampert_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10064.png",
+    "search": {
+      "terms": [
+        "260",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "water",
+      "ground"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "zigzagoon_galarian",
+    "species": 263,
+    "name": "Zigzagoon (Galarian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "zigzagoon_galarian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10174.png",
+    "search": {
+      "terms": [
+        "263",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Galarian",
+    "sourceTypes": [
+      "dark",
+      "normal"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "linoone_galarian",
+    "species": 264,
+    "name": "Linoone (Galarian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "linoone_galarian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10175.png",
+    "search": {
+      "terms": [
+        "264",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Galarian",
+    "sourceTypes": [
+      "dark",
+      "normal"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "gardevoir_mega",
+    "species": 282,
+    "name": "Gardevoir (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "gardevoir_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10051.png",
+    "search": {
+      "terms": [
+        "282",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "psychic",
+      "fairy"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "sableye_mega",
+    "species": 302,
+    "name": "Sableye (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "sableye_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10066.png",
+    "search": {
+      "terms": [
+        "302",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "dark",
+      "ghost"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "mawile_mega",
+    "species": 303,
+    "name": "Mawile (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "mawile_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10052.png",
+    "search": {
+      "terms": [
+        "303",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "steel",
+      "fairy"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "aggron_mega",
+    "species": 306,
+    "name": "Aggron (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "aggron_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10053.png",
+    "search": {
+      "terms": [
+        "306",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "steel",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "medicham_mega",
+    "species": 308,
+    "name": "Medicham (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "medicham_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10054.png",
+    "search": {
+      "terms": [
+        "308",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "fighting",
+      "psychic"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "manectric_mega",
+    "species": 310,
+    "name": "Manectric (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "manectric_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10055.png",
+    "search": {
+      "terms": [
+        "310",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "electric",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "sharpedo_mega",
+    "species": 319,
+    "name": "Sharpedo (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "sharpedo_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10070.png",
+    "search": {
+      "terms": [
+        "319",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "water",
+      "dark"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "camerupt_mega",
+    "species": 323,
+    "name": "Camerupt (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "camerupt_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10087.png",
+    "search": {
+      "terms": [
+        "323",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "fire",
+      "ground"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "altaria_mega",
+    "species": 334,
+    "name": "Altaria (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "altaria_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10067.png",
+    "search": {
+      "terms": [
+        "334",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "dragon",
+      "fairy"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "castform_sunny",
+    "species": 351,
+    "name": "Castform (Sunny)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "castform_sunny",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10013.png",
+    "search": {
+      "terms": [
+        "351",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Sunny",
+    "sourceTypes": [
+      "fire",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "castform_rainy",
+    "species": 351,
+    "name": "Castform (Rainy)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "castform_rainy",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10014.png",
+    "search": {
+      "terms": [
+        "351",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Rainy",
+    "sourceTypes": [
+      "water",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "castform_snowy",
+    "species": 351,
+    "name": "Castform (Snowy)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "castform_snowy",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10015.png",
+    "search": {
+      "terms": [
+        "351",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Snowy",
+    "sourceTypes": [
+      "ice",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "banette_mega",
+    "species": 354,
+    "name": "Banette (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "banette_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10056.png",
+    "search": {
+      "terms": [
+        "354",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "ghost",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "absol_mega",
+    "species": 359,
+    "name": "Absol (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "absol_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10057.png",
+    "search": {
+      "terms": [
+        "359",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "dark",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "glalie_mega",
+    "species": 362,
+    "name": "Glalie (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "glalie_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10074.png",
+    "search": {
+      "terms": [
+        "362",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "ice",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "salamence_mega",
+    "species": 373,
+    "name": "Salamence (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "salamence_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10089.png",
+    "search": {
+      "terms": [
+        "373",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "dragon",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "metagross_mega",
+    "species": 376,
+    "name": "Metagross (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "metagross_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10076.png",
+    "search": {
+      "terms": [
+        "376",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "steel",
+      "psychic"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "latias_mega",
+    "species": 380,
+    "name": "Latias (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "latias_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10062.png",
+    "search": {
+      "terms": [
+        "380",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "dragon",
+      "psychic"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "latios_mega",
+    "species": 381,
+    "name": "Latios (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "latios_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10063.png",
+    "search": {
+      "terms": [
+        "381",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "dragon",
+      "psychic"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "kyogre_primal",
+    "species": 382,
+    "name": "Kyogre (Primal)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "kyogre_primal",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10077.png",
+    "search": {
+      "terms": [
+        "382",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "water",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "groudon_primal",
+    "species": 383,
+    "name": "Groudon (Primal)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "groudon_primal",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10078.png",
+    "search": {
+      "terms": [
+        "383",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "fire",
+      "ground"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "rayquaza_mega",
+    "species": 384,
+    "name": "Rayquaza (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "rayquaza_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10079.png",
+    "search": {
+      "terms": [
+        "384",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "dragon",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "deoxys_attack",
+    "species": 386,
+    "name": "Deoxys (Attack)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "deoxys_attack",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10001.png",
+    "search": {
+      "terms": [
+        "386",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Attack",
+    "sourceTypes": [
+      "psychic",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "deoxys_defense",
+    "species": 386,
+    "name": "Deoxys (Defense)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "deoxys_defense",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10002.png",
+    "search": {
+      "terms": [
+        "386",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Defense",
+    "sourceTypes": [
+      "psychic",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "deoxys_speed",
+    "species": 386,
+    "name": "Deoxys (Speed)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "deoxys_speed",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10003.png",
+    "search": {
+      "terms": [
+        "386",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Speed",
+    "sourceTypes": [
+      "psychic",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "staraptor_mega",
+    "species": 398,
+    "name": "Staraptor (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "staraptor_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10308.png",
+    "search": {
+      "terms": [
+        "398",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "fighting",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "burmy_trash",
+    "species": 412,
+    "name": "Burmy (Trash)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "burmy_trash",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/412-trash.png",
+    "search": {
+      "terms": [
+        "412",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Trash",
+    "sourceTypes": [
+      "bug",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "wormadam_plant",
+    "species": 413,
+    "name": "Wormadam (Plant)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "wormadam_plant",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/413.png",
+    "search": {
+      "terms": [
+        "413",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Plant",
+    "sourceTypes": [
+      "bug",
+      "grass"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "wormadam_sandy",
+    "species": 413,
+    "name": "Wormadam (Sandy)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "wormadam_sandy",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10004.png",
+    "search": {
+      "terms": [
+        "413",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Sandy",
+    "sourceTypes": [
+      "bug",
+      "ground"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "wormadam_trash",
+    "species": 413,
+    "name": "Wormadam (Trash)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "wormadam_trash",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10005.png",
+    "search": {
+      "terms": [
+        "413",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Trash",
+    "sourceTypes": [
+      "bug",
+      "steel"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "cherrim_overcast",
+    "species": 421,
+    "name": "Cherrim (Overcast)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "cherrim_overcast",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/421.png",
+    "search": {
+      "terms": [
+        "421",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Overcast",
+    "sourceTypes": [
+      "grass",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "cherrim_sunny",
+    "species": 421,
+    "name": "Cherrim (Sunshine)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "cherrim_sunny",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/421-sunshine.png",
+    "search": {
+      "terms": [
+        "421",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Sunny",
+    "sourceTypes": [
+      "grass",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "lopunny_mega",
+    "species": 428,
+    "name": "Lopunny (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "lopunny_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10088.png",
+    "search": {
+      "terms": [
+        "428",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "normal",
+      "fighting"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "garchomp_mega",
+    "species": 445,
+    "name": "Garchomp (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "garchomp_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10058.png",
+    "search": {
+      "terms": [
+        "445",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "dragon",
+      "ground"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "lucario_mega",
+    "species": 448,
+    "name": "Lucario (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "lucario_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10059.png",
+    "search": {
+      "terms": [
+        "448",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "fighting",
+      "steel"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "abomasnow_mega",
+    "species": 460,
+    "name": "Abomasnow (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "abomasnow_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10060.png",
+    "search": {
+      "terms": [
+        "460",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "grass",
+      "ice"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "gallade_mega",
+    "species": 475,
+    "name": "Gallade (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "gallade_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10068.png",
+    "search": {
+      "terms": [
+        "475",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "psychic",
+      "fighting"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "rotom_heat",
+    "species": 479,
+    "name": "Rotom (Heat)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "rotom_heat",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10008.png",
+    "search": {
+      "terms": [
+        "479",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Heat",
+    "sourceTypes": [
+      "electric",
+      "fire"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "rotom_wash",
+    "species": 479,
+    "name": "Rotom (Wash)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "rotom_wash",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10009.png",
+    "search": {
+      "terms": [
+        "479",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Wash",
+    "sourceTypes": [
+      "electric",
+      "water"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "rotom_frost",
+    "species": 479,
+    "name": "Rotom (Frost)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "rotom_frost",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10010.png",
+    "search": {
+      "terms": [
+        "479",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Frost",
+    "sourceTypes": [
+      "electric",
+      "ice"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "rotom_fan",
+    "species": 479,
+    "name": "Rotom (Fan)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "rotom_fan",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10011.png",
+    "search": {
+      "terms": [
+        "479",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Fan",
+    "sourceTypes": [
+      "electric",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "rotom_mow",
+    "species": 479,
+    "name": "Rotom (Mow)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "rotom_mow",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10012.png",
+    "search": {
+      "terms": [
+        "479",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mow",
+    "sourceTypes": [
+      "electric",
+      "grass"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "dialga_origin",
+    "species": 483,
+    "name": "Dialga (Origin)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "dialga_origin",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10245.png",
+    "search": {
+      "terms": [
+        "483",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Origin",
+    "sourceTypes": [
+      "steel",
+      "dragon"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "palkia_origin",
+    "species": 484,
+    "name": "Palkia (Origin)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "palkia_origin",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10246.png",
+    "search": {
+      "terms": [
+        "484",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Origin",
+    "sourceTypes": [
+      "water",
+      "dragon"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "giratina_altered",
+    "species": 487,
+    "name": "Giratina (Altered)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "giratina_altered",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/487.png",
+    "search": {
+      "terms": [
+        "487",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Altered",
+    "sourceTypes": [
+      "ghost",
+      "dragon"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "giratina_origin",
+    "species": 487,
+    "name": "Giratina (Origin)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "giratina_origin",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10007.png",
+    "search": {
+      "terms": [
+        "487",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Origin",
+    "sourceTypes": [
+      "ghost",
+      "dragon"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "shaymin_land",
+    "species": 492,
+    "name": "Shaymin (Land)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "shaymin_land",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/492.png",
+    "search": {
+      "terms": [
+        "492",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Land",
+    "sourceTypes": [
+      "grass",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "shaymin_sky",
+    "species": 492,
+    "name": "Shaymin (Sky)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "shaymin_sky",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10006.png",
+    "search": {
+      "terms": [
+        "492",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Sky",
+    "sourceTypes": [
+      "grass",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "samurott_hisuian",
+    "species": 503,
+    "name": "Samurott (Hisuian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "samurott_hisuian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10236.png",
+    "search": {
+      "terms": [
+        "503",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Hisuian",
+    "sourceTypes": [
+      "water",
+      "dark"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "audino_mega",
+    "species": 531,
+    "name": "Audino (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "audino_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10069.png",
+    "search": {
+      "terms": [
+        "531",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "normal",
+      "fairy"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "lilligant_hisuian",
+    "species": 549,
+    "name": "Lilligant (Hisuian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "lilligant_hisuian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10237.png",
+    "search": {
+      "terms": [
+        "549",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Hisuian",
+    "sourceTypes": [
+      "grass",
+      "fighting"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "darumaka_galarian",
+    "species": 554,
+    "name": "Darumaka (Galarian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "darumaka_galarian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10176.png",
+    "search": {
+      "terms": [
+        "554",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Galarian",
+    "sourceTypes": [
+      "ice",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "darmanitan_standard",
+    "species": 555,
+    "name": "Darmanitan (Standard)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "darmanitan_standard",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/555.png",
+    "search": {
+      "terms": [
+        "555",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Standard",
+    "sourceTypes": [
+      "fire",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "darmanitan_galarian_standard",
+    "species": 555,
+    "name": "Darmanitan (Galarian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "darmanitan_galarian_standard",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10177.png",
+    "search": {
+      "terms": [
+        "555",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Galarian_standard",
+    "sourceTypes": [
+      "ice",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "yamask_galarian",
+    "species": 562,
+    "name": "Yamask (Galarian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "yamask_galarian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10179.png",
+    "search": {
+      "terms": [
+        "562",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Galarian",
+    "sourceTypes": [
+      "ground",
+      "ghost"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "zorua_hisuian",
+    "species": 570,
+    "name": "Zorua (Hisuian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "zorua_hisuian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10238.png",
+    "search": {
+      "terms": [
+        "570",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Hisuian",
+    "sourceTypes": [
+      "normal",
+      "ghost"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "zoroark_hisuian",
+    "species": 571,
+    "name": "Zoroark (Hisuian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "zoroark_hisuian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10239.png",
+    "search": {
+      "terms": [
+        "571",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Hisuian",
+    "sourceTypes": [
+      "normal",
+      "ghost"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "chandelure_mega",
+    "species": 609,
+    "name": "Chandelure (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "chandelure_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10291.png",
+    "search": {
+      "terms": [
+        "609",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "ghost",
+      "fire"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "stunfisk_galarian",
+    "species": 618,
+    "name": "Stunfisk (Galarian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "stunfisk_galarian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10180.png",
+    "search": {
+      "terms": [
+        "618",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Galarian",
+    "sourceTypes": [
+      "ground",
+      "steel"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "braviary_hisuian",
+    "species": 628,
+    "name": "Braviary (Hisuian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "braviary_hisuian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10240.png",
+    "search": {
+      "terms": [
+        "628",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Hisuian",
+    "sourceTypes": [
+      "psychic",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "tornadus_incarnate",
+    "species": 641,
+    "name": "Tornadus (Incarnate)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "tornadus_incarnate",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/641.png",
+    "search": {
+      "terms": [
+        "641",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Incarnate",
+    "sourceTypes": [
+      "flying",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "tornadus_therian",
+    "species": 641,
+    "name": "Tornadus (Therian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "tornadus_therian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10019.png",
+    "search": {
+      "terms": [
+        "641",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Therian",
+    "sourceTypes": [
+      "flying",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "thundurus_incarnate",
+    "species": 642,
+    "name": "Thundurus (Incarnate)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "thundurus_incarnate",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/642.png",
+    "search": {
+      "terms": [
+        "642",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Incarnate",
+    "sourceTypes": [
+      "electric",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "thundurus_therian",
+    "species": 642,
+    "name": "Thundurus (Therian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "thundurus_therian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10020.png",
+    "search": {
+      "terms": [
+        "642",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Therian",
+    "sourceTypes": [
+      "electric",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "landorus_incarnate",
+    "species": 645,
+    "name": "Landorus (Incarnate)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "landorus_incarnate",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/645.png",
+    "search": {
+      "terms": [
+        "645",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Incarnate",
+    "sourceTypes": [
+      "ground",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "landorus_therian",
+    "species": 645,
+    "name": "Landorus (Therian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "landorus_therian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10021.png",
+    "search": {
+      "terms": [
+        "645",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Therian",
+    "sourceTypes": [
+      "ground",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "kyurem_white",
+    "species": 646,
+    "name": "Kyurem (White)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "kyurem_white",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10023.png",
+    "search": {
+      "terms": [
+        "646",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "White",
+    "sourceTypes": [
+      "dragon",
+      "ice"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "kyurem_black",
+    "species": 646,
+    "name": "Kyurem (Black)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "kyurem_black",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10022.png",
+    "search": {
+      "terms": [
+        "646",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Black",
+    "sourceTypes": [
+      "dragon",
+      "ice"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "keldeo_ordinary",
+    "species": 647,
+    "name": "Keldeo (Ordinary)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "keldeo_ordinary",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/647.png",
+    "search": {
+      "terms": [
+        "647",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Ordinary",
+    "sourceTypes": [
+      "water",
+      "fighting"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "keldeo_resolute",
+    "species": 647,
+    "name": "Keldeo (Resolute)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "keldeo_resolute",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10024.png",
+    "search": {
+      "terms": [
+        "647",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Resolute",
+    "sourceTypes": [
+      "water",
+      "fighting"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "meloetta_aria",
+    "species": 648,
+    "name": "Meloetta (Aria)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "meloetta_aria",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/648.png",
+    "search": {
+      "terms": [
+        "648",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Aria",
+    "sourceTypes": [
+      "normal",
+      "psychic"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "genesect_shock",
+    "species": 649,
+    "name": "Genesect (Shock)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "genesect_shock",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/649-shock.png",
+    "search": {
+      "terms": [
+        "649",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Shock",
+    "sourceTypes": [
+      "bug",
+      "steel"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "genesect_burn",
+    "species": 649,
+    "name": "Genesect (Burn)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "genesect_burn",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/649-burn.png",
+    "search": {
+      "terms": [
+        "649",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Burn",
+    "sourceTypes": [
+      "bug",
+      "steel"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "genesect_chill",
+    "species": 649,
+    "name": "Genesect (Chill)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "genesect_chill",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/649-chill.png",
+    "search": {
+      "terms": [
+        "649",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Chill",
+    "sourceTypes": [
+      "bug",
+      "steel"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "genesect_douse",
+    "species": 649,
+    "name": "Genesect (Douse)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "genesect_douse",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/649-douse.png",
+    "search": {
+      "terms": [
+        "649",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Douse",
+    "sourceTypes": [
+      "bug",
+      "steel"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "chesnaught_mega",
+    "species": 652,
+    "name": "Chesnaught (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "chesnaught_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10292.png",
+    "search": {
+      "terms": [
+        "652",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "grass",
+      "fighting"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "delphox_mega",
+    "species": 655,
+    "name": "Delphox (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "delphox_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10293.png",
+    "search": {
+      "terms": [
+        "655",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "fire",
+      "psychic"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "greninja_mega",
+    "species": 658,
+    "name": "Greninja (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "greninja_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10294.png",
+    "search": {
+      "terms": [
+        "658",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "water",
+      "dark"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "meowstic_female",
+    "species": 678,
+    "name": "Meowstic (Female)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "meowstic_female",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10025.png",
+    "search": {
+      "terms": [
+        "678",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Female",
+    "sourceTypes": [
+      "psychic",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "malamar_mega",
+    "species": 687,
+    "name": "Malamar (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "malamar_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10297.png",
+    "search": {
+      "terms": [
+        "687",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "dark",
+      "psychic"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "pumpkaboo_average",
+    "species": 710,
+    "name": "Pumpkaboo (Average)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "pumpkaboo_average",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/710.png",
+    "search": {
+      "terms": [
+        "710",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Average",
+    "sourceTypes": [
+      "ghost",
+      "grass"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "pumpkaboo_small",
+    "species": 710,
+    "name": "Pumpkaboo (Small)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "pumpkaboo_small",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10027.png",
+    "search": {
+      "terms": [
+        "710",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Small",
+    "sourceTypes": [
+      "ghost",
+      "grass"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "pumpkaboo_large",
+    "species": 710,
+    "name": "Pumpkaboo (Large)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "pumpkaboo_large",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10028.png",
+    "search": {
+      "terms": [
+        "710",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Large",
+    "sourceTypes": [
+      "ghost",
+      "grass"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "pumpkaboo_super",
+    "species": 710,
+    "name": "Pumpkaboo (Super)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "pumpkaboo_super",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10029.png",
+    "search": {
+      "terms": [
+        "710",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Super",
+    "sourceTypes": [
+      "ghost",
+      "grass"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "gourgeist_average",
+    "species": 711,
+    "name": "Gourgeist (Average)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "gourgeist_average",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/711.png",
+    "search": {
+      "terms": [
+        "711",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Average",
+    "sourceTypes": [
+      "ghost",
+      "grass"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "gourgeist_small",
+    "species": 711,
+    "name": "Gourgeist (Small)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "gourgeist_small",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10030.png",
+    "search": {
+      "terms": [
+        "711",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Small",
+    "sourceTypes": [
+      "ghost",
+      "grass"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "gourgeist_large",
+    "species": 711,
+    "name": "Gourgeist (Large)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "gourgeist_large",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10031.png",
+    "search": {
+      "terms": [
+        "711",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Large",
+    "sourceTypes": [
+      "ghost",
+      "grass"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "gourgeist_super",
+    "species": 711,
+    "name": "Gourgeist (Super)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "gourgeist_super",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10032.png",
+    "search": {
+      "terms": [
+        "711",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Super",
+    "sourceTypes": [
+      "ghost",
+      "grass"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "avalugg_hisuian",
+    "species": 713,
+    "name": "Avalugg (Hisuian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "avalugg_hisuian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10243.png",
+    "search": {
+      "terms": [
+        "713",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Hisuian",
+    "sourceTypes": [
+      "ice",
+      "rock"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "zygarde",
+    "species": 718,
+    "name": "Zygarde (50% Forme)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "zygarde",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/718.png",
+    "search": {
+      "terms": [
+        "718",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Fifty_percent",
+    "sourceTypes": [
+      "dragon",
+      "ground"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "zygarde_10",
+    "species": 718,
+    "name": "Zygarde (10% Forme)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "zygarde_10",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10181.png",
+    "search": {
+      "terms": [
+        "718",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Ten_percent",
+    "sourceTypes": [
+      "dragon",
+      "ground"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "zygarde_complete",
+    "species": 718,
+    "name": "Zygarde (Complete Forme)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "zygarde_complete",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10120.png",
+    "search": {
+      "terms": [
+        "718",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Complete",
+    "sourceTypes": [
+      "dragon",
+      "ground"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "diancie_mega",
+    "species": 719,
+    "name": "Diancie (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "diancie_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10075.png",
+    "search": {
+      "terms": [
+        "719",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "rock",
+      "fairy"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "hoopa_unbound",
+    "species": 720,
+    "name": "Hoopa (Unbound)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "hoopa_unbound",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10086.png",
+    "search": {
+      "terms": [
+        "720",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Unbound",
+    "sourceTypes": [
+      "psychic",
+      "dark"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "decidueye_hisuian",
+    "species": 724,
+    "name": "Decidueye (Hisuian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "decidueye_hisuian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10244.png",
+    "search": {
+      "terms": [
+        "724",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Hisuian",
+    "sourceTypes": [
+      "grass",
+      "fighting"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "oricorio_baile",
+    "species": 741,
+    "name": "Oricorio (Baile)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "oricorio_baile",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/741.png",
+    "search": {
+      "terms": [
+        "741",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Baile",
+    "sourceTypes": [
+      "fire",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "oricorio_pom_pom",
+    "species": 741,
+    "name": "Oricorio (Pom-Pom)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "oricorio_pom_pom",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10123.png",
+    "search": {
+      "terms": [
+        "741",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Pompom",
+    "sourceTypes": [
+      "electric",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "oricorio_pau",
+    "species": 741,
+    "name": "Oricorio (Pa'u)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "oricorio_pau",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10124.png",
+    "search": {
+      "terms": [
+        "741",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Pau",
+    "sourceTypes": [
+      "psychic",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "oricorio_sensu",
+    "species": 741,
+    "name": "Oricorio (Sensu)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "oricorio_sensu",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10125.png",
+    "search": {
+      "terms": [
+        "741",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Sensu",
+    "sourceTypes": [
+      "ghost",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "lycanroc_midday",
+    "species": 745,
+    "name": "Lycanroc (Midday)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "lycanroc_midday",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/745.png",
+    "search": {
+      "terms": [
+        "745",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Midday",
+    "sourceTypes": [
+      "rock",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "lycanroc_midnight",
+    "species": 745,
+    "name": "Lycanroc (Midnight)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "lycanroc_midnight",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10126.png",
+    "search": {
+      "terms": [
+        "745",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Midnight",
+    "sourceTypes": [
+      "rock",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "lycanroc_dusk",
+    "species": 745,
+    "name": "Lycanroc (Dusk)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "lycanroc_dusk",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10152.png",
+    "search": {
+      "terms": [
+        "745",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Dusk",
+    "sourceTypes": [
+      "rock",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "necrozma_dawn_wings",
+    "species": 800,
+    "name": "Necrozma (Dawn Wings)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "necrozma_dawn_wings",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10156.png",
+    "search": {
+      "terms": [
+        "800",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Dawn_wings",
+    "sourceTypes": [
+      "psychic",
+      "ghost"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "necrozma_dusk_mane",
+    "species": 800,
+    "name": "Necrozma (Dusk Mane)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "necrozma_dusk_mane",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10155.png",
+    "search": {
+      "terms": [
+        "800",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Dusk_mane",
+    "sourceTypes": [
+      "psychic",
+      "steel"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "falinks_mega",
+    "species": 870,
+    "name": "Falinks (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "falinks_mega",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10303.png",
+    "search": {
+      "terms": [
+        "870",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "fighting",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "indeedee_male",
+    "species": 876,
+    "name": "Indeedee (Male)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "indeedee_male",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/876.png",
+    "search": {
+      "terms": [
+        "876",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Male",
+    "sourceTypes": [
+      "psychic",
+      "normal"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "indeedee_female",
+    "species": 876,
+    "name": "Indeedee (Female)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "indeedee_female",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10186.png",
+    "search": {
+      "terms": [
+        "876",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Female",
+    "sourceTypes": [
+      "psychic",
+      "normal"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "morpeko_full_belly",
+    "species": 877,
+    "name": "Morpeko (Full Belly)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "morpeko_full_belly",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/877.png",
+    "search": {
+      "terms": [
+        "877",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Full_belly",
+    "sourceTypes": [
+      "electric",
+      "dark"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "zacian_hero",
+    "species": 888,
+    "name": "Zacian (Hero)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "zacian_hero",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/888.png",
+    "search": {
+      "terms": [
+        "888",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Hero",
+    "sourceTypes": [
+      "fairy",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "zacian_crowned_sword",
+    "species": 888,
+    "name": "Zacian (Crowned Sword)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "zacian_crowned_sword",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10188.png",
+    "search": {
+      "terms": [
+        "888",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Crowned_sword",
+    "sourceTypes": [
+      "fairy",
+      "steel"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "zamazenta_hero",
+    "species": 889,
+    "name": "Zamazenta (Hero)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "zamazenta_hero",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/889.png",
+    "search": {
+      "terms": [
+        "889",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Hero",
+    "sourceTypes": [
+      "fighting",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "zamazenta_crowned_shield",
+    "species": 889,
+    "name": "Zamazenta (Crowned Shield)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "zamazenta_crowned_shield",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10189.png",
+    "search": {
+      "terms": [
+        "889",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Crowned_shield",
+    "sourceTypes": [
+      "fighting",
+      "steel"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "urshifu_single_strike",
+    "species": 892,
+    "name": "Urshifu (Single Strike)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "urshifu_single_strike",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/892.png",
+    "search": {
+      "terms": [
+        "892",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Single_strike",
+    "sourceTypes": [
+      "fighting",
+      "dark"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "urshifu_rapid_strike",
+    "species": 892,
+    "name": "Urshifu (Rapid Strike)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "urshifu_rapid_strike",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10191.png",
+    "search": {
+      "terms": [
+        "892",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Rapid_strike",
+    "sourceTypes": [
+      "fighting",
+      "water"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "enamorus_incarnate",
+    "species": 905,
+    "name": "Enamorus (Incarnate)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "enamorus_incarnate",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/905.png",
+    "search": {
+      "terms": [
+        "905",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Incarnate",
+    "sourceTypes": [
+      "fairy",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "enamorus_therian",
+    "species": 905,
+    "name": "Enamorus (Therian)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "enamorus_therian",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10249.png",
+    "search": {
+      "terms": [
+        "905",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Therian",
+    "sourceTypes": [
+      "fairy",
+      "flying"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "oinkologne_female",
+    "species": 916,
+    "name": "Oinkologne (Female)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "oinkologne_female",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10254.png",
+    "search": {
+      "terms": [
+        "916",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Female",
+    "sourceTypes": [
+      "normal",
+      "none"
+    ],
+    "reviewed": false
+  },
+  {
+    "key": "tatsugiri_stretchy",
+    "species": 978,
+    "name": "Tatsugiri (Stretchy)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "tatsugiri_stretchy",
+        "released": true,
+        "sha256": "eb741d416a1070131932166b1a65c4217623e6c9f274b5504e6a92598075ca2f"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10259.png",
+    "search": {
+      "terms": [
+        "978",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Stretchy",
+    "sourceTypes": [
+      "dragon",
+      "water"
+    ],
+    "reviewed": false
+  }
+]

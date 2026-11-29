@@ -1,0 +1,8 @@
+'use strict';
+const fs=require('fs'),A=require('assert/strict');
+module.exports=function restore(html){
+ for(const [before,after] of JSON.parse(fs.readFileSync('tests/v79-edits.json','utf8')).reverse()){
+  A.equal(html.split(after).length-1,1,'V79 approved edit missing or duplicated: '+after.slice(0,70));html=html.replace(after,before);
+ }
+ return html;
+};

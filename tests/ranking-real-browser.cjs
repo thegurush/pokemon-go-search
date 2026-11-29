@@ -24,13 +24,17 @@ module.exports=async browser=>{
  for(const img of await p.locator('#grid .card img').all()){await img.scrollIntoViewIfNeeded();await p.waitForFunction(im=>im.complete&&im.naturalWidth>0,await img.elementHandle(),{timeout:25000});await img.evaluate(im=>im.decode());}
  for(const [width,height] of [[320,568],[390,844],[844,390],[1440,900]]){
   await p.setViewportSize({width,height});
-  A(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Unexpected horizontal page overflow');
+  // The production deck schedules its resize layout in requestAnimationFrame.
+  // Let resize delivery, layout, and paint complete before measuring overflow.
+  await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))));
+  const layout=await p.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,gridColumns:getComputedStyle(document.querySelector('#grid')).gridTemplateColumns,overflowing:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+1}).slice(0,20).map(e=>({tag:e.tagName,id:e.id,classes:e.className,right:e.getBoundingClientRect().right}))}));
   await p.screenshot({path:`test-results/ranking-real-${width}x${height}.png`});
+  A(layout.scrollWidth<=layout.width+1,'Unexpected horizontal page overflow: '+JSON.stringify(layout));
  }
  await p.setViewportSize({width:390,height:844});await search.fill('');
  await p.locator('#tts-start').click();await p.getByRole('button',{name:'Top Attackers',exact:true}).click();
- await p.getByRole('button',{name:'Moveset',exact:true}).click();
- A.equal(await p.getByRole('button',{name:'Elite',exact:true}).getAttribute('aria-pressed'),'true');
+ await p.getByRole('switch',{name:'Moveset',exact:true}).click();
+ A.equal(await p.getByRole('switch',{name:'Elite',exact:true}).getAttribute('aria-checked'),'true');
  await p.getByRole('button',{name:'Count',exact:true}).click();for(let value=11;value<=30;value++){await p.getByRole('slider').press('ArrowRight');A.equal(await p.getByRole('slider').getAttribute('aria-valuenow'),String(value));}
  A.equal(await p.getByRole('slider').getAttribute('aria-valuenow'),'30');
  await p.getByRole('button',{name:'Back from Count',exact:true}).click();await p.getByRole('button',{name:'Types',exact:true}).click();
