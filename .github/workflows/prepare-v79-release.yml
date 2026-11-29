@@ -1,0 +1,87 @@
+name: Prepare tested V79 release
+on:
+  push:
+    branches: [v79-testing]
+    paths: ['.github/workflows/prepare-v79-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: prepare-v79-release
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/v79-testing'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Assemble exact tested files on current main
+        run: |
+          git fetch origin b4c1f6ba9c98b98e31227394edc44ce8e2ba4ad5
+          git show b4c1f6ba9c98b98e31227394edc44ce8e2ba4ad5:v79-candidate.zip > /tmp/v79.zip
+          python - <<'PY'
+          import hashlib,json,pathlib,subprocess,zipfile
+          raw=pathlib.Path('/tmp/v79.zip').read_bytes()
+          assert hashlib.sha256(raw).hexdigest()=='8326ffee71c4365347d90e6391cf1f768c6012b4827be0ef52643283464a8a75','Wrong candidate ZIP'
+          with zipfile.ZipFile('/tmp/v79.zip') as z:
+              m=json.loads(z.read('V79_MANIFEST.json'))
+              changed=set(subprocess.check_output(['git','diff','--name-only',m['baseCommit'],'HEAD'],text=True).splitlines())
+              assert changed <= {'data/availability-check.json'}, f'Main changed beyond the reviewed availability report: {changed}'
+              assert hashlib.sha256(pathlib.Path('index.html').read_bytes()).hexdigest()==m['baseHtmlSha256']
+              for name,sha in m['sha256'].items():
+                  p=pathlib.PurePosixPath(name)
+                  assert not p.is_absolute() and '..' not in p.parts and not name.startswith('.'),name
+                  data=z.read(name)
+                  assert hashlib.sha256(data).hexdigest()==sha,name
+                  pathlib.Path(name).parent.mkdir(parents=True,exist_ok=True)
+                  pathlib.Path(name).write_bytes(data)
+              pathlib.Path('V79_RELEASE_STATUS.md').write_text('''# V79 release checkpoint
+          Candidate browser validation: https://github.com/thegurush/pokemon-go-search/actions/runs/46308785183 — SUCCESS.
+          Exact candidate: b4c1f6ba9c98b98e31227394edc44ce8e2ba4ad5, ZIP SHA256 8326ffee71c4365347d90e6391cf1f768c6012b4827be0ef52643283464a8a75.
+          Mobile Chromium screenshots reviewed: switches fit; form picker does not shift deck.
+          Changes: normal-deck form picker; compact form labels and messages; type-colored card corners; 12% larger Shadow symbol; fixed Moveset/Elite switches. Search limit unchanged.
+          Latest availability report retained. Existing daily updaters and publishing workflows unchanged.
+          This branch is a release candidate, not a deployment. Main merge must pass established publishing checks and hosted HTML verification.
+          Physical iPhone Safari verification remains user-side.
+          ''')
+              pathlib.Path('/tmp/v79-paths.json').write_text(json.dumps(list(m['sha256'])+['V79_RELEASE_STATUS.md']))
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r updater/requirements.txt
+      - name: Regression checks
+        run: |
+          python -m unittest discover -s tests -p 'test_*.py'
+          node tests/preservation.cjs
+          node tests/sliders.cjs
+      - run: npm install --no-save --package-lock=false playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - name: Full browser verification of assembled release
+        run: node tests/browser.cjs
+      - name: Create release branch only after checks pass
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c v79-release
+          python - <<'PY'
+          import json,subprocess
+          subprocess.run(['git','add','--']+json.load(open('/tmp/v79-paths.json')),check=True)
+          PY
+          git commit -m 'V79: form selection and compact attacker controls'
+          git push origin HEAD:refs/heads/v79-release
+          echo 'Release branch created. Open https://github.com/thegurush/pokemon-go-search/compare/main...v79-release?expand=1 to review and create the pull request. Nothing deployed.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v79-release-evidence
+          path: |
+            test-results/*.png
+            V79_RELEASE_STATUS.md
