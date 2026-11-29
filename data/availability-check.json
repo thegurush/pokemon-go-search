@@ -12,8 +12,8 @@
       "url": "https://raw.githubusercontent.com/francescog91/pokemon-go-unreleased/main/pokemon-lists/unreleased-report-full.json",
       "status": "ok",
       "species": 959,
-      "sha256": "28a7e13281ba0b4f4788cb4d5fe105463b3244ff0770ec67546b6497525f9f90",
-      "snapshotDate": "2026-11-26"
+      "sha256": "2fc17c0762bd7882b08c8c50290de1eb6820367e7c1f887fcbcd84a28568b2f9",
+      "snapshotDate": "2026-11-28"
     }
   ],
   "disagreements": [
@@ -63,8 +63,8 @@
       ]
     }
   ],
-  "checkedUTC": "2026-11-28T20:32:07.215172+00:00",
-  "dateCutoffExclusive": "2026-11-28",
+  "checkedUTC": "2026-11-29T20:51:53.141440+00:00",
+  "dateCutoffExclusive": "2026-11-29",
   "count": 959,
   "added": [],
   "retainedWithoutConfirmation": [],
