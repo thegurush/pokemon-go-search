@@ -14,11 +14,11 @@ module.exports=async function(browser){
  const source=await same.first().locator('img').getAttribute('data-sprite-url');A(source.endsWith('/1.png'));
  await same.first().click();await search.fill('');A.equal(await p.locator('#grid .card').count(),ordinary);A.equal(await p.locator('.ranked-shadow').count(),0);
  await p.locator('#tts-start').click();await p.getByRole('button',{name:'Top Attackers',exact:true}).click();
- A.equal(await p.getByRole('button',{name:'Elite',exact:true}).count(),0);
- await p.getByRole('button',{name:'Moveset',exact:true}).click();A.equal(await p.getByRole('button',{name:'Elite',exact:true}).getAttribute('aria-pressed'),'true');
- await p.getByRole('button',{name:'Elite',exact:true}).click();A.equal(await p.getByRole('button',{name:'Elite',exact:true}).getAttribute('aria-pressed'),'false');
- await p.getByRole('button',{name:'Moveset',exact:true}).click();await p.getByRole('button',{name:'Moveset',exact:true}).click();A.equal(await p.getByRole('button',{name:'Elite',exact:true}).getAttribute('aria-pressed'),'true');
- await p.getByRole('button',{name:'Moveset',exact:true}).click();await p.getByRole('button',{name:'Count',exact:true}).click();
+ A.equal(await p.getByRole('switch',{name:'Elite',exact:true}).count(),0);
+ await p.getByRole('switch',{name:'Moveset',exact:true}).click();A.equal(await p.getByRole('switch',{name:'Elite',exact:true}).getAttribute('aria-checked'),'true');
+ await p.getByRole('switch',{name:'Elite',exact:true}).click();A.equal(await p.getByRole('switch',{name:'Elite',exact:true}).getAttribute('aria-checked'),'false');
+ await p.getByRole('switch',{name:'Moveset',exact:true}).click();await p.getByRole('switch',{name:'Moveset',exact:true}).click();A.equal(await p.getByRole('switch',{name:'Elite',exact:true}).getAttribute('aria-checked'),'true');
+ await p.getByRole('switch',{name:'Moveset',exact:true}).click();await p.getByRole('button',{name:'Count',exact:true}).click();
  const slider=p.getByRole('slider');A.equal(await slider.count(),1);A.equal(await slider.getAttribute('aria-valuenow'),'10');await slider.press('ArrowRight');A.equal(await slider.getAttribute('aria-valuenow'),'11');await slider.press('Delete');A.equal(await slider.getAttribute('aria-valuenow'),'10');
  await p.getByRole('button',{name:'Back from Count',exact:true}).click();await p.getByRole('button',{name:'Overall',exact:true}).click();
  await p.getByRole('button',{name:'Types',exact:true}).click();await p.getByRole('button',{name:'Fire',exact:true}).click();await p.getByRole('button',{name:'Water',exact:true}).click();
