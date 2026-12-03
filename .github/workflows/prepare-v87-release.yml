@@ -1,0 +1,120 @@
+# V87 checkpoint. Based on dc1c912. Python, preservation, and slider checks passed locally.
+# Browser tests run below. Only the v87-release branch is written.
+name: Test and prepare V87 release
+on:
+  push:
+    branches: [v79-testing, v87-testing]
+    paths: ['.github/workflows/prepare-v87-release.yml']
+permissions:
+  contents: write
+concurrency:
+  group: prepare-v87-release
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/v79-testing' || github.ref == 'refs/heads/v87-testing'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply the V87 changes to current main
+        run: |
+          base64 -d <<'PATCH' | gzip -d > /tmp/v87.patch
+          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
+          AzUlT2w6GwAA
+          PATCH
+          echo '944949d1542b8955f3ba6ee1fa9b60999b304dcff19de2d1ba6018e194b6acb0  /tmp/v87.patch' | sha256sum -c -
+          git apply --index /tmp/v87.patch
+          git diff --cached --check
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r updater/requirements.txt
+      - name: Updater, preservation and slider checks
+        run: |
+          python -m unittest discover -s tests -p 'test_*.py'
+          node tests/preservation.cjs
+          node tests/sliders.cjs
+      - run: npm install --no-save --package-lock=false playwright@1.62.1
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Browser checks including form selection and switch layout
+        run: node tests/browser.cjs
+      - name: Verify mobile card framing in WebKit
+        run: |
+          node <<'JS'
+          const {webkit}=require('playwright');
+          (async()=>{
+            const browser=await webkit.launch();
+            try {
+              await require('./tests/v79-browser.cjs').checkMobileFrames(browser);
+              console.log('PASS WebKit mobile card frame and form overlay checks');
+            } finally {
+              await browser.close();
+            }
+          })().catch(error=>{console.error(error);process.exitCode=1;});
+          JS
+      - name: Create release branch after tests pass
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'V87: paint each card frame only once'
+          git push origin HEAD:refs/heads/v87-release
+          echo 'Release branch ready for review at https://github.com/thegurush/pokemon-go-search/compare/main...v87-release?expand=1' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v87-browser-evidence
+          path: test-results/*.png
