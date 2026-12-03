@@ -1,0 +1,58 @@
+[
+  [
+    "main:has(> .tts-form-picker){position:relative}",
+    "main:has(> .tts-form-picker){position:relative}\n#grid > .card.form-covered{visibility:hidden}"
+  ],
+  [
+    "function closeFormPicker(){\n if(formAnchor){",
+    "function closeFormPicker(){\n if(formAnchor){\n  for(const card of grid.querySelectorAll('.form-covered'))card.classList.remove('form-covered');"
+  ],
+  [
+    " box.append(outline);\n const base=",
+    " box.append(outline);\n // Hide the grid cards behind each segment while keeping their layout and selection.\n for(const row of box.querySelectorAll('.tts-form-segment')){\n  const sibling=row.dataset.side==='left'?'previousElementSibling':'nextElementSibling';\n  const slots=Math.round((parseFloat(row.style.width)+gap)/step);\n  let covered=anchor[sibling];\n  for(let slot=0;slot<slots&&covered?.offsetTop===anchor.offsetTop;slot++,covered=covered[sibling]){\n   covered.classList.add('form-covered');\n  }\n }\n const base="
+  ],
+  [
+    "35%{transform:scale(1.055)}65%{transform:scale(.985)}",
+    "45%{transform:scale(.985)}"
+  ],
+  [
+    ".card.selected:not(.scope-selected){background:var(--card-base)!important;box-shadow:inset 0 0 0 3px var(--accent),0 0 0 1px var(--cream),4px 4px 0 #0003}",
+    ".card.selected:not(.scope-selected){background:var(--card-base)!important;box-shadow:inset 0 0 0 3px var(--accent),4px 4px 0 #0003}"
+  ],
+  [
+    ".card.selected.passive-main:not(.scope-selected){box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--accent) 50%,var(--card-base)),0 0 0 1px var(--passive-edge),4px 4px 0 #0003}",
+    ".card.selected.passive-main:not(.scope-selected){box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--accent) 50%,var(--card-base)),4px 4px 0 #0003}"
+  ],
+  [
+    "/* The deck positions the whole open group in its own coordinate system. */\nmain:has(> .tts-form-picker){position:relative}",
+    "/* The 79\u00d796 card frame and both diagonals paint as one shape. */\n#grid > .card:not(.form-anchor-open,.main-excluded,.selection-excluded){overflow:visible}\n#grid > .card:not(.form-anchor-open,.main-excluded,.selection-excluded)::before{\n inset:-3px;width:auto;height:auto;clip-path:none;opacity:1;pointer-events:none;\n --card-frame-mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 79 96'%3E%3Cpath fill-rule='evenodd' d='M7 0H72A7 7 0 0 1 79 7V89A7 7 0 0 1 72 96H7A7 7 0 0 1 0 89V7A7 7 0 0 1 7 0Z M21 3H72A4 4 0 0 1 76 7V77L60 93H7A4 4 0 0 1 3 89V21Z'/%3E%3C/svg%3E\");\n -webkit-mask:var(--card-frame-mask) center/100% 100% no-repeat;\n mask:var(--card-frame-mask) center/100% 100% no-repeat;\n}\n#grid > .card:not(.form-anchor-open,.main-excluded,.selection-excluded)::after{display:none}\n/* Anchoring to the grid keeps the picker with its row as zoom changes the header reservation. */\n#grid:has(> .tts-form-picker){position:relative}"
+  ],
+  [
+    " overflow:hidden;pointer-events:none;--accent:var(--form-accent);\n}\n.tts-form-outline > span{opacity:1}",
+    " clip-path:inset(0 round var(--form-radius));pointer-events:none;--accent:var(--form-accent);\n}\n.tts-form-outline > span{opacity:1}\n.tts-form-outline > .tts-form-corner-start{left:calc(-1 * var(--form-border));top:calc(-1 * var(--form-border));width:24px;height:24px}\n.tts-form-outline > .tts-form-corner-end{right:calc(-1 * var(--form-border));bottom:calc(-1 * var(--form-border));width:22px;height:22px}"
+  ],
+  [
+    ".card.form-anchor-open{z-index:998}",
+    ".card.form-anchor-open{z-index:998;animation:none}"
+  ],
+  [
+    " const deck=grid.parentElement,deckRect=deck.getBoundingClientRect();\n const left=gr.left,right=gr.right;\n const gap=parseFloat(getComputedStyle(grid).columnGap)||0,step=rect.width+gap;",
+    " const left=gr.left,right=gr.right;\n const gap=parseFloat(getComputedStyle(grid).columnGap)||0,step=rect.width+gap;"
+  ],
+  [
+    " box.style.top=(rect.top-deckRect.top)+'px';",
+    " box.style.top=(rect.top-gr.top)+'px';"
+  ],
+  [
+    " box.style.left=(rect.left-deckRect.left+start)+'px';",
+    " box.style.left=(rect.left-gr.left+start)+'px';"
+  ],
+  [
+    " deck.append(box);\n if(keyboard)",
+    " grid.append(box);\n if(keyboard)"
+  ],
+  [
+    "   decorateCard(card,choice);card.onclick=e=>{e.stopPropagation();chooseCard(choice);};row.append(card);",
+    "   decorateCard(card,choice);\n   delete card.dataset.pokemonId;\n   card.onclick=e=>{e.stopPropagation();chooseCard(choice);};row.append(card);"
+  ]
+]

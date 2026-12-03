@@ -1,6 +1,9 @@
 'use strict';
 const fs=require('fs'),A=require('assert/strict');
 module.exports=function restore(html){
+ for(const [before,after] of JSON.parse(fs.readFileSync('tests/v86-edits.json','utf8')).reverse()){
+  A.equal(html.split(after).length-1,1,'V86 edit missing or duplicated');html=html.replace(after,before);
+ }
  for(const [before,after] of JSON.parse(fs.readFileSync('tests/v85-edits.json','utf8')).reverse()){
   A.equal(html.split(after).length-1,1,'V85 edit missing or duplicated');html=html.replace(after,before);
  }

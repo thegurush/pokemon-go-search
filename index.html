@@ -39,7 +39,7 @@ main{max-width:1100px;margin:auto;padding:0}
 .card:hover{box-shadow:4px 4px 0 rgba(0,0,0,.2)}
 .card.selected{border-color:var(--cream);background:#4a4038;box-shadow:inset 0 0 0 3px var(--red),0 0 0 1px var(--cream),4px 4px 0 rgba(0,0,0,.2)}
 .card.selected::before,.card.selected::after{background:var(--cream)}
-@keyframes selectionBounce{0%{transform:scale(1)}35%{transform:scale(1.055)}65%{transform:scale(.985)}100%{transform:scale(1)}}
+@keyframes selectionBounce{0%{transform:scale(1)}45%{transform:scale(.985)}100%{transform:scale(1)}}
 .card.selection-pop{animation:selectionBounce .22s ease-out}
 @media (prefers-reduced-motion:reduce){.card.selection-pop{animation:none}}
 .sprite-slot{
@@ -629,8 +629,8 @@ footer{will-change:auto;backface-visibility:visible}
 .card .tts-badge.purple{right:0}
 .card .tts-badge.red{left:0}
 /* Restore the original random dark card fill and its colored inset line. */
-.card.selected:not(.scope-selected){background:var(--card-base)!important;box-shadow:inset 0 0 0 3px var(--accent),0 0 0 1px var(--cream),4px 4px 0 #0003}
-.card.selected.passive-main:not(.scope-selected){box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--accent) 50%,var(--card-base)),0 0 0 1px var(--passive-edge),4px 4px 0 #0003}
+.card.selected:not(.scope-selected){background:var(--card-base)!important;box-shadow:inset 0 0 0 3px var(--accent),4px 4px 0 #0003}
+.card.selected.passive-main:not(.scope-selected){box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--accent) 50%,var(--card-base)),4px 4px 0 #0003}
 
 #search{padding-right:44px}
 #search::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
@@ -821,8 +821,18 @@ footer{background-position:center calc(var(--tts-bg-y) - var(--tts-bg-vh) + var(
 .tts-attacker-switches .tts-switch-thumb{width:11px;height:11px}
 #tts-message{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:center}
 #tts-message[hidden]{display:none}
-/* The deck positions the whole open group in its own coordinate system. */
-main:has(> .tts-form-picker){position:relative}
+/* The 79×96 card frame and both diagonals paint as one shape. */
+#grid > .card:not(.form-anchor-open,.main-excluded,.selection-excluded){overflow:visible}
+#grid > .card:not(.form-anchor-open,.main-excluded,.selection-excluded)::before{
+ inset:-3px;width:auto;height:auto;clip-path:none;opacity:1;pointer-events:none;
+ --card-frame-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 79 96'%3E%3Cpath fill-rule='evenodd' d='M7 0H72A7 7 0 0 1 79 7V89A7 7 0 0 1 72 96H7A7 7 0 0 1 0 89V7A7 7 0 0 1 7 0Z M21 3H72A4 4 0 0 1 76 7V77L60 93H7A4 4 0 0 1 3 89V21Z'/%3E%3C/svg%3E");
+ -webkit-mask:var(--card-frame-mask) center/100% 100% no-repeat;
+ mask:var(--card-frame-mask) center/100% 100% no-repeat;
+}
+#grid > .card:not(.form-anchor-open,.main-excluded,.selection-excluded)::after{display:none}
+/* Anchoring to the grid keeps the picker with its row as zoom changes the header reservation. */
+#grid:has(> .tts-form-picker){position:relative}
+#grid > .card.form-covered{visibility:hidden}
 /* The shared accent sits behind the usual 3px borders and the deck gap.
    Each interior keeps the exact width and alignment of its normal card. */
 .tts-form-picker{position:absolute;border-radius:var(--form-radius);pointer-events:none}
@@ -832,9 +842,11 @@ main:has(> .tts-form-picker){position:relative}
 }
 .tts-form-outline{
  position:absolute;inset:0;z-index:999;border:var(--form-border) solid var(--form-accent);border-radius:inherit;
- overflow:hidden;pointer-events:none;--accent:var(--form-accent);
+ clip-path:inset(0 round var(--form-radius));pointer-events:none;--accent:var(--form-accent);
 }
 .tts-form-outline > span{opacity:1}
+.tts-form-outline > .tts-form-corner-start{left:calc(-1 * var(--form-border));top:calc(-1 * var(--form-border));width:24px;height:24px}
+.tts-form-outline > .tts-form-corner-end{right:calc(-1 * var(--form-border));bottom:calc(-1 * var(--form-border));width:22px;height:22px}
 .tts-form-segment{
  position:absolute;top:0;height:100%;z-index:999;display:flex;gap:var(--form-gap);
  overflow-x:auto;overflow-y:hidden;pointer-events:auto;scrollbar-width:none;
@@ -847,7 +859,7 @@ main:has(> .tts-form-picker){position:relative}
  background:var(--card-base) padding-box!important;transform:none;transition:none;
  outline:none;
 }
-.card.form-anchor-open{z-index:998}
+.card.form-anchor-open{z-index:998;animation:none}
 /* The shared frame supplies the two diagonal fills at the ends of the group. */
 :is(.card.form-anchor-open,.tts-form-picker .tts-form-segment > .card)::before,
 :is(.card.form-anchor-open,.tts-form-picker .tts-form-segment > .card)::after{display:none}
@@ -2368,6 +2380,7 @@ function availableForms(id){
 }
 function closeFormPicker(){
  if(formAnchor){
+  for(const card of grid.querySelectorAll('.form-covered'))card.classList.remove('form-covered');
   formAnchor.classList.remove('form-anchor-open');
   formAnchor.style.removeProperty('--form-radius');
   if(formAnchorLabel!==null)formAnchor.querySelector('.name').textContent=formAnchorLabel;
@@ -2389,12 +2402,11 @@ function openFormPicker(anchor,p,keyboard){
  const box=el('div','tts-form-picker');formPicker=box;box.setAttribute('role','dialog');box.setAttribute('aria-label',p.name+' forms');
  const choices=availableForms(p.id).map(f=>({...f,id:'form:deck/'+f.key,formChoice:true}));
  const rect=anchor.getBoundingClientRect(),gr=grid.getBoundingClientRect();
- const deck=grid.parentElement,deckRect=deck.getBoundingClientRect();
  const left=gr.left,right=gr.right;
  const gap=parseFloat(getComputedStyle(grid).columnGap)||0,step=rect.width+gap;
  const nr=Math.max(0,Math.floor((right-rect.right)/step+.01)),nl=Math.max(0,Math.floor((rect.left-left)/step+.01));
  let start=0,end=rect.width;
- box.style.top=(rect.top-deckRect.top)+'px';
+ box.style.top=(rect.top-gr.top)+'px';
  box.style.height=rect.height+'px';
  box.style.setProperty('--form-gap',gap+'px');
  box.style.setProperty('--form-accent',anchor.style.getPropertyValue('--accent'));
@@ -2418,7 +2430,9 @@ function openFormPicker(anchor,p,keyboard){
    img.onload=()=>queueSpriteNormalization(img);
    img.dataset.spriteUrl=choice.sprite;
    card.querySelector('img').replaceWith(img);
-   decorateCard(card,choice);card.onclick=e=>{e.stopPropagation();chooseCard(choice);};row.append(card);
+   decorateCard(card,choice);
+   delete card.dataset.pokemonId;
+   card.onclick=e=>{e.stopPropagation();chooseCard(choice);};row.append(card);
   }
  }
  if(choices.length<=nr)segment(choices,choices.length,step);
@@ -2427,7 +2441,7 @@ function openFormPicker(anchor,p,keyboard){
  else if(nr)segment(choices,nr,step);
  else if(nl)segment(choices,nl,-nl*step);
  else{closeFormPicker();return;}
- box.style.left=(rect.left-deckRect.left+start)+'px';
+ box.style.left=(rect.left-gr.left+start)+'px';
  box.style.width=(end-start)+'px';
  // The frame fill runs continuously beneath all cards.
  for(const row of [...box.children]){
@@ -2444,13 +2458,22 @@ function openFormPicker(anchor,p,keyboard){
  outline.setAttribute('aria-hidden','true');
  outline.append(el('span','tts-form-corner-start'),el('span','tts-form-corner-end'));
  box.append(outline);
+ // Hide the grid cards behind each segment while keeping their layout and selection.
+ for(const row of box.querySelectorAll('.tts-form-segment')){
+  const sibling=row.dataset.side==='left'?'previousElementSibling':'nextElementSibling';
+  const slots=Math.round((parseFloat(row.style.width)+gap)/step);
+  let covered=anchor[sibling];
+  for(let slot=0;slot<slots&&covered?.offsetTop===anchor.offsetTop;slot++,covered=covered[sibling]){
+   covered.classList.add('form-covered');
+  }
+ }
  const base=TTSSelectableForms.find(f=>f.species===p.id&&isBaseForm(f));
  if(base){
   const label=anchor.querySelector('.name');
   formAnchorLabel=label.textContent;
   label.textContent=shortFormName(base);
  }
- deck.append(box);
+ grid.append(box);
  if(keyboard)box.querySelector('button')?.focus({preventScroll:true});
 }
 document.addEventListener('click',e=>{if(formPicker&&!formPicker.contains(e.target)&&!formAnchor?.contains(e.target))closeFormPicker();});
