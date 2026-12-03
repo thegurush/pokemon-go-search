@@ -46,8 +46,8 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),cp=
   const ids=async q=>{await p.locator('#search').fill(q);return p.locator('#grid .card').evaluateAll(es=>es.map(e=>+e.dataset.pokemonId).sort((a,b)=>a-b));};
   const mega=await ids('mega');assert(mega.includes(6));assert(!mega.includes(4));assert(!mega.includes(154));assert(!mega.includes(382));
   assert.deepEqual(await ids('primal'),[382,383]);assert.deepEqual(await ids('mega&water'),[9,80,121,130,260,319,658]);
-  await ids('mega&charizard');await p.locator('#grid [data-pokemon-id="6"]').click();await p.locator('.tts-form-picker .card').first().click();await p.getByRole('switch',{name:'EVOLUTION',exact:true}).click();assert.deepEqual(await ids('mega&charizard'),[4,5,6]);
-  await p.getByRole('switch',{name:'EVOLUTION',exact:true}).click();await p.locator('#grid [data-pokemon-id="6"]').click();await p.locator('.tts-form-picker .card').first().click();await ids('');
+  await ids('mega&charizard');await p.locator('#grid [data-pokemon-id="6"]').click();await p.locator('#grid [data-pokemon-id="6"]').click();await p.getByRole('switch',{name:'EVOLUTION',exact:true}).click();assert.deepEqual(await ids('mega&charizard'),[4,5,6]);
+  await p.getByRole('switch',{name:'EVOLUTION',exact:true}).click();await p.locator('#grid [data-pokemon-id="6"]').click();await p.locator('#grid [data-pokemon-id="6"]').click();await ids('');
   await p.locator('#tts-start').click();
   const option=p.getByRole('button',{name:'Mega Evolvable',exact:true});
   for(const owner of ['Mega','Evolution']){
@@ -72,7 +72,16 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),cp=
   await p.getByRole('button',{name:'Evolution',exact:true}).click();await option.click();
   await p.getByRole('button',{name:'Open filter actions',exact:true}).click();await p.getByRole('button',{name:'Select Pokémon',exact:true}).click();
   assert(await toolbar.isVisible());assert.equal(await toolbar.getByRole('button',{name:'Commit Pokémon selection',exact:true}).count(),1);assert.equal(await toolbar.getByRole('switch',{name:'EXCLUDE',exact:true}).count(),0);
-  await ids('mega&charizard');await p.locator('#grid [data-pokemon-id="6"]').click();await p.locator('.tts-form-picker .card').first().click();await p.getByRole('button',{name:'Commit Pokémon selection',exact:true}).click();
+  await ids('pidgeot');
+  const pidgeot=p.locator('#grid [data-pokemon-id="18"]');
+  await pidgeot.click();
+  const megaPidgeot=p.getByRole('dialog',{name:'Pidgeot forms'}).locator('.card');
+  assert.equal((await megaPidgeot.boundingBox()).y,(await pidgeot.boundingBox()).y);
+  await megaPidgeot.click();
+  assert(await pidgeot.evaluate(e=>e.classList.contains('scope-selected')));
+  await toolbar.getByRole('button',{name:'NONE',exact:true}).click();
+  await p.waitForFunction(()=>TTS.state.builder.filter.scope.length===0);
+  await ids('mega&charizard');await p.locator('#grid [data-pokemon-id="6"]').click();await p.locator('#grid [data-pokemon-id="6"]').click();await p.getByRole('button',{name:'Commit Pokémon selection',exact:true}).click();
   if(await p.getByRole('button',{name:'Open filter actions',exact:true}).count())await p.getByRole('button',{name:'Open filter actions',exact:true}).click();
   await p.getByRole('button',{name:'Create Filter',exact:true}).click();const output=await p.locator('#output').inputValue();assert.equal((output.match(/megaevolve/g)||[]).length,1);assert(output.includes('charizard'));
   await p.locator('#tts-active button[data-filter-id]').first().click();await p.getByRole('button',{name:'EDIT',exact:true}).click();
