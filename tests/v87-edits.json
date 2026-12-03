@@ -1,0 +1,6 @@
+[
+  [
+    "#grid > .card:not(.form-anchor-open,.main-excluded,.selection-excluded){overflow:visible}",
+    "#grid > .card:not(.form-anchor-open,.main-excluded,.selection-excluded){\n content-visibility:visible;overflow:visible;border-color:transparent!important;background-clip:padding-box!important;\n transition-property:transform,background,box-shadow;\n}"
+  ]
+]

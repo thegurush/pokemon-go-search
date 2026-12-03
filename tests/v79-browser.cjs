@@ -16,9 +16,13 @@ async function checkMobileFrames(browser){
  A.equal(before.height,normal.height);
  const border=await kyurem.evaluate(card=>({
   shadow:getComputedStyle(card).boxShadow,
+  border:getComputedStyle(card).borderTopColor,
+  clip:getComputedStyle(card).backgroundClip,
   frame:getComputedStyle(card,'::before').maskImage
  }));
  A(!border.shadow.includes('0px 0px 0px 1px'),'Selection must not paint an outer cream stroke');
+ A.equal(border.border,'rgba(0, 0, 0, 0)','The layout border must not paint under the frame');
+ A.equal(border.clip,'padding-box');
  A.match(border.frame,/fill-rule/,'The selected frame and diagonals share one paint mask');
  await shaymin.tap();
  const shayminForms=narrow.getByRole('dialog',{name:'Shaymin forms'});
@@ -58,18 +62,20 @@ async function checkMobileFrames(browser){
    const screenshot=new Image();screenshot.src='data:image/png;base64,'+png;await screenshot.decode();
    const canvas=document.createElement('canvas');canvas.width=screenshot.width;canvas.height=screenshot.height;
    const ctx=canvas.getContext('2d');ctx.drawImage(screenshot,0,0);
-   ctx.fillStyle=getComputedStyle(card).borderTopColor;
+   ctx.fillStyle=getComputedStyle(card,'::before').backgroundColor;
    ctx.fillRect(canvas.width-1,0,1,1);
    const color=Array.from(ctx.getImageData(canvas.width-1,0,1,1).data).slice(0,3);
    const pixels=[];
-   for(const [x,y] of [[24,6],[canvas.width-24,canvas.height-24]]){
-    const column=ctx.getImageData(x,y,1,18).data;
-    for(let i=0;i<column.length;i+=4)pixels.push(Array.from(column.slice(i,i+3)));
+   // Sample through the old border edge and the rounded join at both ends.
+   const {width,height}=canvas;
+   for(const [left,top,w,h] of [[18,6,9,12],[6,18,12,9],[width-27,height-18,9,12],[width-18,height-27,12,9]]){
+    const join=ctx.getImageData(left,top,w,h).data;
+    for(let i=0;i<join.length;i+=4)pixels.push(Array.from(join.slice(i,i+3)));
    }
    return {pixels,color};
   },encoded);
   A(pixels.every(rgb=>rgb.every((channel,i)=>Math.abs(channel-color[i])<=2)),
-   'The enlarged frame must paint a solid color across the former corner seam: '+JSON.stringify({color,pixels}));
+   'The enlarged frame must paint a solid color across the former corner seam');
  };
  await assertSolidCorner();
  await alakazam.tap();
@@ -202,7 +208,7 @@ module.exports=async browser=>{
    const card=document.querySelector(selector);
    if(!card||card.classList.contains('form-anchor-open'))return false;
    const style=getComputedStyle(card);
-   return style.borderTopColor===border&&style.boxShadow.includes('inset');
+   return getComputedStyle(card,'::before').backgroundColor===border&&style.boxShadow.includes('inset');
   },{selector:'#grid > [data-pokemon-id="6"]',border:expectedBorder});
   A.match(await anchor.evaluate(e=>getComputedStyle(e).boxShadow),/inset/);
   let state=await page.evaluate(()=>({...TTS.state.main}));A.equal(state['form:deck/charizard_mega_x'],'include');A(!state['6']);A(!/@[123]|!shadow/.test(await page.locator('#output').inputValue()));
@@ -244,7 +250,15 @@ module.exports=async browser=>{
   await page.keyboard.press('Escape');
   A.equal(await zamazenta.locator('.name').textContent(),'Zamazenta');
   await search.fill('bestfire');const card=page.locator('#grid .ranked-attacker:not(.selected):not(.main-excluded)').first();
-  const colors=await card.evaluate(e=>[getComputedStyle(e).borderTopColor,getComputedStyle(e,'::before').backgroundColor,getComputedStyle(e,'::after').backgroundColor]);A(colors.every(c=>c===colors[0]));
+  const colors=await card.evaluate(e=>{
+   const expected=document.createElement('span');
+   expected.style.color='var(--attacker-border)';
+   e.append(expected);
+   const ink=getComputedStyle(expected).color;
+   expected.remove();
+   return [getComputedStyle(e,'::before').backgroundColor,ink];
+  });
+  A.equal(colors[0],colors[1],'The unified frame uses the ranked attacking-type color');
   const shadow=page.locator('.ranked-shadow').first();if(await shadow.count())A(Math.abs((await shadow.boundingBox()).width-58.24)<.1);
   for(const name of await page.locator('#grid .name').allTextContents())A(!name.includes('(Mega'),'Use compact form label');
   await search.fill('31bestfire');A.equal(await page.locator('#tts-message').innerText(),'Choose 1–30 attackers.');
