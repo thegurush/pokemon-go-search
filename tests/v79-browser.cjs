@@ -5,6 +5,55 @@ module.exports=async browser=>{
   const page=await browser.newPage({viewport:{width,height:844},hasTouch:true});const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('file://'+path.resolve('index.html'),{waitUntil:'domcontentloaded'});
   const search=page.locator('#search'),anchor=page.locator('#grid [data-pokemon-id="6"]'),picker=page.getByRole('dialog',{name:'Charizard forms'});
+  if(width===390){
+   // Leave the ordinary deck cards in place beneath the opened forms.
+   const charizard=page.locator('#grid [data-pokemon-id="6"]');
+   const normal=await charizard.evaluate(card=>{
+    const style=getComputedStyle(card),b=parseFloat(style.borderLeftWidth),r=parseFloat(style.borderRightWidth);
+    const corner=pseudo=>{const c=getComputedStyle(card,pseudo);return [c.width,c.height,c.clipPath];};
+    return {inner:card.getBoundingClientRect().width-b-r,b,r,gap:parseFloat(getComputedStyle(card.parentElement).columnGap),radius:style.borderTopLeftRadius,corners:[corner('::before'),corner('::after')]};
+   });
+   await charizard.tap();
+   A.equal(await picker.count(),1);
+   const shared=await picker.evaluate(group=>{
+    const frame=group.querySelector('.tts-form-outline');
+    const anchor=document.querySelector('.form-anchor-open');
+    const cards=[anchor,...group.querySelectorAll('.card')].sort((a,b)=>a.getBoundingClientRect().left-b.getBoundingClientRect().left);
+    return {
+     focusedForm:group.contains(document.activeElement),
+     dividers:getComputedStyle(group,'::before').backgroundColor===getComputedStyle(frame).borderTopColor,
+     accent:getComputedStyle(frame).borderTopColor,
+     top:frame.getBoundingClientRect().top,
+     radius:getComputedStyle(frame).borderTopLeftRadius,
+     corners:[...frame.children].map(c=>{const st=getComputedStyle(c);return [st.width,st.height,st.clipPath];}),
+     interiors:cards.map(c=>{const r=c.getBoundingClientRect(),st=getComputedStyle(c);return [r.left+parseFloat(st.borderLeftWidth),r.right-parseFloat(st.borderRightWidth),st.backgroundClip,st.outlineStyle];})
+    };
+   });
+   A.equal(shared.focusedForm,false,'Touch must not focus a form and introduce a native ring');
+   A(shared.dividers);A.equal(shared.radius,normal.radius);A.deepEqual(shared.corners,normal.corners);
+   for(const [i,[left,right,clip,outline]] of shared.interiors.entries()){
+    A(Math.abs(right-left-normal.inner)<.1);A.equal(clip,'padding-box');A.equal(outline,'none');
+    if(i)A(Math.abs(left-shared.interiors[i-1][1]-(normal.b+normal.r+normal.gap))<.1);
+   }
+   const image=await page.screenshot({path:'test-results/v83-charizard-full-deck.png',scale:'css'});
+   const pixels=await page.evaluate(async({encoded,interiors,top})=>{
+    const img=new Image();img.src='data:image/png;base64,'+encoded;await img.decode();
+    const canvas=document.createElement('canvas');canvas.width=img.width;canvas.height=img.height;
+    const context=canvas.getContext('2d');context.drawImage(img,0,0);
+    const sample=[];
+    for(let i=1;i<interiors.length;i++){
+     const left=Math.ceil(interiors[i-1][1])+1,right=Math.floor(interiors[i][0])-1;
+     for(const y of [top+15,top+44,top+77]){
+      for(let x=left;x<right;x++)sample.push(Array.from(context.getImageData(x,Math.floor(y),1,1).data).slice(0,3));
+     }
+    }
+    return sample;
+   },{encoded:image.toString('base64'),interiors:shared.interiors,top:shared.top});
+   const accent=shared.accent.match(/\d+/g).map(Number);
+   A(pixels.length>0&&pixels.every(rgb=>rgb.every((channel,i)=>Math.abs(channel-accent[i])<=2)),
+    'Full-deck Charizard seams must paint only the shared accent, with no blue sliver');
+   await page.keyboard.press('Escape');
+  }
   await search.fill('charizard');const deckBefore=await anchor.boundingBox();await anchor.click();A.equal(await picker.count(),1);A.equal(await page.locator('#output').inputValue(),'');
   const bounds=await picker.boundingBox();A(bounds.x>=0&&bounds.x+bounds.width<=width+1);A(bounds.y>=0&&bounds.y+bounds.height<=844+1);
   A.deepEqual(await anchor.boundingBox(),deckBefore,'Opening must not move deck');
@@ -42,7 +91,7 @@ module.exports=async browser=>{
   await anchor.click();const picked=picker.locator('[data-selection-key="form:deck/charizard_mega_x"]');
   A.equal(await picked.getAttribute('aria-pressed'),'true');
   const paint=await picked.evaluate(e=>{const css=getComputedStyle(e);return [css.backgroundColor,css.boxShadow,getComputedStyle(e,'::before').display];});
-  A.equal(paint[0],'rgba(0, 0, 0, 0)');A.match(paint[1],/inset/);A.equal(paint[2],'none');
+  A.equal(paint[0],await anchor.evaluate(e=>getComputedStyle(e).backgroundColor));A.match(paint[1],/inset/);A.equal(paint[2],'none');
   await picked.locator('img.sprite-ready').waitFor();
   const spriteSize=await picked.locator('img').evaluate(e=>Math.max(parseFloat(e.style.width),parseFloat(e.style.height)));
   A(spriteSize>=50&&spriteSize<=62,'Reopened form must use normal artwork sizing');
@@ -65,10 +114,10 @@ module.exports=async browser=>{
   A.deepEqual(await hisForms.locator('.name').allTextContents(),['Crowned Shield']);
   A.equal(await zamazenta.locator('.name').textContent(),'Hero');
   const divider=await hisForms.locator('.card').evaluate(e=>{
-   const style=getComputedStyle(e);
-   return [style.borderLeftColor,style.borderRightColor,getComputedStyle(e.closest('.tts-form-picker'),'::after').borderTopColor];
+   const group=e.closest('.tts-form-picker');
+   return [getComputedStyle(group,'::before').backgroundColor,getComputedStyle(group.querySelector('.tts-form-outline')).borderTopColor];
   });
-  A(divider.slice(0,2).includes(divider[2]),'Divider must use the shared outer border color');
+  A.equal(divider[0],divider[1],'Divider must use the shared outer border color');
   await page.keyboard.press('Escape');
   A.equal(await zamazenta.locator('.name').textContent(),'Zamazenta');
   await search.fill('bestfire');const card=page.locator('#grid .ranked-attacker:not(.selected):not(.main-excluded)').first();
