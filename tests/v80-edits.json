@@ -1,0 +1,54 @@
+[
+  [
+    ".tts-attacker-switches{display:flex;flex-direction:column;justify-content:center;gap:3px;flex:none;padding:0 5px}",
+    ".tts-attacker-switches{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:3px;flex:none;padding:0 3px}"
+  ],
+  [
+    ".tts-attacker-switches .tts-toggle{font-size:10px;display:flex;flex-direction:row;height:24px;min-height:24px;align-items:center;justify-content:space-between;gap:4px;padding:2px}",
+    ".tts-attacker-switches .tts-toggle{font-size:10px;display:flex;flex-direction:column;height:39px;min-height:39px;align-items:center;justify-content:center;gap:3px;padding:2px}\n.tts-attacker-switches .tts-toggle-label{text-transform:uppercase}\n.tts-attacker-switches .tts-switch-thumb{top:50%;left:2px;transform:translateY(-50%)}\n.tts-attacker-switches .tts-toggle[aria-checked=true] .tts-switch-thumb{left:calc(100% - 13px);transform:translateY(-50%)}"
+  ],
+  [
+    ".tts-form-picker{position:fixed;z-index:1000;background:var(--panel);border:3px solid var(--cream);border-radius:9px;padding:5px;box-shadow:3px 4px 0 #18221f;overflow:auto;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start}\n.tts-form-picker .card{flex:none}\n.card.forms-selected:not(.selected):not(.main-excluded){border-color:var(--cream)}",
+    "/* V80: same-row forms share the original card's accent, without a dialog frame. */\n.tts-form-picker{position:fixed;z-index:1000;pointer-events:none;height:var(--card-h)}\n.tts-form-segment{position:absolute;top:0;height:100%;display:flex;gap:var(--form-gap);background:var(--form-accent);border-radius:7px;overflow-x:auto;overflow-y:hidden;pointer-events:auto;scrollbar-width:none}\n.tts-form-segment::-webkit-scrollbar{display:none}\n.tts-form-picker .card{flex:none;box-shadow:none;border-color:var(--form-accent)}\n.tts-form-picker .card.selected,.tts-form-picker .card.scope-selected{border-color:var(--form-accent);background:var(--cream)!important;box-shadow:none}\n.tts-form-picker .card.selected .name,.tts-form-picker .card.scope-selected .name{color:var(--bg)}\n.card.form-anchor-open{z-index:1001}\n.card.forms-selected:not(.selected):not(.main-excluded):not(.scope-selected){box-shadow:inset 0 0 0 3px var(--cream),4px 4px 0 #0003}"
+  ],
+  [
+    "function closeFormPicker(){formPicker?.remove();formPicker=null;formAnchor=null;}",
+    "function closeFormPicker(){formAnchor?.classList.remove('form-anchor-open');formPicker?.remove();formPicker=null;formAnchor=null;}"
+  ],
+  [
+    "function openFormPicker(anchor,p){\n if(formAnchor===anchor){chooseCard(p);return;}\n closeFormPicker();formAnchor=anchor;\n const box=el('div','tts-form-picker');formPicker=box;box.setAttribute('role','dialog');box.setAttribute('aria-label',p.name+' forms');\n const choices=[p,...availableForms(p.id).map(f=>({...f,id:'form:'+f.key,formChoice:true}))];\n for(const choice of choices){\n  const card=anchor.cloneNode(true);card.querySelectorAll('.tts-badges,.ranked-shadow').forEach(x=>x.remove());\n  card.querySelector('.name').textContent=choice===p?'Original':shortFormName(choice);\n  const img=card.querySelector('img');img.removeAttribute('style');img.className='sprite';img.dataset.spriteUrl=choice.sprite||SPRITE_BASE+p.id+'.png';img.src=img.dataset.spriteUrl;img.loading='eager';img.onload=()=>queueSpriteNormalization(img);\n  decorateCard(card,{...choice,formChoice:true});if(choice===p)card.querySelector('.name').textContent='Original';card.onclick=e=>{e.stopPropagation();chooseCard(choice);};box.append(card);\n }\n document.body.append(box);\n const rect=anchor.getBoundingClientRect(),vv=window.visualViewport,left=vv?.offsetLeft||0,top=vv?.offsetTop||0,width=vv?.width||innerWidth,height=vv?.height||innerHeight;\n const cardWidth=rect.width,gap=4,pad=16,cols=Math.max(1,Math.min(choices.length,Math.floor((width-pad)/(cardWidth+gap))));\n box.style.width=Math.min(width-12,cols*(cardWidth+gap)+12)+'px';\n const below=top+height-rect.bottom-8,above=rect.top-top-8,useBelow=below>=Math.min(2,Math.ceil(choices.length/cols))*(rect.height+gap)||below>=above;\n box.style.maxHeight=Math.max(40,Math.min(height-12,useBelow?below:above))+'px';\n box.style.left=Math.max(left+6,Math.min(rect.left,left+width-box.offsetWidth-6))+'px';\n box.style.top=Math.max(top+6,useBelow?rect.bottom+4:rect.top-box.offsetHeight-4)+'px';\n box.querySelector('button')?.focus({preventScroll:true});\n}\n",
+    "function openFormPicker(anchor,p){\n if(formAnchor===anchor){chooseCard(p);return;}\n closeFormPicker();formAnchor=anchor;anchor.classList.add('form-anchor-open');\n const box=el('div','tts-form-picker');formPicker=box;box.setAttribute('role','dialog');box.setAttribute('aria-label',p.name+' forms');\n const choices=availableForms(p.id).map(f=>({...f,id:'form:'+f.key,formChoice:true}));\n const rect=anchor.getBoundingClientRect(),gr=grid.getBoundingClientRect(),vv=window.visualViewport;\n const left=Math.max(gr.left,vv?.offsetLeft||0),right=Math.min(gr.right,(vv?.offsetLeft||0)+(vv?.width||innerWidth));\n const gap=parseFloat(getComputedStyle(grid).columnGap)||0,step=rect.width+gap;\n const nr=Math.max(0,Math.floor((right-rect.right)/step+.01)),nl=Math.max(0,Math.floor((rect.left-left)/step+.01));\n box.style.left=rect.left+'px';box.style.top=rect.top+'px';box.style.height=rect.height+'px';box.style.width=rect.width+'px';\n box.style.setProperty('--form-gap',gap+'px');box.style.setProperty('--form-accent',getComputedStyle(anchor).getPropertyValue('--accent'));\n function segment(items,slots,x){\n  if(!items.length||!slots)return;\n  const row=el('div','tts-form-segment');row.style.left=x+'px';row.style.width=(slots*step-gap)+'px';box.append(row);\n  for(const choice of items){\n   const card=anchor.cloneNode(true);card.classList.remove('form-anchor-open','forms-selected');card.querySelectorAll('.tts-badges,.ranked-shadow').forEach(x=>x.remove());\n   const img=card.querySelector('img');img.removeAttribute('style');for(const key of Object.keys(img.dataset))delete img.dataset[key];img.className='sprite sprite-pending';img.crossOrigin='anonymous';img.loading='eager';img.onload=()=>queueSpriteNormalization(img);img.dataset.spriteUrl=choice.sprite;img.src=choice.sprite;\n   decorateCard(card,choice);card.onclick=e=>{e.stopPropagation();chooseCard(choice);};row.append(card);\n  }\n }\n if(choices.length<=nr)segment(choices,choices.length,step);\n else if(choices.length<=nl)segment(choices,choices.length,-choices.length*step);\n else if(nr&&nl){segment(choices.slice(0,nr),nr,step);segment(choices.slice(nr),Math.min(nl,choices.length-nr),-Math.min(nl,choices.length-nr)*step);}\n else if(nr)segment(choices,nr,step);\n else if(nl)segment(choices,nl,-nl*step);\n else{closeFormPicker();return;}\n document.body.append(box);\n box.querySelector('button')?.focus({preventScroll:true});\n}\n"
+  ],
+  [
+    "b.classList.toggle('forms-selected',any);if(any)b.setAttribute('aria-pressed','true');",
+    "b.classList.toggle('forms-selected',any);if(any){b.setAttribute('aria-pressed','true');if(S.visit)b.classList.add('scope-selected');}"
+  ],
+  [
+    "window.addEventListener('resize',closeFormPicker);",
+    "window.addEventListener('scroll',e=>{if(e.target===document)closeFormPicker();},{passive:true});\nwindow.addEventListener('resize',closeFormPicker);"
+  ],
+  [
+    ".tts-form-segment::-webkit-scrollbar{display:none}",
+    ".tts-form-segment::-webkit-scrollbar{display:none}\n.tts-form-bridge{position:absolute;top:0;height:100%;width:var(--form-gap);background:var(--form-accent)}"
+  ],
+  [
+    "const row=el('div','tts-form-segment');row.style.left=x+'px';row.style.width=(slots*step-gap)+'px';box.append(row);",
+    "const row=el('div','tts-form-segment');row.style.left=x+'px';row.style.width=(slots*step-gap)+'px';box.append(row);\n  const bridge=el('span','tts-form-bridge');\n  bridge.style.left=(x<0?-gap:rect.width)+'px';\n  box.append(bridge);"
+  ],
+  [
+    "const img=card.querySelector('img');img.removeAttribute('style');",
+    "card.style.width=rect.width+'px';card.style.height=rect.height+'px';\n   const img=card.querySelector('img');img.removeAttribute('style');"
+  ],
+  [
+    "box.querySelector('button')?.focus({preventScroll:true});",
+    "const first=box.querySelector('button');first?.focus({preventScroll:true});"
+  ],
+  [
+    ".tts-form-picker{position:fixed;z-index:1000",
+    ".tts-form-picker{position:fixed;z-index:998"
+  ],
+  [
+    ".card.form-anchor-open{z-index:1001}",
+    ".card.form-anchor-open{z-index:999}"
+  ]
+]
