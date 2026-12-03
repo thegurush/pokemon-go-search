@@ -1,17 +1,98 @@
 'use strict';
 const A=require('assert/strict'),path=require('path');
+async function checkMobileFrames(browser){
+ const narrow=await browser.newPage({viewport:{width:184,height:620},deviceScaleFactor:3,hasTouch:true});
+ await narrow.goto('file://'+path.resolve('index.html'),{waitUntil:'domcontentloaded'});
+ await narrow.locator('#search').fill('kyu,shay');
+ const shaymin=narrow.locator('#grid > [data-pokemon-id="492"]');
+ const kyurem=narrow.locator('#grid > [data-pokemon-id="646"]');
+ const mimikyu=narrow.locator('#grid > [data-pokemon-id="778"]');
+ await kyurem.tap();
+ await kyurem.tap();
+ A.equal(await kyurem.getAttribute('aria-pressed'),'true');
+ const before=await kyurem.boundingBox();
+ const normal=await shaymin.boundingBox();
+ A.equal(before.width,normal.width);
+ A.equal(before.height,normal.height);
+ const border=await kyurem.evaluate(card=>({
+  shadow:getComputedStyle(card).boxShadow,
+  frame:getComputedStyle(card,'::before').maskImage
+ }));
+ A(!border.shadow.includes('0px 0px 0px 1px'),'Selection must not paint an outer cream stroke');
+ A.match(border.frame,/fill-rule/,'The selected frame and diagonals share one paint mask');
+ await shaymin.tap();
+ const shayminForms=narrow.getByRole('dialog',{name:'Shaymin forms'});
+ A.equal(await shayminForms.count(),1);
+ A.equal(await kyurem.evaluate(card=>getComputedStyle(card).visibility),'hidden',
+  'Selected Kyurem must not paint behind the expanded Shaymin forms');
+ A(await mimikyu.isVisible(),'A card on the next row stays visible');
+ A.deepEqual(await kyurem.evaluate(card=>{
+  const {x,y,width,height}=card.getBoundingClientRect();
+  return {x,y,width,height};
+ }),before);
+ await shayminForms.getByText('Sky',{exact:true}).tap();
+ A.equal(await shayminForms.count(),0);
+ A(await kyurem.isVisible(),'Closing the picker restores Kyurem');
+ A.equal(await kyurem.getAttribute('aria-pressed'),'true');
+ await narrow.locator('#search').fill('meowth,persian,psyduck');
+ const meowth=narrow.locator('#grid > [data-pokemon-id="52"]');
+ await meowth.tap();
+ const meowthForms=narrow.getByRole('dialog',{name:'Meowth forms'});
+ const displacement=await meowthForms.locator('.card').first().evaluate(form=>{
+  const anchor=document.querySelector('.form-anchor-open');
+  const main=anchor.closest('main');
+  const previous=main.style.getPropertyValue('padding-top');
+  // Reproduce the header reservation change, then measure both cards in the same layout.
+  main.style.setProperty('padding-top',parseFloat(getComputedStyle(main).paddingTop)+24+'px','important');
+  const delta=form.getBoundingClientRect().y-anchor.getBoundingClientRect().y;
+  main.style.setProperty('padding-top',previous,'important');
+  return delta;
+ });
+ A(Math.abs(displacement)<1,'Meowth and its forms must move together as the header reservation changes: '+displacement);
+ await narrow.keyboard.press('Escape');
+ await narrow.locator('#search').fill('alakazam');
+ const alakazam=narrow.locator('#grid > [data-pokemon-id="65"]');
+ const assertSolidCorner=async()=>{
+  const encoded=(await alakazam.screenshot()).toString('base64');
+  const {pixels,color}=await alakazam.evaluate(async(card,png)=>{
+   const screenshot=new Image();screenshot.src='data:image/png;base64,'+png;await screenshot.decode();
+   const canvas=document.createElement('canvas');canvas.width=screenshot.width;canvas.height=screenshot.height;
+   const ctx=canvas.getContext('2d');ctx.drawImage(screenshot,0,0);
+   ctx.fillStyle=getComputedStyle(card).borderTopColor;
+   ctx.fillRect(canvas.width-1,0,1,1);
+   const color=Array.from(ctx.getImageData(canvas.width-1,0,1,1).data).slice(0,3);
+   const pixels=[];
+   for(const [x,y] of [[24,6],[canvas.width-24,canvas.height-24]]){
+    const column=ctx.getImageData(x,y,1,18).data;
+    for(let i=0;i<column.length;i+=4)pixels.push(Array.from(column.slice(i,i+3)));
+   }
+   return {pixels,color};
+  },encoded);
+  A(pixels.every(rgb=>rgb.every((channel,i)=>Math.abs(channel-color[i])<=2)),
+   'The enlarged frame must paint a solid color across the former corner seam: '+JSON.stringify({color,pixels}));
+ };
+ await assertSolidCorner();
+ await alakazam.tap();
+ await alakazam.tap();
+ await alakazam.evaluate(async card=>{
+  await Promise.all(card.getAnimations().map(animation=>animation.finished));
+ });
+ A.equal(await alakazam.getAttribute('aria-pressed'),'true');
+ await assertSolidCorner();
+ await narrow.close();
+}
 module.exports=async browser=>{
+ await checkMobileFrames(browser);
  for(const width of [320,390,844,1280]){
   const page=await browser.newPage({viewport:{width,height:844},hasTouch:true});const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('file://'+path.resolve('index.html'),{waitUntil:'domcontentloaded'});
-  const search=page.locator('#search'),anchor=page.locator('#grid [data-pokemon-id="6"]'),picker=page.getByRole('dialog',{name:'Charizard forms'});
+  const search=page.locator('#search'),anchor=page.locator('#grid > [data-pokemon-id="6"]'),picker=page.getByRole('dialog',{name:'Charizard forms'});
   if(width===390){
    // Leave the ordinary deck cards in place beneath the opened forms.
-   const charizard=page.locator('#grid [data-pokemon-id="6"]');
+   const charizard=page.locator('#grid > [data-pokemon-id="6"]');
    const normal=await charizard.evaluate(card=>{
     const style=getComputedStyle(card),b=parseFloat(style.borderLeftWidth),r=parseFloat(style.borderRightWidth);
-    const corner=pseudo=>{const c=getComputedStyle(card,pseudo);return [c.width,c.height,c.clipPath];};
-    return {inner:card.getBoundingClientRect().width-b-r,b,r,gap:parseFloat(getComputedStyle(card.parentElement).columnGap),radius:style.borderTopLeftRadius,corners:[corner('::before'),corner('::after')]};
+    return {inner:card.getBoundingClientRect().width-b-r,b,r,gap:parseFloat(getComputedStyle(card.parentElement).columnGap),radius:style.borderTopLeftRadius,frame:getComputedStyle(card,'::before').maskImage};
    });
    await charizard.tap();
    A.equal(await picker.count(),1);
@@ -37,7 +118,11 @@ module.exports=async browser=>{
     };
    });
    A.equal(shared.focusedForm,false,'Touch must not focus a form and introduce a native ring');
-   A(shared.dividers);A.equal(shared.radius,normal.radius);A.deepEqual(shared.corners,normal.corners);
+   A(shared.dividers);A.equal(shared.radius,normal.radius);A.match(normal.frame,/fill-rule/);
+   A.deepEqual(shared.corners,[
+    ['24px','24px','polygon(0px 0px, 100% 0px, 0px 100%)'],
+    ['22px','22px','polygon(100% 0px, 100% 100%, 0px 100%)']
+   ],'The shared diagonal fills must reach the outer edge of the frame');
    for(const {radii,fills} of shared.panelCorners){
     A.deepEqual(radii,Array(4).fill(normal.radius),'Each panel uses the normal card radius at all corners');
     A.deepEqual(fills,['none','none'],'Diagonal fills belong only to the shared outline');
@@ -90,11 +175,21 @@ module.exports=async browser=>{
   const baseBorder=await anchor.evaluate(e=>getComputedStyle(e).getPropertyValue('--accent').trim());
   const expectedBorder=await anchor.evaluate((e,color)=>{const swatch=document.createElement('span');swatch.style.color=color;e.append(swatch);const rgb=getComputedStyle(swatch).color;swatch.remove();return rgb;},baseBorder);
   const scale=await page.context().newCDPSession(page);
-  const relativeX=async()=> (await forms.first().boundingBox()).x-(await anchor.boundingBox()).x;
-  const offsetBeforeZoom=await relativeX();
+  const beforeZoom=await forms.first().evaluate(form=>{
+   const anchor=document.querySelector('.form-anchor-open');
+   return {
+    x:form.getBoundingClientRect().x-anchor.getBoundingClientRect().x,
+    padding:getComputedStyle(anchor.closest('main')).paddingTop
+   };
+  });
   await scale.send('Emulation.setPageScaleFactor',{pageScaleFactor:1.5});
-  await page.waitForFunction(()=>visualViewport.scale>1);
-  A(Math.abs(await relativeX()-offsetBeforeZoom)<1);
+  await page.waitForFunction(padding=>visualViewport.scale>1&&getComputedStyle(document.querySelector('main')).paddingTop!==padding,beforeZoom.padding);
+  const zoomed=await forms.first().evaluate(form=>{
+   const anchor=document.querySelector('.form-anchor-open').getBoundingClientRect(),rect=form.getBoundingClientRect();
+   return {x:rect.x-anchor.x,y:rect.y-anchor.y};
+  });
+  A(Math.abs(zoomed.x-beforeZoom.x)<1,'The form stays in the same grid column during zoom');
+  A(Math.abs(zoomed.y)<1,'The form stays aligned when zoom changes the header reservation');
   await scale.send('Emulation.setPageScaleFactor',{pageScaleFactor:1});
   await scale.detach();
   await picker.dispatchEvent('wheel',{deltaY:30});A.equal(await picker.count(),0);
@@ -108,7 +203,7 @@ module.exports=async browser=>{
    if(!card||card.classList.contains('form-anchor-open'))return false;
    const style=getComputedStyle(card);
    return style.borderTopColor===border&&style.boxShadow.includes('inset');
-  },{selector:'#grid [data-pokemon-id="6"]',border:expectedBorder});
+  },{selector:'#grid > [data-pokemon-id="6"]',border:expectedBorder});
   A.match(await anchor.evaluate(e=>getComputedStyle(e).boxShadow),/inset/);
   let state=await page.evaluate(()=>({...TTS.state.main}));A.equal(state['form:deck/charizard_mega_x'],'include');A(!state['6']);A(!/@[123]|!shadow/.test(await page.locator('#output').inputValue()));
   await anchor.click();const picked=picker.locator('[data-selection-key="form:deck/charizard_mega_x"]');
@@ -129,14 +224,14 @@ module.exports=async browser=>{
   await page.getByRole('switch',{name:'SELECTED',exact:true}).click();A.equal(await anchor.count(),1);await page.getByRole('switch',{name:'SELECTED',exact:true}).click();
   await anchor.click();await anchor.click();state=await page.evaluate(()=>({...TTS.state.main}));A.equal(state['6'],'include');A.equal(await picker.count(),0);
   await page.getByRole('switch',{name:'EXCLUDE',exact:true}).click();await anchor.click();await picker.locator('[data-selection-key="form:deck/charizard_mega_y"]').click();A.equal(await page.evaluate(()=>TTS.state.main['form:deck/charizard_mega_y']),'exclude');
-  await search.fill('deoxys');await page.locator('#grid [data-pokemon-id="386"]').click();A.deepEqual(await page.locator('.tts-form-picker .name').allTextContents(),['Attack','Defense','Speed']);await page.keyboard.press('Escape');
+  await search.fill('deoxys');await page.locator('#grid > [data-pokemon-id="386"]').click();A.deepEqual(await page.locator('.tts-form-picker .name').allTextContents(),['Attack','Defense','Speed']);await page.keyboard.press('Escape');
   await search.fill('pikachu');
-  const pikachu=page.locator('#grid [data-pokemon-id="25"]');
+  const pikachu=page.locator('#grid > [data-pokemon-id="25"]');
   await pikachu.click();
   A.equal(await page.locator('.tts-form-picker').count(),0,'Costumes must not open a form picker');
   await pikachu.click();
   await search.fill('zamazenta');
-  const zamazenta=page.locator('#grid [data-pokemon-id="889"]');
+  const zamazenta=page.locator('#grid > [data-pokemon-id="889"]');
   const hisForms=page.getByRole('dialog',{name:'Zamazenta forms'});
   await zamazenta.click();
   A.deepEqual(await hisForms.locator('.name').allTextContents(),['Crowned Shield']);
@@ -177,3 +272,5 @@ module.exports=async browser=>{
  }
  console.log('PASS V79 popup multi-form selection/deselection/exclusion, compact names, viewport fit, fixed switches, message and corner colors');
 };
+
+module.exports.checkMobileFrames=checkMobileFrames;
