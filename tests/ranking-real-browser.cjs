@@ -41,7 +41,13 @@ module.exports=async browser=>{
  await p.getByRole('button',{name:'Normal',exact:true}).click();await p.getByRole('button',{name:'Open filter actions',exact:true}).click();
  await p.getByRole('button',{name:'Exclude',exact:true}).click();await p.getByRole('button',{name:'Create Filter',exact:true}).click();
  const expectedLong=session.compile({},[{scope:[],portions:[{values:{attackers:{count:30,types:['normal'],moveset:true,elite:true}},exclude:true}]}],{ordinaryPortion:()=>({empty:true,valid:false})}).text;
- A.equal(await p.locator('#output').inputValue(),expectedLong,'Real UI must preserve the complete exclusion expression');
+ const actualLong=await p.locator('#output').inputValue();
+ const numericLong=await p.evaluate(text=>{
+  const speciesIds=new Map(POKEMON.filter(p=>/^[a-z]+$/i.test(p.name)).map(p=>[p.name.toLowerCase(),p.id]));
+  return text.replace(/(^|[&,])(!?)([a-z]+)(?=[&,]|$)/g,
+   (atom,separator,negation,name)=>speciesIds.has(name)?separator+negation+speciesIds.get(name):atom);
+ },actualLong);
+ A.equal(numericLong,expectedLong,'Readable species tokens must preserve the complete exclusion expression');
  const observed=require('./long-search-observed.json');
  A.equal(await p.evaluate(text=>TTSRankings.stringify({op:'and',args:text.split('&').map(c=>({op:'or',args:c.split(',').map(value=>({op:'atom',value}))}))}),observed.text),observed.text,'Browser compiler must accept the observed long query without truncation');
  await p.screenshot({path:'test-results/ranking-real-long-search.png'});

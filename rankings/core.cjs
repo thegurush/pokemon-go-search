@@ -169,7 +169,7 @@ function predicate(entries,forms,{moveset=false,exclude=false}={}){
  }
  return {ast:exclude?{op:'not',arg:ast}:ast,warnings:[...warnings]};
 }
-function stringify(ast,{maxClauses=1000,maxCharacters=20000,maxProducts=50000}={}){
+function stringify(ast,{maxClauses=1000,maxCharacters=20000,maxProducts=50000,formatAtom}={}){
  let products=0;
  const inv=s=>s.startsWith('!')?s.slice(1):'!'+s;
  function simplify(cs){
@@ -187,9 +187,14 @@ function stringify(ast,{maxClauses=1000,maxCharacters=20000,maxProducts=50000}={
   if((n.op==='and')!==neg)return simplify(parts.flat());
   return parts.reduce((a,b)=>{products+=a.length*b.length;if(products>maxProducts)fail('Search expression too complex');return simplify(a.flatMap(x=>b.map(y=>x.concat(y))));},[[]]);
  }
- const text=cnf(ast).map(c=>c.length?c.join(','):'0&!0').join('&');
+ const clauses=cnf(ast);
+ const serialize=render=>clauses.map(c=>c.length?c.map(render).join(','):'0&!0').join('&');
+ const text=serialize(value=>value);
  if(text.length>maxCharacters)fail('Search expression too long');
- return text;
+ // Apply names after simplifying numeric identity and keep the compact output
+ // if the longer spelling would cross the existing search size limit.
+ const readable=formatAtom?serialize(formatAtom):text;
+ return readable.length<=maxCharacters?readable:text;
 }
 const api={TYPES,count,parseTerm,parseSearch,validateForms,validatePairs,rank,selectGroups,setMoveset,setType,predicate,stringify};
 if(typeof module!=='undefined')module.exports=api;else root.TTSRankings=api;

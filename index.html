@@ -838,10 +838,17 @@ main:has(> .tts-form-picker){position:relative}
 }
 .card.form-anchor-open{z-index:999}
 .card.form-anchor-open::before,.card.form-anchor-open::after,.tts-form-picker .card::before,.tts-form-picker .card::after{display:none}
-.tts-form-picker{z-index:999}
+.tts-form-picker{z-index:auto;box-shadow:none}
 .card.form-anchor-open{z-index:998}
 .tts-form-picker{background:none}
-.tts-form-picker::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--form-fill);clip-path:polygon(0 0,var(--anchor-start) 0,var(--anchor-start) 100%,var(--anchor-end) 100%,var(--anchor-end) 0,100% 0,100% 100%,0 100%)}
+/* Paint one uninterrupted fill underneath the anchor and its neighbors. */
+.tts-form-picker::before{
+ content:'';position:absolute;inset:0;z-index:997;border-radius:inherit;
+ background:var(--form-fill);box-shadow:4px 4px 0 #0003;
+}
+.tts-form-picker::after,.tts-form-segment{z-index:999}
+.tts-form-picker .tts-form-segment[data-side=right] > .card{border-left-color:var(--form-accent)!important}
+.tts-form-picker .tts-form-segment[data-side=left] > .card{border-right-color:var(--form-accent)!important}
 main .card.form-anchor-open{background:var(--card-base)!important}
 .card.form-anchor-open.selected,.card.form-anchor-open.scope-selected,.tts-form-picker .card.selected,.tts-form-picker .card.scope-selected{
  box-shadow:inset 0 0 0 3px var(--cream)!important;
@@ -1522,7 +1529,7 @@ function predicate(entries,forms,{moveset=false,exclude=false}={}){
  }
  return {ast:exclude?{op:'not',arg:ast}:ast,warnings:[...warnings]};
 }
-function stringify(ast,{maxClauses=1000,maxCharacters=20000,maxProducts=50000}={}){
+function stringify(ast,{maxClauses=1000,maxCharacters=20000,maxProducts=50000,formatAtom}={}){
  let products=0;
  const inv=s=>s.startsWith('!')?s.slice(1):'!'+s;
  function simplify(cs){
@@ -1540,9 +1547,14 @@ function stringify(ast,{maxClauses=1000,maxCharacters=20000,maxProducts=50000}={
   if((n.op==='and')!==neg)return simplify(parts.flat());
   return parts.reduce((a,b)=>{products+=a.length*b.length;if(products>maxProducts)fail('Search expression too complex');return simplify(a.flatMap(x=>b.map(y=>x.concat(y))));},[[]]);
  }
- const text=cnf(ast).map(c=>c.length?c.join(','):'0&!0').join('&');
+ const clauses=cnf(ast);
+ const serialize=render=>clauses.map(c=>c.length?c.map(render).join(','):'0&!0').join('&');
+ const text=serialize(value=>value);
  if(text.length>maxCharacters)fail('Search expression too long');
- return text;
+ // Apply names after simplifying numeric identity and keep the compact output
+ // if the longer spelling would cross the existing search size limit.
+ const readable=formatAtom?serialize(formatAtom):text;
+ return readable.length<=maxCharacters?readable:text;
 }
 const api={TYPES,count,parseTerm,parseSearch,validateForms,validatePairs,rank,selectGroups,setMoveset,setType,predicate,stringify};
 if(typeof module!=='undefined')module.exports=api;else root.TTSRankings=api;
@@ -1580,7 +1592,7 @@ function create(snapshot){
  const targetKey=form=>'form:'+form;
  function formForTarget(key){
   if(typeof key!=='string'||!key.startsWith('form:'))return null;
-  const f=forms.get(key.slice(5));if(!f)fail('Unknown ranked selection: '+key);return f;
+  const f=forms.get(key.replace(/^form:(?:deck\/)?/,''));if(!f)fail('Unknown ranked selection: '+key);return f;
  }
  function rows(groups,elite=true){return R.selectGroups(data.rankings[elite?'elite':'ordinary'],groups).map(row=>{
   const f=forms.get(row.form);
@@ -1601,13 +1613,43 @@ function create(snapshot){
   const result=R.predicate(entries,data.forms,{moveset:!!value.moveset,exclude});
   return {...result,entries,empty:false,valid:true,scope:[...scope]};
  }
+ function selectionForm(key){
+  const form=formForTarget(key);
+  if(!form||form.shadow||!key.startsWith('form:deck/'))return form;
+  const regional={Alola:'alola',Galarian:'galar',Galarian_standard:'galar',Hisuian:'hisui',Paldea:'paldea',Paldea_combat:'paldea',Paldea_aqua:'paldea',Paldea_blaze:'paldea'};
+  const sourceForm=/\(([^()]*)\)$/.exec(form.name)?.[1];
+  const region=regional[form.upstreamForm]||({Alolan:'alola',Galarian:'galar',Hisuian:'hisui',Paldean:'paldea'})[sourceForm];
+  const terms=[String(form.species)];
+  let limitation='';
+  if(region){
+   terms.push(region);
+   if(form.species===128){
+    if(form.key==='tauros_aqua')terms.push('water');
+    else if(form.key==='tauros_blaze')terms.push('fire');
+    else terms.push('!water','!fire');
+   }
+  }else if(form.key==='zacian_crowned_sword'||form.key==='zamazenta_crowned_shield'){
+   terms.push(form.species===888?'@behemoth blade':'@behemoth bash');
+  }else if(/^Mega(?: [XY])?$|^Primal$/.test(sourceForm||'')){
+   terms.push('megaevolve');
+   if(form.species===80)terms.push('!galar');
+   limitation='Only specimens currently eligible to transform match.';
+   if(/ [XY]$/.test(sourceForm))limitation+=' The Mega branches cannot be separated.';
+  }else if(form.key==='shaymin_sky'){
+   terms.push('flying');
+  }else return {...form,search:{...form.search,
+   terms:form.search.terms.filter(term=>term!=='!shadow'),
+   limitation:form.search.limitation?.replace('Species and Shadow status only','Species only')
+  }};
+  return {...form,search:{terms,accuracy:limitation?'partial':'exact',limitation}};
+ }
  function identify(key){
-  const f=formForTarget(key);
-  if(f)return R.predicate([{form:f.key}],data.forms);
+  const f=selectionForm(key);
+  if(f)return R.predicate([{form:f.key}],[f]);
   if(!/^\d+$/.test(String(key))||Number(key)<1)fail('Unknown species selection');
   return {ast:{op:'atom',value:String(key)},warnings:[]};
  }
- function compile(main,filters,{ordinaryPortion,ordinaryToken=id=>String(id)}={}){
+ function compile(main,filters,{ordinaryPortion,ordinaryToken=id=>String(id),formatAtom}={}){
   if(typeof ordinaryPortion!=='function')fail('Existing portion compiler required');
   const warnings=new Set(),and=args=>({op:'and',args}),or=args=>({op:'or',args}),not=arg=>({op:'not',arg});
   const collect=p=>{p.warnings?.forEach(w=>warnings.add(w));return p.ast;};
@@ -1634,11 +1676,11 @@ function create(snapshot){
   const domain=new Set(Object.keys(main).filter(k=>main[k]==='include'));for(const f of valid)for(const k of f.scope)domain.add(String(k));
   const terms=[];if(domain.size)terms.push(or([...domain].map(target)));
   for(const key of Object.keys(main).filter(k=>main[k]==='exclude')){
-   const f=formForTarget(key);if(f&&f.search.accuracy!=='exact')warnings.add(f.name+': '+f.search.limitation+' Exclusion also removes these broader matches.');
+   const f=selectionForm(key);if(f&&f.search.accuracy!=='exact')warnings.add(f.name+': '+f.search.limitation+(f.search.terms.includes('megaevolve')?' Exclusion affects only eligible specimens.':' Exclusion also removes these broader matches.'));
    terms.push(not(target(key)));
   }
   for(const f of valid)terms.push(f.scope.length?or([not(or(f.scope.map(target))),f.ast]):f.ast);
-  return {text:R.stringify(and(terms)),warnings:[...warnings]};
+  return {text:R.stringify(and(terms),{formatAtom}),warnings:[...warnings]};
  }
  function compiler(existing){
   function portion(p){
@@ -1866,12 +1908,24 @@ normalizeSprite=function(img){
 };
 search.removeEventListener('input',originalRender);
 const pkm=new Map(POKEMON.map(p=>[p.id,p]));
-function token(id){const p=pkm.get(id);if(!p)return String(id);const clean=norm(p.name).replace(/[^a-z0-9]/g,'');return /^[a-z]+$/i.test(p.name)&&p.name!=='Meganium'?clean:String(id);}
+// Pokémon GO name searches can match a longer species name. Keep exact IDs
+// for prefix collisions, punctuation, and the existing Mega keyword conflict.
+const speciesNames=POKEMON.map(p=>({id:p.id,name:norm(p.name).replace(/[^a-z0-9]/g,'')}));
+const readableSpecies=new Map(speciesNames.filter(({id,name})=>
+ /^[a-z]+$/i.test(pkm.get(id).name)&&name!=='meganium'&&
+ !speciesNames.some(other=>other.id!==id&&other.name.startsWith(name))
+).map(({id,name})=>[id,name]));
+function token(id){return readableSpecies.get(Number(id))??String(id);}
+function readableSearchAtom(atom){
+ const match=/^(!?)([1-9]\d*)$/.exec(atom);
+ return match?match[1]+token(match[2]):atom;
+}
 function current(){return S.builder?.filter.portions[S.builder.index];}
 function val(){return current()?.values||{};}
 function familyColor(f){const fill=FAMILIES[f]?.[1]||'#64829a';return fill.match(/#[0-9a-f]{6}/i)?.[0]||fill;}
 function criterionPaint(key){const role={generation:'generation',megalevel:'mega',size:'size',maxkind:'max',catch:'catch',evolution:'evolution',background:'background',customtag:'tags',tagmode:'tags'}[key]||key,id=TTSIcons.routes.groups[role]||TTSIcons.routes.families[role];return id?TTSIcons.fill(TTSIcons.row(id)):'var(--cream)';}
 function shortRankingMessage(text){
+ if(text.includes('Only specimens currently eligible'))return text.includes('branches cannot be separated')?'Mega-ready only. X/Y both match.':'Ready to transform only.';
  if(text.includes('Other forms may also match')||text.includes('other forms may also match')||text.includes('uniquely identify Apex'))return text.includes('Exclusion')?'Other forms may be excluded.':'Other forms may also match.';
  if(text.includes('Count must'))return 'Choose 1–30 attackers.';
  if(text.includes('Unknown attacking type'))return 'Type not recognized.';
@@ -2121,7 +2175,7 @@ function layoutSelectionSpacing(){if(toolbar.hidden)return;const buttons=[...too
 new ResizeObserver(layoutSelectionSpacing).observe(toolbar);
 function selectedCount(scope){return scope?(S.builder?.filter.scope.length||0):Object.values(S.main).filter(state=>!S.mainMode.exclude||state==='exclude').length;}
 function resetEmptySelected(scope,before){const mode=scope?S.filterMode:S.mainMode;if(mode.selected&&before>0&&selectedCount(scope)===0)mode.selected=false;}
-function bulk(on,scope,ids=results().map(p=>p.id)){const before=selectedCount(scope);if(!on)ids=[...new Set(ids.flatMap(id=>typeof id==='number'?[id,...availableForms(id).map(f=>'form:'+f.key)]:[id]))];if(scope){const set=new Set(S.builder.filter.scope);ids.forEach(id=>on?set.add(id):set.delete(id));S.builder.filter.scope=[...set];}else{ids.forEach(id=>{if(on)S.main[id]=S.mainMode.exclude?'exclude':'include';else if(!S.mainMode.exclude||S.main[id]==='exclude')delete S.main[id];});if(on&&ids.length)S.mainMode.boot=true;}resetEmptySelected(scope,before);refresh(true);}
+function bulk(on,scope,ids=results().map(p=>p.id)){const before=selectedCount(scope);if(!on)ids=[...new Set(ids.flatMap(id=>typeof id==='number'?[id,...availableForms(id).flatMap(f=>['form:deck/'+f.key,'form:'+f.key])]:[id]))];if(scope){const set=new Set(S.builder.filter.scope);ids.forEach(id=>on?set.add(id):set.delete(id));S.builder.filter.scope=[...set];}else{ids.forEach(id=>{if(on)S.main[id]=S.mainMode.exclude?'exclude':'include';else if(!S.mainMode.exclude||S.main[id]==='exclude')delete S.main[id];});if(on&&ids.length)S.mainMode.boot=true;}resetEmptySelected(scope,before);refresh(true);}
 function enterScope(){remember();S.visit={scope:[...S.builder.filter.scope]};renderUI();renderDeck();controlNotice('Apply filter to select pokemon.','#927D9E');}
 function leaveScope(commit){const before=selectedCount(true);if(!commit){S.builder.filter.scope=[...S.visit.scope];resetEmptySelected(true,before);}S.visit=null;clearMessage();refresh(true);}
 function save(){if(!C.filter(S.builder.filter).valid)return;S.actionsOpen=false;const b=S.builder,finished=clone(b.filter);finished.portions=finished.portions.filter(p=>!C.portion(p).empty);finished.portions.forEach(p=>delete p.provisional);if(b.editing){const i=S.filters.findIndex(f=>f.id===finished.id);S.filters[i]=finished;}else S.filters.push(finished);S.builder=null;S.visit=null;lastValid=[];clearMessage();S.popup=b.editing?finished.id:null;refresh(true);revealActive(finished.id);}
@@ -2264,7 +2318,7 @@ results=function(){const scope=!!S.visit,mode=scope?S.filterMode:S.mainMode,sele
    if(rows)return rows.filter(row=>!mode.selected||(scope?selectedScope.has(row.selectionKey):mode.exclude?S.main[row.selectionKey]==='exclude':!!S.main[row.selectionKey])).map(row=>({...row,id:row.selectionKey,ranked:true}));
   }catch(e){notify(e.message,true,'Top Attackers');return [];}
  }
- if(mode.selected)pool=pool.filter(p=>[p.id,...availableForms(p.id).map(f=>'form:'+f.key)].some(id=>scope?selectedScope.has(id):mode.exclude?S.main[id]==='exclude':!!S.main[id]));
+ if(mode.selected)pool=pool.filter(p=>[p.id,...availableForms(p.id).flatMap(f=>['form:deck/'+f.key,'form:'+f.key])].some(id=>scope?selectedScope.has(id):mode.exclude?S.main[id]==='exclude':!!S.main[id]));
  const terms=norm(search.value).split('&').map(group=>group.split(',').map(t=>t.trim()).filter(Boolean)).filter(group=>group.length);
  if(terms.length)pool=pool.filter(p=>terms.every(group=>group.some(term=>matchesDeckTerm(p,term))));
  if(mode.evo){const chains=new Set(pool.map(p=>TTS_META[p.id].family));pool=POKEMON.filter(p=>chains.has(TTS_META[p.id].family));}return pool;
@@ -2291,15 +2345,27 @@ function breatheBadgeFilters(ids){
  const first=buttons[0];if(first&&!S.builder){const r=first.getBoundingClientRect(),v=active.getBoundingClientRect();if(r.left<v.left)active.scrollLeft-=v.left-r.left;else if(r.right>v.right)active.scrollLeft+=r.right-v.right;}
 }
 // V79 form choices use the same reviewed identities as ranked cards.
-let formPicker=null,formAnchor=null;
+let formPicker=null,formAnchor=null,formAnchorLabel=null;
 function shortFormName(p){
  const base=POKEMON.find(x=>x.id===(p.species||p.id))?.name;
  if(!base||!p.name.startsWith(base))return p.name;
  const extra=p.name.slice(base.length).trim().replace(/^\(|\)$/g,'').trim();
  return !extra||extra==='Shadow'?p.name:extra.replace(/,?\s*Shadow\b/g,'').trim();
 }
-function availableForms(id){return TTSSelectableForms.filter(f=>f.species===id&&!f.shadow&&shortFormName({...f,id:'form:'+f.key})!==f.name);}
-function closeFormPicker(){formAnchor?.classList.remove('form-anchor-open');formPicker?.remove();formPicker=null;formAnchor=null;}
+function isBaseForm(form){
+ // A roster entry with the species' default sprite represents the existing card.
+ return !form.spriteFallback&&form.sprite.endsWith('/'+form.species+'.png');
+}
+function availableForms(id){
+ return TTSSelectableForms.filter(f=>f.species===id&&!f.shadow&&f.species!==25&&!isBaseForm(f)&&shortFormName(f)!==f.name);
+}
+function closeFormPicker(){
+ if(formAnchor){
+  formAnchor.classList.remove('form-anchor-open');
+  if(formAnchorLabel!==null)formAnchor.querySelector('.name').textContent=formAnchorLabel;
+ }
+ formPicker?.remove();formPicker=null;formAnchor=null;formAnchorLabel=null;
+}
 function chooseCard(p){
  const scope=!!S.visit,before=selectedCount(scope);
  if(scope){const set=new Set(S.builder.filter.scope);set.has(p.id)?set.delete(p.id):set.add(p.id);S.builder.filter.scope=[...set];}
@@ -2310,7 +2376,7 @@ function openFormPicker(anchor,p){
  if(formAnchor===anchor){chooseCard(p);return;}
  closeFormPicker();formAnchor=anchor;anchor.classList.add('form-anchor-open');
  const box=el('div','tts-form-picker');formPicker=box;box.setAttribute('role','dialog');box.setAttribute('aria-label',p.name+' forms');
- const choices=availableForms(p.id).map(f=>({...f,id:'form:'+f.key,formChoice:true}));
+ const choices=availableForms(p.id).map(f=>({...f,id:'form:deck/'+f.key,formChoice:true}));
  const rect=anchor.getBoundingClientRect(),gr=grid.getBoundingClientRect();
  const deck=grid.parentElement,deckRect=deck.getBoundingClientRect();
  const left=gr.left,right=gr.right;
@@ -2327,7 +2393,7 @@ function openFormPicker(anchor,p){
   const row=el('div','tts-form-segment');
   const width=slots*step-gap;
   start=Math.min(start,x);end=Math.max(end,x+width);
-  row.dataset.offset=x;row.style.width=width+'px';box.append(row);
+  row.dataset.offset=x;row.dataset.side=x<0?'left':'right';row.style.width=width+'px';box.append(row);
   for(const choice of items){
    const card=anchor.cloneNode(true);
    card.classList.remove('form-anchor-open','forms-selected');
@@ -2350,9 +2416,14 @@ function openFormPicker(anchor,p){
  else{closeFormPicker();return;}
  box.style.left=(rect.left-deckRect.left+start)+'px';
  box.style.width=(end-start)+'px';
- box.style.setProperty('--anchor-start',(-start)+'px');
- box.style.setProperty('--anchor-end',(rect.width-start)+'px');
+ // The frame fill runs continuously beneath all cards.
  for(const row of box.children)row.style.left=(Number(row.dataset.offset)-start)+'px';
+ const base=TTSSelectableForms.find(f=>f.species===p.id&&isBaseForm(f));
+ if(base){
+  const label=anchor.querySelector('.name');
+  formAnchorLabel=label.textContent;
+  label.textContent=shortFormName(base);
+ }
  deck.append(box);
  const first=box.querySelector('button');first?.focus({preventScroll:true});
 }
@@ -2378,7 +2449,7 @@ window.addEventListener('resize',closeFormPicker);
 search.addEventListener('input',closeFormPicker);
 const decorated=new WeakMap();
 
-function decorateCard(b,p,knownKey){const counts=badgeCounts(p.id,knownKey),signature=JSON.stringify([S.main,!!S.visit,!!S.builder,S.builder?.filter.scope,counts]);if(decorated.get(b)===signature)return;decorated.set(b,signature);const state=S.main[p.id],scopePreview=!!S.builder?.filter.scope.includes(p.id);b.classList.toggle('scope-selected',scopePreview);b.classList.toggle('selection-excluded',scopePreview?counts.previewRed>0:state==='exclude');b.style.setProperty('--card-base',cardColor.get(p.species||p.id).bg);b.classList.toggle('selected',state==='include');b.classList.toggle('main-excluded',state==='exclude');b.classList.toggle('passive-main',!!S.visit&&!!state);b.setAttribute('aria-pressed',String(S.visit?S.builder.filter.scope.includes(p.id):!!state));b.classList.remove('forms-selected');if(!p.ranked&&!p.formChoice){const related=availableForms(p.id).map(f=>'form:'+f.key),any=related.some(id=>S.visit?S.builder.filter.scope.includes(id):!!S.main[id]);b.classList.toggle('forms-selected',any);if(any){b.setAttribute('aria-pressed','true');if(S.visit)b.classList.add('scope-selected');}}b.setAttribute('aria-label',p.name+(state?' — '+(state==='include'?'Included':'Excluded'):'')+(S.visit&&S.builder.filter.scope.includes(p.id)?' — filter selected':''));b.dataset.pokemonId=p.species||p.id;
+function decorateCard(b,p,knownKey){const counts=badgeCounts(p.id,knownKey),signature=JSON.stringify([S.main,!!S.visit,!!S.builder,S.builder?.filter.scope,counts]);if(decorated.get(b)===signature)return;decorated.set(b,signature);const state=S.main[p.id],scopePreview=!!S.builder?.filter.scope.includes(p.id);b.classList.toggle('scope-selected',scopePreview);b.classList.toggle('selection-excluded',scopePreview?counts.previewRed>0:state==='exclude');b.style.setProperty('--card-base',cardColor.get(p.species||p.id).bg);b.classList.toggle('selected',state==='include');b.classList.toggle('main-excluded',state==='exclude');b.classList.toggle('passive-main',!!S.visit&&!!state);b.setAttribute('aria-pressed',String(S.visit?S.builder.filter.scope.includes(p.id):!!state));b.classList.remove('forms-selected');if(!p.ranked&&!p.formChoice){const related=availableForms(p.id).flatMap(f=>['form:deck/'+f.key,'form:'+f.key]),any=related.some(id=>S.visit?S.builder.filter.scope.includes(id):!!S.main[id]);b.classList.toggle('forms-selected',any);if(any){b.setAttribute('aria-pressed','true');if(S.visit)b.classList.add('scope-selected');}}b.setAttribute('aria-label',p.name+(state?' — '+(state==='include'?'Included':'Excluded'):'')+(S.visit&&S.builder.filter.scope.includes(p.id)?' — filter selected':''));b.dataset.pokemonId=p.species||p.id;
  if(p.ranked||p.formChoice){b.querySelector('.name').textContent=shortFormName(p);b.title=p.name;}
  b.dataset.selectionKey=String(p.id);b.classList.toggle('ranked-attacker',!!p.ranked&&p.type!=='overall');
  if(p.ranked){
@@ -2402,7 +2473,7 @@ function updateFooter(){
  let next;
  try{
   if(rankingSession&&(Object.keys(S.main).some(k=>k.startsWith('form:'))||filters.some(f=>f.scope?.some(k=>String(k).startsWith('form:'))||f.portions.some(p=>p.values?.attackers)))){
-   const result=rankingSession.compile(S.main,filters,{ordinaryPortion:C.portion,ordinaryToken:token});next=result.text;
+   const result=rankingSession.compile(S.main,filters,{ordinaryPortion:C.portion,formatAtom:readableSearchAtom});next=result.text;
    if(result.warnings.length)notify(result.warnings.some(w=>w.includes('Exclusion'))?'Other forms may be excluded.':'Other forms may also match.',false);
   }else next=C.compile(S.main,filters,token);
  }catch(e){rankingCompileBlocked=true;notify(e.message,true,'Search string');copy.disabled=true;return;}

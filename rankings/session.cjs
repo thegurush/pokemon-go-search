@@ -30,7 +30,7 @@ function create(snapshot){
  const targetKey=form=>'form:'+form;
  function formForTarget(key){
   if(typeof key!=='string'||!key.startsWith('form:'))return null;
-  const f=forms.get(key.slice(5));if(!f)fail('Unknown ranked selection: '+key);return f;
+  const f=forms.get(key.replace(/^form:(?:deck\/)?/,''));if(!f)fail('Unknown ranked selection: '+key);return f;
  }
  function rows(groups,elite=true){return R.selectGroups(data.rankings[elite?'elite':'ordinary'],groups).map(row=>{
   const f=forms.get(row.form);
@@ -51,13 +51,43 @@ function create(snapshot){
   const result=R.predicate(entries,data.forms,{moveset:!!value.moveset,exclude});
   return {...result,entries,empty:false,valid:true,scope:[...scope]};
  }
+ function selectionForm(key){
+  const form=formForTarget(key);
+  if(!form||form.shadow||!key.startsWith('form:deck/'))return form;
+  const regional={Alola:'alola',Galarian:'galar',Galarian_standard:'galar',Hisuian:'hisui',Paldea:'paldea',Paldea_combat:'paldea',Paldea_aqua:'paldea',Paldea_blaze:'paldea'};
+  const sourceForm=/\(([^()]*)\)$/.exec(form.name)?.[1];
+  const region=regional[form.upstreamForm]||({Alolan:'alola',Galarian:'galar',Hisuian:'hisui',Paldean:'paldea'})[sourceForm];
+  const terms=[String(form.species)];
+  let limitation='';
+  if(region){
+   terms.push(region);
+   if(form.species===128){
+    if(form.key==='tauros_aqua')terms.push('water');
+    else if(form.key==='tauros_blaze')terms.push('fire');
+    else terms.push('!water','!fire');
+   }
+  }else if(form.key==='zacian_crowned_sword'||form.key==='zamazenta_crowned_shield'){
+   terms.push(form.species===888?'@behemoth blade':'@behemoth bash');
+  }else if(/^Mega(?: [XY])?$|^Primal$/.test(sourceForm||'')){
+   terms.push('megaevolve');
+   if(form.species===80)terms.push('!galar');
+   limitation='Only specimens currently eligible to transform match.';
+   if(/ [XY]$/.test(sourceForm))limitation+=' The Mega branches cannot be separated.';
+  }else if(form.key==='shaymin_sky'){
+   terms.push('flying');
+  }else return {...form,search:{...form.search,
+   terms:form.search.terms.filter(term=>term!=='!shadow'),
+   limitation:form.search.limitation?.replace('Species and Shadow status only','Species only')
+  }};
+  return {...form,search:{terms,accuracy:limitation?'partial':'exact',limitation}};
+ }
  function identify(key){
-  const f=formForTarget(key);
-  if(f)return R.predicate([{form:f.key}],data.forms);
+  const f=selectionForm(key);
+  if(f)return R.predicate([{form:f.key}],[f]);
   if(!/^\d+$/.test(String(key))||Number(key)<1)fail('Unknown species selection');
   return {ast:{op:'atom',value:String(key)},warnings:[]};
  }
- function compile(main,filters,{ordinaryPortion,ordinaryToken=id=>String(id)}={}){
+ function compile(main,filters,{ordinaryPortion,ordinaryToken=id=>String(id),formatAtom}={}){
   if(typeof ordinaryPortion!=='function')fail('Existing portion compiler required');
   const warnings=new Set(),and=args=>({op:'and',args}),or=args=>({op:'or',args}),not=arg=>({op:'not',arg});
   const collect=p=>{p.warnings?.forEach(w=>warnings.add(w));return p.ast;};
@@ -84,11 +114,11 @@ function create(snapshot){
   const domain=new Set(Object.keys(main).filter(k=>main[k]==='include'));for(const f of valid)for(const k of f.scope)domain.add(String(k));
   const terms=[];if(domain.size)terms.push(or([...domain].map(target)));
   for(const key of Object.keys(main).filter(k=>main[k]==='exclude')){
-   const f=formForTarget(key);if(f&&f.search.accuracy!=='exact')warnings.add(f.name+': '+f.search.limitation+' Exclusion also removes these broader matches.');
+   const f=selectionForm(key);if(f&&f.search.accuracy!=='exact')warnings.add(f.name+': '+f.search.limitation+(f.search.terms.includes('megaevolve')?' Exclusion affects only eligible specimens.':' Exclusion also removes these broader matches.'));
    terms.push(not(target(key)));
   }
   for(const f of valid)terms.push(f.scope.length?or([not(or(f.scope.map(target))),f.ast]):f.ast);
-  return {text:R.stringify(and(terms)),warnings:[...warnings]};
+  return {text:R.stringify(and(terms),{formatAtom}),warnings:[...warnings]};
  }
  function compiler(existing){
   function portion(p){
