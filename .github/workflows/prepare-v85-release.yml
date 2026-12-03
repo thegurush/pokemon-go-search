@@ -1,0 +1,100 @@
+# V85 checkpoint. Based on 43c9cb3. Python, preservation, and slider checks passed locally.
+# Browser tests run below. Only the v85-release branch is written.
+name: Test and prepare V85 release
+on:
+  push:
+    branches: [v79-testing, v85-testing]
+    paths: ['.github/workflows/prepare-v85-release.yml']
+permissions:
+  contents: write
+concurrency:
+  group: prepare-v85-release
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/v79-testing' || github.ref == 'refs/heads/v85-testing'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply the V85 changes to current main
+        run: |
+          base64 -d <<'PATCH' | gzip -d > /tmp/v85.patch
+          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
+          PATCH
+          echo '699799a6001c54173fd4bd54a9cde6300ec700556c7ada353685f3274dcc8878  /tmp/v85.patch' | sha256sum -c -
+          git apply --index /tmp/v85.patch
+          git diff --cached --check
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r updater/requirements.txt
+      - name: Updater, preservation and slider checks
+        run: |
+          python -m unittest discover -s tests -p 'test_*.py'
+          node tests/preservation.cjs
+          node tests/sliders.cjs
+      - run: npm install --no-save --package-lock=false playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - name: Browser checks including form selection and switch layout
+        run: node tests/browser.cjs
+      - name: Create release branch after tests pass
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'V85: round shared form panels and keep only outer diagonals'
+          git push origin HEAD:refs/heads/v85-release
+          echo 'Release branch ready for review at https://github.com/thegurush/pokemon-go-search/compare/main...v85-release?expand=1' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v85-browser-evidence
+          path: test-results/*.png
