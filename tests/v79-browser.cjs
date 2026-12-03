@@ -26,16 +26,22 @@ module.exports=async browser=>{
      top:frame.getBoundingClientRect().top,
      radius:getComputedStyle(frame).borderTopLeftRadius,
      corners:[...frame.children].map(c=>{const st=getComputedStyle(c);return [st.width,st.height,st.clipPath];}),
+     panelCorners:cards.map(card=>['::before','::after'].map(pseudo=>{
+      const style=getComputedStyle(card,pseudo);
+      return [style.width,style.height,style.clipPath];
+     })),
      interiors:cards.map(c=>{const r=c.getBoundingClientRect(),st=getComputedStyle(c);return [r.left+parseFloat(st.borderLeftWidth),r.right-parseFloat(st.borderRightWidth),st.backgroundClip,st.outlineStyle];})
     };
    });
    A.equal(shared.focusedForm,false,'Touch must not focus a form and introduce a native ring');
    A(shared.dividers);A.equal(shared.radius,normal.radius);A.deepEqual(shared.corners,normal.corners);
+   for(const corners of shared.panelCorners)A.deepEqual(corners,normal.corners);
    for(const [i,[left,right,clip,outline]] of shared.interiors.entries()){
     A(Math.abs(right-left-normal.inner)<.1);A.equal(clip,'padding-box');A.equal(outline,'none');
     if(i)A(Math.abs(left-shared.interiors[i-1][1]-(normal.b+normal.r+normal.gap))<.1);
    }
-   const image=await page.screenshot({path:'test-results/v83-charizard-full-deck.png',scale:'css'});
+   async function checkSeamPixels(path){
+   const image=await page.screenshot({path,scale:'css'});
    const pixels=await page.evaluate(async({encoded,interiors,top})=>{
     const img=new Image();img.src='data:image/png;base64,'+encoded;await img.decode();
     const canvas=document.createElement('canvas');canvas.width=img.width;canvas.height=img.height;
@@ -51,8 +57,19 @@ module.exports=async browser=>{
    },{encoded:image.toString('base64'),interiors:shared.interiors,top:shared.top});
    const accent=shared.accent.match(/\d+/g).map(Number);
    A(pixels.length>0&&pixels.every(rgb=>rgb.every((channel,i)=>Math.abs(channel-accent[i])<=2)),
-    'Full-deck Charizard seams must paint only the shared accent, with no blue sliver');
+    'Full-deck Charizard seams must paint only the shared accent, including when selected');
+   }
+   await checkSeamPixels('test-results/v84-charizard-unselected.png');
+   await charizard.tap();
+   A.equal(await charizard.getAttribute('aria-pressed'),'true');
+   await charizard.tap();
+   await picker.locator('.card').first().tap();
+   await charizard.tap();
+   A.equal(await picker.locator('.card').first().getAttribute('aria-pressed'),'true');
+   await checkSeamPixels('test-results/v84-charizard-selected.png');
    await page.keyboard.press('Escape');
+   await page.getByRole('button',{name:'NONE',exact:true}).click();
+   await page.waitForFunction(()=>Object.keys(TTS.state.main).length===0);
   }
   await search.fill('charizard');const deckBefore=await anchor.boundingBox();await anchor.click();A.equal(await picker.count(),1);A.equal(await page.locator('#output').inputValue(),'');
   const bounds=await picker.boundingBox();A(bounds.x>=0&&bounds.x+bounds.width<=width+1);A(bounds.y>=0&&bounds.y+bounds.height<=844+1);
@@ -91,7 +108,7 @@ module.exports=async browser=>{
   await anchor.click();const picked=picker.locator('[data-selection-key="form:deck/charizard_mega_x"]');
   A.equal(await picked.getAttribute('aria-pressed'),'true');
   const paint=await picked.evaluate(e=>{const css=getComputedStyle(e);return [css.backgroundColor,css.boxShadow,getComputedStyle(e,'::before').display];});
-  A.equal(paint[0],await anchor.evaluate(e=>getComputedStyle(e).backgroundColor));A.match(paint[1],/inset/);A.equal(paint[2],'none');
+  A.equal(paint[0],await anchor.evaluate(e=>getComputedStyle(e).backgroundColor));A.match(paint[1],/inset/);A.notEqual(paint[2],'none');
   await picked.locator('img.sprite-ready').waitFor();
   const spriteSize=await picked.locator('img').evaluate(e=>Math.max(parseFloat(e.style.width),parseFloat(e.style.height)));
   A(spriteSize>=50&&spriteSize<=62,'Reopened form must use normal artwork sizing');
