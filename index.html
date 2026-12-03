@@ -843,20 +843,14 @@ main:has(> .tts-form-picker){position:relative}
 .tts-form-segment[data-side=right]{border-radius:0 var(--form-radius) var(--form-radius) 0}
 .tts-form-segment::-webkit-scrollbar{display:none}
 .card.form-anchor-open,.tts-form-picker .tts-form-segment > .card{
- flex:none;border-color:var(--accent)!important;border-style:solid!important;box-shadow:none!important;border-radius:0;
+ flex:none;border-color:var(--accent)!important;border-style:solid!important;box-shadow:none!important;border-radius:var(--form-radius);
  background:var(--card-base) padding-box!important;transform:none;transition:none;
  outline:none;
 }
 .card.form-anchor-open{z-index:998}
-.card.form-anchor-open[data-form-edge=left]{border-radius:var(--form-radius) 0 0 var(--form-radius)}
-.card.form-anchor-open[data-form-edge=right]{border-radius:0 var(--form-radius) var(--form-radius) 0}
-/* Open panels keep their own regular corners, independent of selection paint. */
-:is(.card.form-anchor-open,.tts-form-picker .tts-form-segment > .card)::before{
- left:-1px;top:-1px;width:20px;height:20px;background:var(--accent);opacity:1;
-}
-:is(.card.form-anchor-open,.tts-form-picker .tts-form-segment > .card)::after{
- right:-1px;bottom:-1px;width:18px;height:18px;background:var(--accent);opacity:1;
-}
+/* The shared frame supplies the two diagonal fills at the ends of the group. */
+:is(.card.form-anchor-open,.tts-form-picker .tts-form-segment > .card)::before,
+:is(.card.form-anchor-open,.tts-form-picker .tts-form-segment > .card)::after{display:none}
 .tts-form-divider{
  position:absolute;top:0;bottom:0;z-index:999;
  width:calc(var(--form-gap) + 2 * var(--form-border));background:var(--form-accent);
@@ -2375,7 +2369,6 @@ function availableForms(id){
 function closeFormPicker(){
  if(formAnchor){
   formAnchor.classList.remove('form-anchor-open');
-  delete formAnchor.dataset.formEdge;
   formAnchor.style.removeProperty('--form-radius');
   if(formAnchorLabel!==null)formAnchor.querySelector('.name').textContent=formAnchorLabel;
  }
@@ -2447,7 +2440,6 @@ function openFormPicker(anchor,p,keyboard){
   divider.style.left='calc('+(gapStart-start)+'px - var(--form-border))';
   box.append(divider);
  }
- anchor.dataset.formEdge=start===0?'left':end===rect.width?'right':'middle';
  const outline=el('div','tts-form-outline');
  outline.setAttribute('aria-hidden','true');
  outline.append(el('span','tts-form-corner-start'),el('span','tts-form-corner-end'));

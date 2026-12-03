@@ -26,16 +26,22 @@ module.exports=async browser=>{
      top:frame.getBoundingClientRect().top,
      radius:getComputedStyle(frame).borderTopLeftRadius,
      corners:[...frame.children].map(c=>{const st=getComputedStyle(c);return [st.width,st.height,st.clipPath];}),
-     panelCorners:cards.map(card=>['::before','::after'].map(pseudo=>{
-      const style=getComputedStyle(card,pseudo);
-      return [style.width,style.height,style.clipPath];
-     })),
+     panelCorners:cards.map(card=>{
+      const style=getComputedStyle(card);
+      return {
+       radii:[style.borderTopLeftRadius,style.borderTopRightRadius,style.borderBottomRightRadius,style.borderBottomLeftRadius],
+       fills:['::before','::after'].map(pseudo=>getComputedStyle(card,pseudo).display)
+      };
+     }),
      interiors:cards.map(c=>{const r=c.getBoundingClientRect(),st=getComputedStyle(c);return [r.left+parseFloat(st.borderLeftWidth),r.right-parseFloat(st.borderRightWidth),st.backgroundClip,st.outlineStyle];})
     };
    });
    A.equal(shared.focusedForm,false,'Touch must not focus a form and introduce a native ring');
    A(shared.dividers);A.equal(shared.radius,normal.radius);A.deepEqual(shared.corners,normal.corners);
-   for(const corners of shared.panelCorners)A.deepEqual(corners,normal.corners);
+   for(const {radii,fills} of shared.panelCorners){
+    A.deepEqual(radii,Array(4).fill(normal.radius),'Each panel uses the normal card radius at all corners');
+    A.deepEqual(fills,['none','none'],'Diagonal fills belong only to the shared outline');
+   }
    for(const [i,[left,right,clip,outline]] of shared.interiors.entries()){
     A(Math.abs(right-left-normal.inner)<.1);A.equal(clip,'padding-box');A.equal(outline,'none');
     if(i)A(Math.abs(left-shared.interiors[i-1][1]-(normal.b+normal.r+normal.gap))<.1);
@@ -59,14 +65,14 @@ module.exports=async browser=>{
    A(pixels.length>0&&pixels.every(rgb=>rgb.every((channel,i)=>Math.abs(channel-accent[i])<=2)),
     'Full-deck Charizard seams must paint only the shared accent, including when selected');
    }
-   await checkSeamPixels('test-results/v84-charizard-unselected.png');
+   await checkSeamPixels('test-results/v85-charizard-unselected.png');
    await charizard.tap();
    A.equal(await charizard.getAttribute('aria-pressed'),'true');
    await charizard.tap();
    await picker.locator('.card').first().tap();
    await charizard.tap();
    A.equal(await picker.locator('.card').first().getAttribute('aria-pressed'),'true');
-   await checkSeamPixels('test-results/v84-charizard-selected.png');
+   await checkSeamPixels('test-results/v85-charizard-selected.png');
    await page.keyboard.press('Escape');
    await page.getByRole('button',{name:'NONE',exact:true}).click();
    await page.waitForFunction(()=>Object.keys(TTS.state.main).length===0);
@@ -107,8 +113,13 @@ module.exports=async browser=>{
   let state=await page.evaluate(()=>({...TTS.state.main}));A.equal(state['form:deck/charizard_mega_x'],'include');A(!state['6']);A(!/@[123]|!shadow/.test(await page.locator('#output').inputValue()));
   await anchor.click();const picked=picker.locator('[data-selection-key="form:deck/charizard_mega_x"]');
   A.equal(await picked.getAttribute('aria-pressed'),'true');
-  const paint=await picked.evaluate(e=>{const css=getComputedStyle(e);return [css.backgroundColor,css.boxShadow,getComputedStyle(e,'::before').display];});
-  A.equal(paint[0],await anchor.evaluate(e=>getComputedStyle(e).backgroundColor));A.match(paint[1],/inset/);A.notEqual(paint[2],'none');
+  const paint=await picked.evaluate(e=>{
+   const css=getComputedStyle(e);
+   return [css.backgroundColor,css.boxShadow,...['::before','::after'].map(pseudo=>getComputedStyle(e,pseudo).display)];
+  });
+  A.equal(paint[0],await anchor.evaluate(e=>getComputedStyle(e).backgroundColor));
+  A.match(paint[1],/inset/);
+  A.deepEqual(paint.slice(2),['none','none'],'Selecting a form must keep its diagonal fills hidden');
   await picked.locator('img.sprite-ready').waitFor();
   const spriteSize=await picked.locator('img').evaluate(e=>Math.max(parseFloat(e.style.width),parseFloat(e.style.height)));
   A(spriteSize>=50&&spriteSize<=62,'Reopened form must use normal artwork sizing');
