@@ -1,0 +1,99 @@
+# V84 checkpoint. Based on 09d394d. Python, preservation, and slider checks passed locally.
+# Browser tests run below. Only the v84-release branch is written.
+name: Test and prepare V84 release
+on:
+  push:
+    branches: [v79-testing, v84-testing]
+    paths: ['.github/workflows/prepare-v84-release.yml']
+permissions:
+  contents: write
+concurrency:
+  group: prepare-v84-release
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/v79-testing' || github.ref == 'refs/heads/v84-testing'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply the V84 changes to current main
+        run: |
+          base64 -d <<'PATCH' | gzip -d > /tmp/v84.patch
+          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
+          PATCH
+          echo '33198f137b4f4c12cd3bee667aa9ddeff37e0ef0fb85469adcaaf66a95cd02e8  /tmp/v84.patch' | sha256sum -c -
+          git apply --index /tmp/v84.patch
+          git diff --cached --check
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r updater/requirements.txt
+      - name: Updater, preservation and slider checks
+        run: |
+          python -m unittest discover -s tests -p 'test_*.py'
+          node tests/preservation.cjs
+          node tests/sliders.cjs
+      - run: npm install --no-save --package-lock=false playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - name: Browser checks including form selection and switch layout
+        run: node tests/browser.cjs
+      - name: Create release branch after tests pass
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'V84: keep dividers solid and restore every form corner'
+          git push origin HEAD:refs/heads/v84-release
+          echo 'Release branch ready for review at https://github.com/thegurush/pokemon-go-search/compare/main...v84-release?expand=1' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v84-browser-evidence
+          path: test-results/*.png
