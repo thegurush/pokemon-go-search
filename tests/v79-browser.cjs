@@ -11,18 +11,41 @@ module.exports=async browser=>{
   const forms=picker.locator('.card');
   for(const form of await forms.all()){
    const rect=await form.boundingBox();
-   A.equal(rect.y,bounds.y);A.equal(rect.height,bounds.height);A.equal(rect.width,bounds.width);
+   A.equal(rect.y,bounds.y);A.equal(rect.height,bounds.height);A.equal(rect.width,deckBefore.width);
    await form.locator('img.sprite-ready').waitFor();
    A(parseFloat(await form.locator('img').evaluate(e=>e.style.width))>0);
   }
-  const baseBorder=await anchor.evaluate(e=>getComputedStyle(e).borderTopColor);
+  const baseBorder=await anchor.evaluate(e=>getComputedStyle(e).getPropertyValue('--accent').trim());
+  const expectedBorder=await anchor.evaluate((e,color)=>{const swatch=document.createElement('span');swatch.style.color=color;e.append(swatch);const rgb=getComputedStyle(swatch).color;swatch.remove();return rgb;},baseBorder);
+  const scale=await page.context().newCDPSession(page);
+  const relativeX=async()=> (await forms.first().boundingBox()).x-(await anchor.boundingBox()).x;
+  const offsetBeforeZoom=await relativeX();
+  await scale.send('Emulation.setPageScaleFactor',{pageScaleFactor:1.5});
+  await page.waitForFunction(()=>visualViewport.scale>1);
+  A(Math.abs(await relativeX()-offsetBeforeZoom)<1);
+  await scale.send('Emulation.setPageScaleFactor',{pageScaleFactor:1});
+  await scale.detach();
+  await picker.dispatchEvent('wheel',{deltaY:30});A.equal(await picker.count(),0);
+  await anchor.click();
   await page.screenshot({path:`test-results/v79-picker-${width}.png`});
   A.deepEqual(await picker.locator('.name').allTextContents(),['Mega X','Mega Y']);
   await picker.locator('[data-selection-key="form:charizard_mega_x"]').click();A.equal(await picker.count(),0);A.equal(await anchor.getAttribute('aria-pressed'),'true');
-  A.equal(await anchor.evaluate(e=>getComputedStyle(e).borderTopColor),baseBorder);
+  // Closing the group restores the regular card's border and shadow transitions.
+  await page.waitForFunction(({selector,border})=>{
+   const card=document.querySelector(selector);
+   if(!card||card.classList.contains('form-anchor-open'))return false;
+   const style=getComputedStyle(card);
+   return style.borderTopColor===border&&style.boxShadow.includes('inset');
+  },{selector:'#grid [data-pokemon-id="6"]',border:expectedBorder});
   A.match(await anchor.evaluate(e=>getComputedStyle(e).boxShadow),/inset/);
   let state=await page.evaluate(()=>({...TTS.state.main}));A.equal(state['form:charizard_mega_x'],'include');A(!state['6']);A(!/@[123]/.test(await page.locator('#output').inputValue()));
-  await anchor.click();A.equal(await picker.locator('[data-selection-key="form:charizard_mega_x"]').getAttribute('aria-pressed'),'true');
+  await anchor.click();const picked=picker.locator('[data-selection-key="form:charizard_mega_x"]');
+  A.equal(await picked.getAttribute('aria-pressed'),'true');
+  const paint=await picked.evaluate(e=>{const css=getComputedStyle(e);return [css.backgroundColor,css.boxShadow,getComputedStyle(e,'::before').display];});
+  A.equal(paint[0],'rgba(0, 0, 0, 0)');A.match(paint[1],/inset/);A.equal(paint[2],'none');
+  await picked.locator('img.sprite-ready').waitFor();
+  const spriteSize=await picked.locator('img').evaluate(e=>Math.max(parseFloat(e.style.width),parseFloat(e.style.height)));
+  A(spriteSize>=50&&spriteSize<=62,'Reopened form must use normal artwork sizing');
   await picker.locator('[data-selection-key="form:charizard_mega_y"]').click();state=await page.evaluate(()=>({...TTS.state.main}));A.equal(Object.keys(state).length,2);
   await anchor.click();await picker.locator('[data-selection-key="form:charizard_mega_x"]').click();state=await page.evaluate(()=>({...TTS.state.main}));A(!state['form:charizard_mega_x']);A(state['form:charizard_mega_y']);
   await anchor.click();await page.locator('#search').click();A.equal(await picker.count(),0);A.deepEqual(await page.evaluate(()=>({...TTS.state.main})),state);

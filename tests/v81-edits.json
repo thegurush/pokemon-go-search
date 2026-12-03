@@ -1,0 +1,78 @@
+[
+  [
+    "/* V80: same-row forms share the original card's accent, without a dialog frame. */\n.tts-form-picker{position:fixed;z-index:998;pointer-events:none;height:var(--card-h)}\n.tts-form-segment{position:absolute;top:0;height:100%;display:flex;gap:var(--form-gap);background:var(--form-accent);border-radius:7px;overflow-x:auto;overflow-y:hidden;pointer-events:auto;scrollbar-width:none}\n.tts-form-segment::-webkit-scrollbar{display:none}\n.tts-form-bridge{position:absolute;top:0;height:100%;width:var(--form-gap);background:var(--form-accent)}\n.tts-form-picker .card{flex:none;box-shadow:none;border-color:var(--form-accent)}\n.tts-form-picker .card.selected,.tts-form-picker .card.scope-selected{border-color:var(--form-accent);background:var(--cream)!important;box-shadow:none}\n.tts-form-picker .card.selected .name,.tts-form-picker .card.scope-selected .name{color:var(--bg)}\n.card.form-anchor-open{z-index:999}\n.card.forms-selected:not(.selected):not(.main-excluded):not(.scope-selected){box-shadow:inset 0 0 0 3px var(--cream),4px 4px 0 #0003}\n",
+    "/* The deck positions the whole open group in its own coordinate system. */\n#grid{position:relative}\n.tts-form-picker{position:absolute;z-index:998;background:var(--form-fill);border-radius:7px;box-shadow:4px 4px 0 #0003;pointer-events:none}\n.tts-form-picker::after{\n content:\"\";position:absolute;inset:0;z-index:2;border:3px solid var(--form-accent);border-radius:inherit;\n background:linear-gradient(135deg,var(--form-accent) 0 49%,transparent 50%) top left/17px 17px no-repeat,\n linear-gradient(315deg,var(--form-accent) 0 49%,transparent 50%) bottom right/15px 15px no-repeat;\n pointer-events:none;\n}\n.tts-form-segment{position:absolute;top:0;height:100%;display:flex;gap:var(--form-gap);overflow-x:auto;overflow-y:hidden;pointer-events:auto;scrollbar-width:none}\n.tts-form-segment::-webkit-scrollbar{display:none}\n.card.form-anchor-open,.tts-form-picker .card{\n flex:none;border-color:transparent!important;box-shadow:none!important;border-radius:0;\n background:transparent!important;transform:none;transition:none;\n}\n.card.form-anchor-open{z-index:999}\n.card.form-anchor-open::before,.card.form-anchor-open::after,.tts-form-picker .card::before,.tts-form-picker .card::after{display:none}\n.card.form-anchor-open.selected,.card.form-anchor-open.scope-selected,.tts-form-picker .card.selected,.tts-form-picker .card.scope-selected{\n box-shadow:inset 0 0 0 3px var(--cream)!important;\n}\n.card.form-anchor-open.main-excluded,.card.form-anchor-open.selection-excluded,.tts-form-picker .card.main-excluded,.tts-form-picker .card.selection-excluded{\n box-shadow:inset 0 0 0 3px var(--semantic-red)!important;\n}\n.card.forms-selected:not(.selected):not(.main-excluded):not(.scope-selected):not(.form-anchor-open){\n box-shadow:inset 0 0 0 3px var(--cream),4px 4px 0 #0003;\n}\n.card.forms-selected::before,.card.forms-selected::after{opacity:1}\n"
+  ],
+  [
+    "const rect=anchor.getBoundingClientRect(),gr=grid.getBoundingClientRect(),vv=window.visualViewport;\n const left=Math.max(gr.left,vv?.offsetLeft||0),right=Math.min(gr.right,(vv?.offsetLeft||0)+(vv?.width||innerWidth));",
+    "const rect=anchor.getBoundingClientRect(),gr=grid.getBoundingClientRect();\n const left=gr.left,right=gr.right;"
+  ],
+  [
+    "box.style.left=rect.left+'px';box.style.top=rect.top+'px';box.style.height=rect.height+'px';box.style.width=rect.width+'px';",
+    "let start=0,end=rect.width;\n box.style.top=(rect.top-gr.top)+'px';\n box.style.height=rect.height+'px';"
+  ],
+  [
+    "box.style.setProperty('--form-gap',gap+'px');box.style.setProperty('--form-accent',getComputedStyle(anchor).getPropertyValue('--accent'));",
+    "box.style.setProperty('--form-gap',gap+'px');\n box.style.setProperty('--form-accent',anchor.style.getPropertyValue('--accent'));\n box.style.setProperty('--form-fill',anchor.style.getPropertyValue('--card-base'));"
+  ],
+  [
+    "  const row=el('div','tts-form-segment');row.style.left=x+'px';row.style.width=(slots*step-gap)+'px';box.append(row);\n  const bridge=el('span','tts-form-bridge');\n  bridge.style.left=(x<0?-gap:rect.width)+'px';\n  box.append(bridge);\n  for(const choice of items){\n   const card=anchor.cloneNode(true);card.classList.remove('form-anchor-open','forms-selected');card.querySelectorAll('.tts-badges,.ranked-shadow').forEach(x=>x.remove());\n   card.style.width=rect.width+'px';card.style.height=rect.height+'px';\n   const img=card.querySelector('img');img.removeAttribute('style');for(const key of Object.keys(img.dataset))delete img.dataset[key];img.className='sprite sprite-pending';img.crossOrigin='anonymous';img.loading='eager';img.onload=()=>queueSpriteNormalization(img);img.dataset.spriteUrl=choice.sprite;img.src=choice.sprite;\n",
+    "  const row=el('div','tts-form-segment');\n  const width=slots*step-gap;\n  start=Math.min(start,x);end=Math.max(end,x+width);\n  row.dataset.offset=x;row.style.width=width+'px';box.append(row);\n  for(const choice of items){\n   const card=anchor.cloneNode(true);\n   card.classList.remove('form-anchor-open','forms-selected');\n   card.querySelectorAll('.tts-badges,.ranked-shadow').forEach(node=>node.remove());\n   // Start clean and let the same loader and normalizer as the deck own the source.\n   const img=document.createElement('img');\n   img.className='sprite sprite-pending';\n   img.alt='';img.width=64;img.height=64;img.decoding='async';img.crossOrigin='anonymous';\n   img.onload=()=>queueSpriteNormalization(img);\n   img.dataset.spriteUrl=choice.sprite;\n   card.querySelector('img').replaceWith(img);\n"
+  ],
+  [
+    " document.body.append(box);",
+    " box.style.left=(rect.left-gr.left+start)+'px';\n box.style.width=(end-start)+'px';\n for(const row of box.children)row.style.left=(Number(row.dataset.offset)-start)+'px';\n grid.append(box);"
+  ],
+  [
+    "const cards=grid.querySelectorAll('.card');cards.forEach",
+    "const cards=grid.querySelectorAll(':scope > .card');cards.forEach"
+  ],
+  [
+    "if(signature!==deckSignature){selected.clear();",
+    "if(signature!==deckSignature){closeFormPicker();selected.clear();"
+  ],
+  [
+    "window.addEventListener('scroll',e=>{if(e.target===document)closeFormPicker();},{passive:true});\nwindow.addEventListener('resize',closeFormPicker);window.visualViewport?.addEventListener('resize',closeFormPicker);",
+    "let formTouch=null;\ndocument.addEventListener('touchstart',e=>{\n formTouch=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;\n},{passive:true});\ndocument.addEventListener('touchmove',e=>{\n if(e.touches.length!==1){formTouch=null;return;}\n if(!formPicker||!formTouch)return;\n const {clientX,clientY}=e.touches[0],dy=Math.abs(clientY-formTouch.y);\n if(dy>5&&dy>Math.abs(clientX-formTouch.x))closeFormPicker();\n},{passive:true});\ndocument.addEventListener('wheel',e=>{\n if(!e.ctrlKey&&Math.abs(e.deltaY)>Math.abs(e.deltaX))closeFormPicker();\n},{passive:true});\nwindow.addEventListener('resize',closeFormPicker);"
+  ],
+  [
+    "#grid{position:relative}",
+    "main:has(> .tts-form-picker){position:relative}"
+  ],
+  [
+    "const rect=anchor.getBoundingClientRect(),gr=grid.getBoundingClientRect();",
+    "const rect=anchor.getBoundingClientRect(),gr=grid.getBoundingClientRect();\n const deck=grid.parentElement,deckRect=deck.getBoundingClientRect();"
+  ],
+  [
+    "(rect.top-gr.top)+'px'",
+    "(rect.top-deckRect.top)+'px'"
+  ],
+  [
+    "(rect.left-gr.left+start)+'px'",
+    "(rect.left-deckRect.left+start)+'px'"
+  ],
+  [
+    " grid.append(box);",
+    " deck.append(box);"
+  ],
+  [
+    "window.addEventListener('resize',closeFormPicker);",
+    "window.addEventListener('scroll',()=>{\n if((window.visualViewport?.scale||1)===1)closeFormPicker();\n},{passive:true});\nwindow.addEventListener('resize',closeFormPicker);"
+  ],
+  [
+    ".card.form-anchor-open::before,.card.form-anchor-open::after,.tts-form-picker .card::before,.tts-form-picker .card::after{display:none}",
+    ".card.form-anchor-open::before,.card.form-anchor-open::after,.tts-form-picker .card::before,.tts-form-picker .card::after{display:none}\n.tts-form-picker{z-index:999}\n.card.form-anchor-open{z-index:998}\n.tts-form-picker{background:none}\n.tts-form-picker::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--form-fill);clip-path:polygon(0 0,var(--anchor-start) 0,var(--anchor-start) 100%,var(--anchor-end) 100%,var(--anchor-end) 0,100% 0,100% 100%,0 100%)}\n.card.form-anchor-open{background:var(--card-base)!important}"
+  ],
+  [
+    " box.style.width=(end-start)+'px';",
+    " box.style.width=(end-start)+'px';\n box.style.setProperty('--anchor-start',(-start)+'px');\n box.style.setProperty('--anchor-end',(rect.width-start)+'px');"
+  ],
+  [
+    ".card.form-anchor-open,.tts-form-picker .card{",
+    ".card.form-anchor-open,.tts-form-picker .tts-form-segment > .card{"
+  ],
+  [
+    ".card.form-anchor-open{background:var(--card-base)!important}",
+    "main .card.form-anchor-open{background:var(--card-base)!important}"
+  ]
+]
