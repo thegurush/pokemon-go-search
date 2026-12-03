@@ -12,8 +12,8 @@
       "url": "https://raw.githubusercontent.com/francescog91/pokemon-go-unreleased/main/pokemon-lists/unreleased-report-full.json",
       "status": "ok",
       "species": 960,
-      "sha256": "8ede1c3b3b0766a25b652049dd4c7478e986cbc040c37e4966af3bd65b75514f",
-      "snapshotDate": "2026-12-01"
+      "sha256": "f6e3c6c9fd55c43d14bea0775739cfe46b8095fae363b89c08f9501dd564521e",
+      "snapshotDate": "2026-12-03"
     }
   ],
   "disagreements": [
@@ -63,19 +63,10 @@
       ]
     }
   ],
-  "checkedUTC": "2026-12-02T11:17:14.641251+00:00",
-  "dateCutoffExclusive": "2026-12-02",
+  "checkedUTC": "2026-12-03T15:17:37.140260+00:00",
+  "dateCutoffExclusive": "2026-12-03",
   "count": 960,
-  "added": [
-    {
-      "id": 771,
-      "name": "Pyukumuku",
-      "confirmedBy": [
-        "pvpoke",
-        "dated"
-      ]
-    }
-  ],
+  "added": [],
   "retainedWithoutConfirmation": [],
   "policy": "Additive species only. Either valid source confirms release; disagreements do not veto. Dated releases require the following UTC day. Preserve existing entries; no duplicate form cards."
 }
