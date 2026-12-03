@@ -9,7 +9,7 @@ module.exports=async function(browser){
  const search=p.locator('#search');await p.locator('#tts-start').waitFor();const ordinary=await p.locator('#grid .card').count();
  await search.fill('2bestfire,2bestwater');A.equal(await p.locator('#grid .card').count(),4);
  const same=p.locator('[data-selection-key="form:ordinary"]');A.equal(await same.count(),2);await same.first().click();
- A.equal(await same.locator('xpath=self::*[contains(@class,"selected")]').count(),2);A.equal(await p.locator('#output').inputValue(),'1&!shadow');
+ A.equal(await same.locator('xpath=self::*[contains(@class,"selected")]').count(),2);A.equal(await p.locator('#output').inputValue(),'bulbasaur&!shadow');
  const shadow=p.locator('[data-selection-key="form:shadow"]');A.equal(await shadow.locator('.ranked-shadow').count(),2);
  const source=await same.first().locator('img').getAttribute('data-sprite-url');A(source.endsWith('/1.png'));
  await same.first().click();await search.fill('');A.equal(await p.locator('#grid .card').count(),ordinary);A.equal(await p.locator('.ranked-shadow').count(),0);

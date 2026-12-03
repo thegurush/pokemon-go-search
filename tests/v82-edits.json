@@ -1,0 +1,62 @@
+[
+  [
+    ".tts-form-picker{z-index:999}",
+    ".tts-form-picker{z-index:auto;box-shadow:none}"
+  ],
+  [
+    ".tts-form-picker::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--form-fill);clip-path:polygon(0 0,var(--anchor-start) 0,var(--anchor-start) 100%,var(--anchor-end) 100%,var(--anchor-end) 0,100% 0,100% 100%,0 100%)}",
+    "/* Paint one uninterrupted fill underneath the anchor and its neighbors. */\n.tts-form-picker::before{\n content:'';position:absolute;inset:0;z-index:997;border-radius:inherit;\n background:var(--form-fill);box-shadow:4px 4px 0 #0003;\n}\n.tts-form-picker::after,.tts-form-segment{z-index:999}\n.tts-form-picker .tts-form-segment[data-side=right] > .card{border-left-color:var(--form-accent)!important}\n.tts-form-picker .tts-form-segment[data-side=left] > .card{border-right-color:var(--form-accent)!important}"
+  ],
+  [
+    " row.dataset.offset=x;row.style.width=width+'px';box.append(row);",
+    " row.dataset.offset=x;row.dataset.side=x<0?'left':'right';row.style.width=width+'px';box.append(row);"
+  ],
+  [
+    " box.style.setProperty('--anchor-start',(-start)+'px');\n box.style.setProperty('--anchor-end',(rect.width-start)+'px');\n",
+    " // The frame fill runs continuously beneath all cards.\n"
+  ],
+  [
+    "function availableForms(id){return TTSSelectableForms.filter(f=>f.species===id&&!f.shadow&&shortFormName({...f,id:'form:'+f.key})!==f.name);}",
+    "function isBaseForm(form){\n // A roster entry with the species' default sprite represents the existing card.\n return !form.spriteFallback&&form.sprite.endsWith('/'+form.species+'.png');\n}\nfunction availableForms(id){\n return TTSSelectableForms.filter(f=>f.species===id&&!f.shadow&&f.species!==25&&!isBaseForm(f)&&shortFormName(f)!==f.name);\n}"
+  ],
+  [
+    "let formPicker=null,formAnchor=null;",
+    "let formPicker=null,formAnchor=null,formAnchorLabel=null;"
+  ],
+  [
+    "function closeFormPicker(){formAnchor?.classList.remove('form-anchor-open');formPicker?.remove();formPicker=null;formAnchor=null;}",
+    "function closeFormPicker(){\n if(formAnchor){\n  formAnchor.classList.remove('form-anchor-open');\n  if(formAnchorLabel!==null)formAnchor.querySelector('.name').textContent=formAnchorLabel;\n }\n formPicker?.remove();formPicker=null;formAnchor=null;formAnchorLabel=null;\n}"
+  ],
+  [
+    " deck.append(box);",
+    " const base=TTSSelectableForms.find(f=>f.species===p.id&&isBaseForm(f));\n if(base){\n  const label=anchor.querySelector('.name');\n  formAnchorLabel=label.textContent;\n  label.textContent=shortFormName(base);\n }\n deck.append(box);"
+  ],
+  [
+    "function shortRankingMessage(text){",
+    "function shortRankingMessage(text){\n if(text.includes('Only specimens currently eligible'))return text.includes('branches cannot be separated')?'Mega-ready only. X/Y both match.':'Ready to transform only.';"
+  ],
+  [
+    "id:'form:'+f.key,formChoice:true",
+    "id:'form:deck/'+f.key,formChoice:true"
+  ],
+  [
+    "availableForms(id).map(f=>'form:'+f.key)",
+    "availableForms(id).flatMap(f=>['form:deck/'+f.key,'form:'+f.key])"
+  ],
+  [
+    "...availableForms(p.id).map(f=>'form:'+f.key)",
+    "...availableForms(p.id).flatMap(f=>['form:deck/'+f.key,'form:'+f.key])"
+  ],
+  [
+    "const related=availableForms(p.id).map(f=>'form:'+f.key)",
+    "const related=availableForms(p.id).flatMap(f=>['form:deck/'+f.key,'form:'+f.key])"
+  ],
+  [
+    "function token(id){const p=pkm.get(id);if(!p)return String(id);const clean=norm(p.name).replace(/[^a-z0-9]/g,'');return /^[a-z]+$/i.test(p.name)&&p.name!=='Meganium'?clean:String(id);}",
+    "// Pok\u00e9mon GO name searches can match a longer species name. Keep exact IDs\n// for prefix collisions, punctuation, and the existing Mega keyword conflict.\nconst speciesNames=POKEMON.map(p=>({id:p.id,name:norm(p.name).replace(/[^a-z0-9]/g,'')}));\nconst readableSpecies=new Map(speciesNames.filter(({id,name})=>\n /^[a-z]+$/i.test(pkm.get(id).name)&&name!=='meganium'&&\n !speciesNames.some(other=>other.id!==id&&other.name.startsWith(name))\n).map(({id,name})=>[id,name]));\nfunction token(id){return readableSpecies.get(Number(id))??String(id);}\nfunction readableSearchAtom(atom){\n const match=/^(!?)([1-9]\\d*)$/.exec(atom);\n return match?match[1]+token(match[2]):atom;\n}"
+  ],
+  [
+    "ordinaryPortion:C.portion,ordinaryToken:token",
+    "ordinaryPortion:C.portion,formatAtom:readableSearchAtom"
+  ]
+]

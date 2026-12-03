@@ -29,7 +29,7 @@ module.exports=async browser=>{
   await anchor.click();
   await page.screenshot({path:`test-results/v79-picker-${width}.png`});
   A.deepEqual(await picker.locator('.name').allTextContents(),['Mega X','Mega Y']);
-  await picker.locator('[data-selection-key="form:charizard_mega_x"]').click();A.equal(await picker.count(),0);A.equal(await anchor.getAttribute('aria-pressed'),'true');
+  await picker.locator('[data-selection-key="form:deck/charizard_mega_x"]').click();A.equal(await picker.count(),0);A.equal(await anchor.getAttribute('aria-pressed'),'true');
   // Closing the group restores the regular card's border and shadow transitions.
   await page.waitForFunction(({selector,border})=>{
    const card=document.querySelector(selector);
@@ -38,21 +38,39 @@ module.exports=async browser=>{
    return style.borderTopColor===border&&style.boxShadow.includes('inset');
   },{selector:'#grid [data-pokemon-id="6"]',border:expectedBorder});
   A.match(await anchor.evaluate(e=>getComputedStyle(e).boxShadow),/inset/);
-  let state=await page.evaluate(()=>({...TTS.state.main}));A.equal(state['form:charizard_mega_x'],'include');A(!state['6']);A(!/@[123]/.test(await page.locator('#output').inputValue()));
-  await anchor.click();const picked=picker.locator('[data-selection-key="form:charizard_mega_x"]');
+  let state=await page.evaluate(()=>({...TTS.state.main}));A.equal(state['form:deck/charizard_mega_x'],'include');A(!state['6']);A(!/@[123]|!shadow/.test(await page.locator('#output').inputValue()));
+  await anchor.click();const picked=picker.locator('[data-selection-key="form:deck/charizard_mega_x"]');
   A.equal(await picked.getAttribute('aria-pressed'),'true');
   const paint=await picked.evaluate(e=>{const css=getComputedStyle(e);return [css.backgroundColor,css.boxShadow,getComputedStyle(e,'::before').display];});
   A.equal(paint[0],'rgba(0, 0, 0, 0)');A.match(paint[1],/inset/);A.equal(paint[2],'none');
   await picked.locator('img.sprite-ready').waitFor();
   const spriteSize=await picked.locator('img').evaluate(e=>Math.max(parseFloat(e.style.width),parseFloat(e.style.height)));
   A(spriteSize>=50&&spriteSize<=62,'Reopened form must use normal artwork sizing');
-  await picker.locator('[data-selection-key="form:charizard_mega_y"]').click();state=await page.evaluate(()=>({...TTS.state.main}));A.equal(Object.keys(state).length,2);
-  await anchor.click();await picker.locator('[data-selection-key="form:charizard_mega_x"]').click();state=await page.evaluate(()=>({...TTS.state.main}));A(!state['form:charizard_mega_x']);A(state['form:charizard_mega_y']);
+  await picker.locator('[data-selection-key="form:deck/charizard_mega_y"]').click();state=await page.evaluate(()=>({...TTS.state.main}));A.equal(Object.keys(state).length,2);
+  await anchor.click();await picker.locator('[data-selection-key="form:deck/charizard_mega_x"]').click();state=await page.evaluate(()=>({...TTS.state.main}));A(!state['form:deck/charizard_mega_x']);A(state['form:deck/charizard_mega_y']);
   await anchor.click();await page.locator('#search').click();A.equal(await picker.count(),0);A.deepEqual(await page.evaluate(()=>({...TTS.state.main})),state);
   await page.getByRole('switch',{name:'SELECTED',exact:true}).click();A.equal(await anchor.count(),1);await page.getByRole('switch',{name:'SELECTED',exact:true}).click();
   await anchor.click();await anchor.click();state=await page.evaluate(()=>({...TTS.state.main}));A.equal(state['6'],'include');A.equal(await picker.count(),0);
-  await page.getByRole('switch',{name:'EXCLUDE',exact:true}).click();await anchor.click();await picker.locator('[data-selection-key="form:charizard_mega_y"]').click();A.equal(await page.evaluate(()=>TTS.state.main['form:charizard_mega_y']),'exclude');
+  await page.getByRole('switch',{name:'EXCLUDE',exact:true}).click();await anchor.click();await picker.locator('[data-selection-key="form:deck/charizard_mega_y"]').click();A.equal(await page.evaluate(()=>TTS.state.main['form:deck/charizard_mega_y']),'exclude');
   await search.fill('deoxys');await page.locator('#grid [data-pokemon-id="386"]').click();A.deepEqual(await page.locator('.tts-form-picker .name').allTextContents(),['Attack','Defense','Speed']);await page.keyboard.press('Escape');
+  await search.fill('pikachu');
+  const pikachu=page.locator('#grid [data-pokemon-id="25"]');
+  await pikachu.click();
+  A.equal(await page.locator('.tts-form-picker').count(),0,'Costumes must not open a form picker');
+  await pikachu.click();
+  await search.fill('zamazenta');
+  const zamazenta=page.locator('#grid [data-pokemon-id="889"]');
+  const hisForms=page.getByRole('dialog',{name:'Zamazenta forms'});
+  await zamazenta.click();
+  A.deepEqual(await hisForms.locator('.name').allTextContents(),['Crowned Shield']);
+  A.equal(await zamazenta.locator('.name').textContent(),'Hero');
+  const divider=await hisForms.locator('.card').evaluate(e=>{
+   const style=getComputedStyle(e);
+   return [style.borderLeftColor,style.borderRightColor,getComputedStyle(e.closest('.tts-form-picker'),'::after').borderTopColor];
+  });
+  A(divider.slice(0,2).includes(divider[2]),'Divider must use the shared outer border color');
+  await page.keyboard.press('Escape');
+  A.equal(await zamazenta.locator('.name').textContent(),'Zamazenta');
   await search.fill('bestfire');const card=page.locator('#grid .ranked-attacker:not(.selected):not(.main-excluded)').first();
   const colors=await card.evaluate(e=>[getComputedStyle(e).borderTopColor,getComputedStyle(e,'::before').backgroundColor,getComputedStyle(e,'::after').backgroundColor]);A(colors.every(c=>c===colors[0]));
   const shadow=page.locator('.ranked-shadow').first();if(await shadow.count())A(Math.abs((await shadow.boundingBox()).width-58.24)<.1);
