@@ -843,14 +843,25 @@ main:has(> .tts-form-picker){position:relative}
 .tts-form-segment[data-side=right]{border-radius:0 var(--form-radius) var(--form-radius) 0}
 .tts-form-segment::-webkit-scrollbar{display:none}
 .card.form-anchor-open,.tts-form-picker .tts-form-segment > .card{
- flex:none;border-color:transparent!important;border-style:solid!important;box-shadow:none!important;border-radius:0;
+ flex:none;border-color:var(--accent)!important;border-style:solid!important;box-shadow:none!important;border-radius:0;
  background:var(--card-base) padding-box!important;transform:none;transition:none;
  outline:none;
 }
 .card.form-anchor-open{z-index:998}
 .card.form-anchor-open[data-form-edge=left]{border-radius:var(--form-radius) 0 0 var(--form-radius)}
 .card.form-anchor-open[data-form-edge=right]{border-radius:0 var(--form-radius) var(--form-radius) 0}
-.card.form-anchor-open::before,.card.form-anchor-open::after,.tts-form-picker .card::before,.tts-form-picker .card::after{display:none}
+/* Open panels keep their own regular corners, independent of selection paint. */
+:is(.card.form-anchor-open,.tts-form-picker .tts-form-segment > .card)::before{
+ left:-1px;top:-1px;width:20px;height:20px;background:var(--accent);opacity:1;
+}
+:is(.card.form-anchor-open,.tts-form-picker .tts-form-segment > .card)::after{
+ right:-1px;bottom:-1px;width:18px;height:18px;background:var(--accent);opacity:1;
+}
+.tts-form-divider{
+ position:absolute;top:0;bottom:0;z-index:999;
+ width:calc(var(--form-gap) + 2 * var(--form-border));background:var(--form-accent);
+ pointer-events:none;
+}
 .card.form-anchor-open:focus-visible,.tts-form-picker .card:focus-visible{outline:2px solid var(--cream);outline-offset:-6px}
 .card.form-anchor-open.selected,.card.form-anchor-open.scope-selected,.tts-form-picker .card.selected,.tts-form-picker .card.scope-selected{
  box-shadow:inset 0 0 0 3px var(--cream)!important;
@@ -2426,7 +2437,16 @@ function openFormPicker(anchor,p,keyboard){
  box.style.left=(rect.left-deckRect.left+start)+'px';
  box.style.width=(end-start)+'px';
  // The frame fill runs continuously beneath all cards.
- for(const row of box.children)row.style.left=(Number(row.dataset.offset)-start)+'px';
+ for(const row of [...box.children]){
+  const offset=Number(row.dataset.offset);
+  row.style.left=(offset-start)+'px';
+  // Paint across the anchor's border, the deck gap, and the adjacent border.
+  // This stays above both panels, including their selected inset strokes.
+  const divider=el('span','tts-form-divider');
+  const gapStart=offset<0?-gap:rect.width;
+  divider.style.left='calc('+(gapStart-start)+'px - var(--form-border))';
+  box.append(divider);
+ }
  anchor.dataset.formEdge=start===0?'left':end===rect.width?'right':'middle';
  const outline=el('div','tts-form-outline');
  outline.setAttribute('aria-hidden','true');

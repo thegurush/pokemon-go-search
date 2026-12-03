@@ -1,0 +1,14 @@
+[
+  [
+    " flex:none;border-color:transparent!important;border-style:solid!important;box-shadow:none!important;border-radius:0;",
+    " flex:none;border-color:var(--accent)!important;border-style:solid!important;box-shadow:none!important;border-radius:0;"
+  ],
+  [
+    ".card.form-anchor-open::before,.card.form-anchor-open::after,.tts-form-picker .card::before,.tts-form-picker .card::after{display:none}",
+    "/* Open panels keep their own regular corners, independent of selection paint. */\n:is(.card.form-anchor-open,.tts-form-picker .tts-form-segment > .card)::before{\n left:-1px;top:-1px;width:20px;height:20px;background:var(--accent);opacity:1;\n}\n:is(.card.form-anchor-open,.tts-form-picker .tts-form-segment > .card)::after{\n right:-1px;bottom:-1px;width:18px;height:18px;background:var(--accent);opacity:1;\n}\n.tts-form-divider{\n position:absolute;top:0;bottom:0;z-index:999;\n width:calc(var(--form-gap) + 2 * var(--form-border));background:var(--form-accent);\n pointer-events:none;\n}"
+  ],
+  [
+    " for(const row of box.children)row.style.left=(Number(row.dataset.offset)-start)+'px';",
+    " for(const row of [...box.children]){\n  const offset=Number(row.dataset.offset);\n  row.style.left=(offset-start)+'px';\n  // Paint across the anchor's border, the deck gap, and the adjacent border.\n  // This stays above both panels, including their selected inset strokes.\n  const divider=el('span','tts-form-divider');\n  const gapStart=offset<0?-gap:rect.width;\n  divider.style.left='calc('+(gapStart-start)+'px - var(--form-border))';\n  box.append(divider);\n }"
+  ]
+]
