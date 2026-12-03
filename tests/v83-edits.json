@@ -1,0 +1,46 @@
+[
+  [
+    ".card::before{content:\"\";position:absolute;left:-1px;",
+    ".card::before,.tts-form-corner-start{content:\"\";position:absolute;left:-1px;"
+  ],
+  [
+    ".card::after{content:\"\";position:absolute;right:-1px;",
+    ".card::after,.tts-form-corner-end{content:\"\";position:absolute;right:-1px;"
+  ],
+  [
+    ".tts-form-picker{position:absolute;z-index:998;background:var(--form-fill);border-radius:7px;box-shadow:4px 4px 0 #0003;pointer-events:none}\n.tts-form-picker::after{\n content:\"\";position:absolute;inset:0;z-index:2;border:3px solid var(--form-accent);border-radius:inherit;\n background:linear-gradient(135deg,var(--form-accent) 0 49%,transparent 50%) top left/17px 17px no-repeat,\n linear-gradient(315deg,var(--form-accent) 0 49%,transparent 50%) bottom right/15px 15px no-repeat;\n pointer-events:none;\n}\n.tts-form-segment{position:absolute;top:0;height:100%;display:flex;gap:var(--form-gap);overflow-x:auto;overflow-y:hidden;pointer-events:auto;scrollbar-width:none}\n.tts-form-segment::-webkit-scrollbar{display:none}\n.card.form-anchor-open,.tts-form-picker .tts-form-segment > .card{\n flex:none;border-color:transparent!important;box-shadow:none!important;border-radius:0;\n background:transparent!important;transform:none;transition:none;\n}\n.card.form-anchor-open{z-index:999}\n.card.form-anchor-open::before,.card.form-anchor-open::after,.tts-form-picker .card::before,.tts-form-picker .card::after{display:none}\n.tts-form-picker{z-index:auto;box-shadow:none}\n.card.form-anchor-open{z-index:998}\n.tts-form-picker{background:none}\n/* Paint one uninterrupted fill underneath the anchor and its neighbors. */\n.tts-form-picker::before{\n content:'';position:absolute;inset:0;z-index:997;border-radius:inherit;\n background:var(--form-fill);box-shadow:4px 4px 0 #0003;\n}\n.tts-form-picker::after,.tts-form-segment{z-index:999}\n.tts-form-picker .tts-form-segment[data-side=right] > .card{border-left-color:var(--form-accent)!important}\n.tts-form-picker .tts-form-segment[data-side=left] > .card{border-right-color:var(--form-accent)!important}\nmain .card.form-anchor-open{background:var(--card-base)!important}\n",
+    "/* The shared accent sits behind the usual 3px borders and the deck gap.\n   Each interior keeps the exact width and alignment of its normal card. */\n.tts-form-picker{position:absolute;border-radius:var(--form-radius);pointer-events:none}\n.tts-form-picker::before{\n content:\"\";position:absolute;inset:0;z-index:997;border-radius:inherit;\n background:var(--form-accent);box-shadow:4px 4px 0 #0003;\n}\n.tts-form-outline{\n position:absolute;inset:0;z-index:999;border:var(--form-border) solid var(--form-accent);border-radius:inherit;\n overflow:hidden;pointer-events:none;--accent:var(--form-accent);\n}\n.tts-form-outline > span{opacity:1}\n.tts-form-segment{\n position:absolute;top:0;height:100%;z-index:999;display:flex;gap:var(--form-gap);\n overflow-x:auto;overflow-y:hidden;pointer-events:auto;scrollbar-width:none;\n}\n.tts-form-segment[data-side=left]{border-radius:var(--form-radius) 0 0 var(--form-radius)}\n.tts-form-segment[data-side=right]{border-radius:0 var(--form-radius) var(--form-radius) 0}\n.tts-form-segment::-webkit-scrollbar{display:none}\n.card.form-anchor-open,.tts-form-picker .tts-form-segment > .card{\n flex:none;border-color:transparent!important;border-style:solid!important;box-shadow:none!important;border-radius:0;\n background:var(--card-base) padding-box!important;transform:none;transition:none;\n outline:none;\n}\n.card.form-anchor-open{z-index:998}\n.card.form-anchor-open[data-form-edge=left]{border-radius:var(--form-radius) 0 0 var(--form-radius)}\n.card.form-anchor-open[data-form-edge=right]{border-radius:0 var(--form-radius) var(--form-radius) 0}\n.card.form-anchor-open::before,.card.form-anchor-open::after,.tts-form-picker .card::before,.tts-form-picker .card::after{display:none}\n.card.form-anchor-open:focus-visible,.tts-form-picker .card:focus-visible{outline:2px solid var(--cream);outline-offset:-6px}\n"
+  ],
+  [
+    "  formAnchor.classList.remove('form-anchor-open');",
+    "  formAnchor.classList.remove('form-anchor-open');\n  delete formAnchor.dataset.formEdge;\n  formAnchor.style.removeProperty('--form-radius');"
+  ],
+  [
+    "function openFormPicker(anchor,p){",
+    "function openFormPicker(anchor,p,keyboard){"
+  ],
+  [
+    " box.style.setProperty('--form-fill',anchor.style.getPropertyValue('--card-base'));",
+    " const cardStyle=getComputedStyle(anchor);\n const radius=getComputedStyle(grid.querySelector('.card:not(.form-anchor-open)')||anchor).borderTopLeftRadius;\n box.style.setProperty('--form-border',cardStyle.borderTopWidth);\n box.style.setProperty('--form-radius',radius==='0px'?'7px':radius);\n anchor.style.setProperty('--form-radius',radius==='0px'?'7px':radius);"
+  ],
+  [
+    " closeFormPicker();formAnchor=anchor;anchor.classList.add('form-anchor-open');",
+    " closeFormPicker();\n const normalCardStyle=getComputedStyle(anchor);\n const border=normalCardStyle.borderTopWidth,radius=normalCardStyle.borderTopLeftRadius;\n formAnchor=anchor;anchor.classList.add('form-anchor-open');"
+  ],
+  [
+    " const cardStyle=getComputedStyle(anchor);\n const radius=getComputedStyle(grid.querySelector('.card:not(.form-anchor-open)')||anchor).borderTopLeftRadius;\n box.style.setProperty('--form-border',cardStyle.borderTopWidth);\n box.style.setProperty('--form-radius',radius==='0px'?'7px':radius);\n anchor.style.setProperty('--form-radius',radius==='0px'?'7px':radius);",
+    " box.style.setProperty('--form-border',border);\n box.style.setProperty('--form-radius',radius);\n anchor.style.setProperty('--form-radius',radius);"
+  ],
+  [
+    " for(const row of box.children)row.style.left=(Number(row.dataset.offset)-start)+'px';",
+    " for(const row of box.children)row.style.left=(Number(row.dataset.offset)-start)+'px';\n anchor.dataset.formEdge=start===0?'left':end===rect.width?'right':'middle';\n const outline=el('div','tts-form-outline');\n outline.setAttribute('aria-hidden','true');\n outline.append(el('span','tts-form-corner-start'),el('span','tts-form-corner-end'));\n box.append(outline);"
+  ],
+  [
+    " const first=box.querySelector('button');first?.focus({preventScroll:true});",
+    " if(keyboard)box.querySelector('button')?.focus({preventScroll:true});"
+  ],
+  [
+    "b.onclick=()=>{if(!p.ranked&&!p.formChoice&&availableForms(p.id).length){openFormPicker(b,p);return;}chooseCard(p);};",
+    "b.onclick=e=>{if(!p.ranked&&!p.formChoice&&availableForms(p.id).length){openFormPicker(b,p,e.detail===0);return;}chooseCard(p);};"
+  ]
+]
