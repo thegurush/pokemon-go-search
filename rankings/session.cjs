@@ -4,6 +4,44 @@
 'use strict';
 const R=typeof module!=='undefined'?require('./core.cjs'):root.TTSRankings;
 const fail=m=>{throw Error(m);},clone=x=>JSON.parse(JSON.stringify(x));
+const REGIONAL_TERMS={Alola:'alola',Galarian:'galar',Galarian_standard:'galar',Hisuian:'hisui',Paldea:'paldea',Paldea_combat:'paldea',Paldea_aqua:'paldea',Paldea_blaze:'paldea'};
+const REGIONAL_LABELS={Alolan:'alola',Galarian:'galar',Hisuian:'hisui',Paldean:'paldea'};
+const TRANSFORMATION=/^(?:Mega(?: [XYZ])?|Primal)$/;
+const formLabel=form=>/\(([^()]*)\)$/.exec(form.name)?.[1];
+const regionTerm=form=>REGIONAL_TERMS[form.upstreamForm]||REGIONAL_LABELS[formLabel(form)];
+
+// Reviewed native searches for miscellaneous forms in the regular deck.
+const DECK_FORM_SEARCH={
+ 150:{base:['Mewtwo','!costume'],mewtwo_armored:['costume']},
+ 351:{base:['Normal','normal'],castform_sunny:['fire'],castform_rainy:['water'],castform_snowy:['ice']},
+ 413:{base:['Plant','grass'],wormadam_sandy:['ground'],wormadam_trash:['steel']},
+ 479:{base:['Normal','ghost'],rotom_heat:['fire'],rotom_wash:['water'],rotom_frost:['ice'],rotom_fan:['flying'],rotom_mow:['grass']},
+ 492:{base:['Land','!flying'],shaymin_sky:['flying']},
+ 647:{base:['Ordinary','!@secret sword'],keldeo_resolute:['@secret sword']},
+ 678:{base:['Male','male'],meowstic_female:['female']},
+ 710:{base:['Average','!xs','!xl','!xxl'],pumpkaboo_small:['xs'],pumpkaboo_large:['xl'],pumpkaboo_super:['xxl']},
+ 711:{base:['Average','!xs','!xl','!xxl'],gourgeist_small:['xs'],gourgeist_large:['xl'],gourgeist_super:['xxl']},
+ 720:{base:['Confined','ghost'],hoopa_unbound:['dark']},
+ 741:{base:['Baile','fire'],oricorio_pom_pom:['electric'],oricorio_pau:['psychic'],oricorio_sensu:['ghost']},
+ 876:{base:['Male','male'],indeedee_female:['female']},
+ 888:{base:['Hero','!steel'],zacian_crowned_sword:['steel']},
+ 889:{base:['Hero','!steel'],zamazenta_crowned_shield:['steel']},
+ 892:{base:['Single Strike','dark'],urshifu_rapid_strike:['water']},
+ 916:{base:['Male','male'],oinkologne_female:['female']}
+};
+const BASE_PREFIX='form:deck/base/';
+function deckBaseChoice(species){
+ const base=DECK_FORM_SEARCH[species]?.base;
+ if(!base)return null;
+ const [name,...terms]=base;
+ const id=BASE_PREFIX+species;
+ return {id,key:'base:'+species,species:Number(species),name,shadow:false,search:{terms:[String(species),...terms],accuracy:'exact'}};
+}
+function deckFormSelectable(form){
+ return Boolean(DECK_FORM_SEARCH[form.species]?.[form.key]||
+  regionTerm(form)||TRANSFORMATION.test(formLabel(form))||
+  form.species===646||form.species===800);
+}
 function validateSnapshot(s){
  if(s?.schema!==1||s.settings?.level!==40||s.settings?.metric!=='edps'||s.settings?.typeAffinity!==false||s.settings?.mixedThreshold!==.85||s.settings?.speculative!==false)fail('Unsupported saved ranking settings');
  if(!Array.isArray(s.sources)||!s.sources.length||s.sources.some(x=>!/^https:\/\//.test(x.url)||!/^[a-f0-9]{64}$/.test(x.sha256)))fail('Missing ranking provenance');
@@ -30,6 +68,12 @@ function create(snapshot){
  const targetKey=form=>'form:'+form;
  function formForTarget(key){
   if(typeof key!=='string'||!key.startsWith('form:'))return null;
+  if(key.startsWith(BASE_PREFIX)){
+   const base=deckBaseChoice(key.slice(BASE_PREFIX.length));
+   if(!base)fail('Unknown base form: '+key);
+   const speciesName=data.forms.find(form=>form.species===base.species)?.name.split(' (')[0];
+   return speciesName&&speciesName!==base.name?{...base,name:speciesName+' ('+base.name+')'}:base;
+  }
   const f=forms.get(key.replace(/^form:(?:deck\/)?/,''));if(!f)fail('Unknown ranked selection: '+key);return f;
  }
  function rows(groups,elite=true){return R.selectGroups(data.rankings[elite?'elite':'ordinary'],groups).map(row=>{
@@ -53,28 +97,26 @@ function create(snapshot){
  }
  function selectionForm(key){
   const form=formForTarget(key);
-  if(!form||form.shadow||!key.startsWith('form:deck/'))return form;
-  const regional={Alola:'alola',Galarian:'galar',Galarian_standard:'galar',Hisuian:'hisui',Paldea:'paldea',Paldea_combat:'paldea',Paldea_aqua:'paldea',Paldea_blaze:'paldea'};
-  const sourceForm=/\(([^()]*)\)$/.exec(form.name)?.[1];
-  const region=regional[form.upstreamForm]||({Alolan:'alola',Galarian:'galar',Hisuian:'hisui',Paldean:'paldea'})[sourceForm];
+  if(!form||form.shadow||!key.startsWith('form:deck/')||key.startsWith(BASE_PREFIX))return form;
+  const identity=DECK_FORM_SEARCH[form.species]?.[form.key];
+  const sourceForm=formLabel(form);
+  const region=regionTerm(form);
   const terms=[String(form.species)];
   let limitation='';
-  if(region){
+  if(identity){
+   terms.push(...identity);
+  }else if(region){
    terms.push(region);
    if(form.species===128){
     if(form.key==='tauros_aqua')terms.push('water');
     else if(form.key==='tauros_blaze')terms.push('fire');
     else terms.push('!water','!fire');
    }
-  }else if(form.key==='zacian_crowned_sword'||form.key==='zamazenta_crowned_shield'){
-   terms.push(form.species===888?'@behemoth blade':'@behemoth bash');
-  }else if(/^Mega(?: [XYZ])?$|^Primal$/.test(sourceForm||'')){
+  }else if(TRANSFORMATION.test(sourceForm)){
    terms.push('megaevolve');
    if(form.species===80)terms.push('!galar');
    limitation='Only specimens currently eligible to transform match.';
    if(/ [XYZ]$/.test(sourceForm))limitation+=' The Mega branches cannot be separated.';
-  }else if(form.key==='shaymin_sky'){
-   terms.push('flying');
   }else return {...form,search:{...form.search,
    terms:form.search.terms.filter(term=>term!=='!shadow'),
    limitation:form.search.limitation?.replace('Species and Shadow status only','Species only')
@@ -137,5 +179,5 @@ function create(snapshot){
  }
  return Object.freeze({search,rows,filterPlan,identify,compile,compiler,formForTarget,hasForm:key=>forms.has(key)});
 }
-const api={validateSnapshot,create};if(typeof module!=='undefined')module.exports=api;else root.TTSRankingSession=api;
+const api={validateSnapshot,create,deckBaseChoice,deckFormSelectable};if(typeof module!=='undefined')module.exports=api;else root.TTSRankingSession=api;
 })(typeof window!=='undefined'?window:globalThis);

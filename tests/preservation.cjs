@@ -46,7 +46,7 @@ for(const html of [current,future]){
  const cards=JSON.parse(html.match(/const POKEMON=(\[.*?\]);/s)[1]);
  const meta=JSON.parse(html.match(/const TTS_META=(\{.*?\});/s)[1]);
  const state={mainMode:{},filterMode:{},main:{}};
- const query={value:''};const c={POKEMON:cards,TTS_META:meta,TTSSelectableForms:JSON.parse(html.match(/const TTSSelectableForms=(.*);\n/)[1]),S:state,search:query,availableForms:()=>[],norm:s=>s.toLowerCase()};vm.createContext(c);
+ const query={value:''};const c={POKEMON:cards,TTS_META:meta,TTSSelectableForms:JSON.parse(html.match(/const TTSSelectableForms=(.*);\n/)[1]),S:state,search:query,cardSelectionKeys:id=>[id],norm:s=>s.toLowerCase()};vm.createContext(c);
  vm.runInContext(html.match(/const TYPES=\[.*?\];/)[0]+html.slice(html.indexOf('// V77 saved search roster:'),html.indexOf("let badgeKey=")),c);
  const ids=q=>{query.value=q;return Array.from(c.results(),p=>p.id).sort((a,b)=>a-b);};
  const mega=ids('mega'),primal=ids('primal');

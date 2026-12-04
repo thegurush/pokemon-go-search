@@ -21,7 +21,7 @@ restore(html);
 // Execute actual application result handler with a controlled snapshot adapter.
 const begin=html.indexOf('results=function(){const scope='),end=html.indexOf("let badgeKey=",begin);
 const cards=[{id:1,name:'Bulbasaur'},{id:4,name:'Charmander'}],main={},scope=[];let queried=0;
-const c={S:{main,mainMode:{},filterMode:{},builder:{filter:{scope}}},POKEMON:cards,TTS_META:{1:{family:1},4:{family:4}},search:{value:''},norm:s=>s.toLowerCase(),matchesDeckTerm:(p,t)=>p.name.toLowerCase().includes(t),rankingSession:{search:()=>{queried++;return [{species:1,selectionKey:'form:one',occurrenceKey:'fire:one',name:'one'}]}},availableForms:()=>[],rankingError:'',notify:()=>{}};vm.createContext(c);vm.runInContext(html.slice(begin,end),c);
+const c={S:{main,mainMode:{},filterMode:{},builder:{filter:{scope}}},POKEMON:cards,TTS_META:{1:{family:1},4:{family:4}},search:{value:''},norm:s=>s.toLowerCase(),matchesDeckTerm:(p,t)=>p.name.toLowerCase().includes(t),rankingSession:{search:()=>{queried++;return [{species:1,selectionKey:'form:one',occurrenceKey:'fire:one',name:'one'}]}},cardSelectionKeys:id=>[id],rankingError:'',notify:()=>{}};vm.createContext(c);vm.runInContext(html.slice(begin,end),c);
 A.deepEqual(Array.from(c.results(),x=>x.id),[1,4]);c.search.value='charmander';A.deepEqual(Array.from(c.results(),x=>x.id),[4]);A.equal(queried,0);
 c.search.value='bestfire';c.S.mainMode.evo=true;A.deepEqual(Array.from(c.results(),x=>x.id),['form:one'],'Evolution does not expand ranked results');
 c.S.mainMode.selected=true;A.equal(c.results().length,0);main['form:one']='include';A.equal(c.results().length,1);

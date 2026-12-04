@@ -87,7 +87,73 @@ async function checkMobileFrames(browser){
  await assertSolidCorner();
  await narrow.close();
 }
+async function checkMiscellaneousForms(browser){
+ const page=await browser.newPage({viewport:{width:320,height:844},hasTouch:true});
+ const errors=[];
+ page.on('pageerror',error=>errors.push(error.message));
+ await page.goto('file://'+path.resolve('index.html'),{waitUntil:'domcontentloaded'});
+ const search=page.locator('#search');
+ const output=page.locator('#output');
+ const card=id=>page.locator('#grid > [data-pokemon-id="'+id+'"]');
+ const picker=page.getByRole('dialog');
+ const clear=async()=>{
+  await page.getByRole('button',{name:'NONE',exact:true}).tap();
+  await page.waitForFunction(()=>document.querySelector('#output').value==='');
+ };
+
+ await search.fill('rotom');
+ await card(479).tap();
+ A.equal(await picker.locator('.card').count(),5);
+ const more=picker.getByRole('button',{name:'Show more Rotom forms'});
+ const row=picker.locator('.tts-form-segment');
+ A.equal(await row.evaluate(e=>e.scrollLeft),0);
+ await more.tap();
+ A((await row.evaluate(e=>e.scrollLeft))>0);
+ await more.tap();
+ await picker.getByRole('button',{name:'Rotom (Mow)',exact:true}).tap();
+ A.equal(await picker.count(),0);
+ A.equal(await output.inputValue(),'rotom&grass');
+ A.equal(await card(479).getAttribute('aria-pressed'),'true');
+ await card(479).tap();
+ A.equal(await card(479).getAttribute('aria-pressed'),'false','A selected alternate must not mark the expanded base selected');
+ await page.keyboard.press('Escape');
+ await clear();
+
+ await search.fill('castform');
+ await card(351).tap();
+ A.equal(await card(351).locator('.name').textContent(),'Normal');
+ await card(351).tap();
+ A.equal(await output.inputValue(),'castform&normal');
+ A.equal(await card(351).locator('.name').textContent(),'Castform');
+ await page.getByRole('switch',{name:'SELECTED',exact:true}).tap();
+ A.equal(await card(351).count(),1);
+ await clear();
+ A.equal(await output.inputValue(),'');
+ await card(351).tap();
+ await picker.getByText('Sunny',{exact:true}).tap();
+ await search.fill('wormadam');
+ await card(413).tap();
+ await picker.getByText('Trash',{exact:true}).tap();
+ const terms=await output.inputValue();
+ A(terms.includes('castform')&&terms.includes('wormadam')&&terms.includes('fire')&&terms.includes('steel'));
+ await search.fill('castform,wormadam');
+ await clear();
+
+ await search.fill('mewtwo');
+ await card(150).tap();
+ await picker.getByText('Armored',{exact:true}).tap();
+ A.equal(await output.inputValue(),'mewtwo&costume');
+ await clear();
+ await search.fill('burmy');
+ await card(412).tap();
+ A.equal(await picker.count(),0);
+ A.equal(await output.inputValue(),'burmy');
+ A.deepEqual(errors,[]);
+ await page.close();
+ console.log('PASS exact base and miscellaneous form selection, narrow form scrolling, combined queries, and unsearchable form hiding');
+}
 module.exports=async browser=>{
+ await checkMiscellaneousForms(browser);
  await checkMobileFrames(browser);
  for(const width of [320,390,844,1280]){
   const page=await browser.newPage({viewport:{width,height:844},hasTouch:true});const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -230,7 +296,9 @@ module.exports=async browser=>{
   await page.getByRole('switch',{name:'SELECTED',exact:true}).click();A.equal(await anchor.count(),1);await page.getByRole('switch',{name:'SELECTED',exact:true}).click();
   await anchor.click();await anchor.click();state=await page.evaluate(()=>({...TTS.state.main}));A.equal(state['6'],'include');A.equal(await picker.count(),0);
   await page.getByRole('switch',{name:'EXCLUDE',exact:true}).click();await anchor.click();await picker.locator('[data-selection-key="form:deck/charizard_mega_y"]').click();A.equal(await page.evaluate(()=>TTS.state.main['form:deck/charizard_mega_y']),'exclude');
-  await search.fill('deoxys');await page.locator('#grid > [data-pokemon-id="386"]').click();A.deepEqual(await page.locator('.tts-form-picker .name').allTextContents(),['Attack','Defense','Speed']);await page.keyboard.press('Escape');
+  await search.fill('deoxys');await page.locator('#grid > [data-pokemon-id="386"]').click();
+  A.equal(await page.locator('.tts-form-picker').count(),0,'Deoxys stays selectable as a species');
+  A.equal(await page.evaluate(()=>TTS.state.main[386]),'exclude');
   await search.fill('pikachu');
   const pikachu=page.locator('#grid > [data-pokemon-id="25"]');
   await pikachu.click();
@@ -288,3 +356,4 @@ module.exports=async browser=>{
 };
 
 module.exports.checkMobileFrames=checkMobileFrames;
+module.exports.checkMiscellaneousForms=checkMiscellaneousForms;
