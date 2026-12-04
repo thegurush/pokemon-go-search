@@ -63,7 +63,7 @@
       ]
     }
   ],
-  "checkedUTC": "2026-12-04T02:08:00.346699+00:00",
+  "checkedUTC": "2026-12-04T21:10:33.909686+00:00",
   "dateCutoffExclusive": "2026-12-04",
   "count": 960,
   "added": [],
@@ -72,101 +72,7 @@
   "forms": {
     "count": 201,
     "status": "checked",
-    "added": [
-      {
-        "key": "clefable_mega",
-        "species": 36,
-        "name": "Clefable (Mega)",
-        "shadow": false,
-        "released": true,
-        "releaseEvidence": [
-          {
-            "source": "PvPoke",
-            "id": "clefable_mega",
-            "released": true,
-            "sha256": "1891ff078e9affde57b528676508fc3586d4a992858382adba0a917f2585ae4e"
-          }
-        ],
-        "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10278.png",
-        "search": {
-          "terms": [
-            "36",
-            "!shadow"
-          ],
-          "accuracy": "partial",
-          "limitation": "Species and Shadow status only; other forms may also match."
-        },
-        "upstreamForm": "Mega",
-        "sourceTypes": [
-          "fairy",
-          "flying"
-        ],
-        "reviewed": false,
-        "availabilitySource": "pvpoke"
-      },
-      {
-        "key": "sliggoo_hisuian",
-        "species": 705,
-        "name": "Sliggoo (Hisuian)",
-        "shadow": false,
-        "released": true,
-        "releaseEvidence": [
-          {
-            "source": "PvPoke",
-            "id": "sliggoo_hisuian",
-            "released": true,
-            "sha256": "1891ff078e9affde57b528676508fc3586d4a992858382adba0a917f2585ae4e"
-          }
-        ],
-        "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10241.png",
-        "search": {
-          "terms": [
-            "705",
-            "!shadow"
-          ],
-          "accuracy": "partial",
-          "limitation": "Species and Shadow status only; other forms may also match."
-        },
-        "upstreamForm": "Hisuian",
-        "sourceTypes": [
-          "dragon",
-          "steel"
-        ],
-        "reviewed": false,
-        "availabilitySource": "pvpoke"
-      },
-      {
-        "key": "goodra_hisuian",
-        "species": 706,
-        "name": "Goodra (Hisuian)",
-        "shadow": false,
-        "released": true,
-        "releaseEvidence": [
-          {
-            "source": "PvPoke",
-            "id": "goodra_hisuian",
-            "released": true,
-            "sha256": "1891ff078e9affde57b528676508fc3586d4a992858382adba0a917f2585ae4e"
-          }
-        ],
-        "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10242.png",
-        "search": {
-          "terms": [
-            "706",
-            "!shadow"
-          ],
-          "accuracy": "partial",
-          "limitation": "Species and Shadow status only; other forms may also match."
-        },
-        "upstreamForm": "Hisuian",
-        "sourceTypes": [
-          "dragon",
-          "steel"
-        ],
-        "reviewed": false,
-        "availabilitySource": "pvpoke"
-      }
-    ],
+    "added": [],
     "held": []
   }
 }
