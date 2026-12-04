@@ -1,6 +1,9 @@
 'use strict';
 const fs=require('fs'),A=require('assert/strict');
 module.exports=function restore(html){
+ for(const [before,after] of JSON.parse(fs.readFileSync('tests/v88-edits.json','utf8')).reverse()){
+  A.equal(html.split(after).length-1,1,'V88 edit missing or duplicated');html=html.replace(after,before);
+ }
  for(const [before,after] of JSON.parse(fs.readFileSync('tests/v87-edits.json','utf8')).reverse()){
   A.equal(html.split(after).length-1,1,'V87 edit missing or duplicated');html=html.replace(after,before);
  }
@@ -26,6 +29,11 @@ module.exports=function restore(html){
   A.equal(html.split(after).length-1,1,'V80 edit missing or duplicated');html=html.replace(after,before);
  }
  for(const [before,after] of JSON.parse(fs.readFileSync('tests/v79-edits.json','utf8')).reverse()){
+  if(after.startsWith('const TTSSelectableForms=')){
+   const catalog=/^const TTSSelectableForms=\[.*\];$/gm;
+   A.equal([...html.matchAll(catalog)].length,1,'Expected one embedded form catalog');
+   html=html.replace(catalog,()=>after.split('\n')[0]);
+  }
   A.equal(html.split(after).length-1,1,'V79 approved edit missing or duplicated: '+after.slice(0,70));html=html.replace(after,before);
  }
  return html;

@@ -44,8 +44,11 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),cp=
   const tr=await toolbar.boundingBox(),out=await visibleOutput.boundingBox();assert(tr&&out,'Footer tray and visible string preview must have layout boxes');assert(tr.y+tr.height<=out.y);assert(tr.x>=0&&tr.x+tr.width<=width);
   await p.locator('[data-pokemon-id="1"]').click();assert(!(await toolbar.isVisible()));
   const ids=async q=>{await p.locator('#search').fill(q);return p.locator('#grid .card').evaluateAll(es=>es.map(e=>+e.dataset.pokemonId).sort((a,b)=>a-b));};
-  const mega=await ids('mega');assert(mega.includes(6));assert(!mega.includes(4));assert(!mega.includes(154));assert(!mega.includes(382));
-  assert.deepEqual(await ids('primal'),[382,383]);assert.deepEqual(await ids('mega&water'),[9,80,121,130,260,319,658]);
+  const mega=await ids('mega');assert(mega.includes(6));assert(mega.includes(36));assert(!mega.includes(4));assert(!mega.includes(382));
+  const primal=await ids('primal');assert(primal.includes(382)&&primal.includes(383));
+  const water=await ids('water');
+  assert.deepEqual(await ids('mega&water'),mega.filter(id=>water.includes(id)));
+  if(file==='tests/future.html')assert(mega.includes(160),'Future water-type Mega enters deck search');
   await ids('mega&charizard');await p.locator('#grid [data-pokemon-id="6"]').click();await p.locator('#grid [data-pokemon-id="6"]').click();await p.getByRole('switch',{name:'EVOLUTION',exact:true}).click();assert.deepEqual(await ids('mega&charizard'),[4,5,6]);
   await p.getByRole('switch',{name:'EVOLUTION',exact:true}).click();await p.locator('#grid [data-pokemon-id="6"]').click();await p.locator('#grid [data-pokemon-id="6"]').click();await ids('');
   await p.locator('#tts-start').click();
@@ -140,6 +143,24 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),cp=
  console.log('PASS current and simulated future background-only surfaces, preserved geometry, expanded/collapsed headers, four viewport sizes');
  await require('./ranking-browser.cjs')(b);
  await require('./ranking-real-browser.cjs')(b);
+ for(const [file,query,id,form] of [
+  ['index.html','mega&clefable',36,'Mega'],
+  ['tests/future.html','necrozma',800,'Ultra']
+ ]){
+  const {page:p,errors}=await load(file);
+  await p.locator('#search').fill(query);
+  const anchor=p.locator('#grid > [data-pokemon-id="'+id+'"]');
+  assert.equal(await anchor.count(),1);
+  await anchor.tap();
+  const picker=p.getByRole('dialog',{name:(id===36?'Clefable':'Necrozma')+' forms'});
+  await picker.getByText(form,{exact:true}).tap();
+  assert.equal(await picker.count(),0);
+  const output=await p.locator('#output').inputValue();
+  assert.equal(output,id===36?'clefable&megaevolve':'necrozma');
+  assert.deepEqual(errors,[]);
+  await p.close();
+ }
+ console.log('PASS released Mega Clefable and simulated future Ultra Necrozma browser selection');
  await require('./v79-browser.cjs')(b);
  await b.close();
 })().catch(e=>{console.error(e);process.exit(1)});

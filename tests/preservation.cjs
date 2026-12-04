@@ -46,14 +46,21 @@ for(const html of [current,future]){
  const cards=JSON.parse(html.match(/const POKEMON=(\[.*?\]);/s)[1]);
  const meta=JSON.parse(html.match(/const TTS_META=(\{.*?\});/s)[1]);
  const state={mainMode:{},filterMode:{},main:{}};
- const query={value:''};const c={POKEMON:cards,TTS_META:meta,S:state,search:query,availableForms:()=>[],norm:s=>s.toLowerCase()};vm.createContext(c);
+ const query={value:''};const c={POKEMON:cards,TTS_META:meta,TTSSelectableForms:JSON.parse(html.match(/const TTSSelectableForms=(.*);\n/)[1]),S:state,search:query,availableForms:()=>[],norm:s=>s.toLowerCase()};vm.createContext(c);
  vm.runInContext(html.match(/const TYPES=\[.*?\];/)[0]+html.slice(html.indexOf('// V77 saved search roster:'),html.indexOf("let badgeKey=")),c);
  const ids=q=>{query.value=q;return Array.from(c.results(),p=>p.id).sort((a,b)=>a-b);};
- const mega=ids('mega');assert(mega.includes(6));assert(!mega.includes(4));assert(!mega.includes(154));assert(!mega.includes(469));assert(!mega.includes(36));assert(!mega.includes(382));assert(!mega.includes(383));
- assert.deepEqual(ids('primal'),[382,383]);assert.deepEqual(ids('PRIMAL'),[382,383]);
- assert.deepEqual(ids('mega&water'),[9,80,121,130,260,319,658]);
+ const mega=ids('mega'),primal=ids('primal');
+ assert(mega.includes(6));assert(!mega.includes(4));assert(mega.includes(36));assert(!mega.includes(382));assert(!mega.includes(383));
+ assert(primal.includes(382)&&primal.includes(383));assert.deepEqual(ids('PRIMAL'),primal);
+ for(const form of c.TTSSelectableForms){
+  if(/\(Mega(?: [XYZ])?\)$/.test(form.name))assert(mega.includes(form.species),form.key);
+  if(/\(Primal\)$/.test(form.name))assert(primal.includes(form.species),form.key);
+ }
+ const waterMegas=ids('mega&water');
+ for(const id of [9,80,121,130,260,319,658])assert(waterMegas.includes(id));
+ assert.deepEqual(waterMegas,mega.filter(id=>meta[id].types.includes('water')));
  assert.deepEqual(ids('mega&6'),mega.filter(id=>String(id).includes('6')));
- assert.deepEqual(ids('mega,primal'),[...mega,382,383].sort((a,b)=>a-b));
+ assert.deepEqual(ids('mega,primal'),[...new Set([...mega,...primal])].sort((a,b)=>a-b));
  assert.deepEqual(ids('meganium'),[154]);assert.deepEqual(ids('mega&charmander'),[]);
  state.mainMode.evo=true;assert.deepEqual(ids('mega&charizard'),[4,5,6]);state.mainMode.evo=false;
  state.mainMode.selected=true;state.main={6:'include',382:'exclude'};assert.deepEqual(ids('mega'),[6]);state.mainMode.exclude=true;assert.deepEqual(ids('primal'),[382]);

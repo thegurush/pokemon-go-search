@@ -68,11 +68,11 @@ function create(snapshot){
    }
   }else if(form.key==='zacian_crowned_sword'||form.key==='zamazenta_crowned_shield'){
    terms.push(form.species===888?'@behemoth blade':'@behemoth bash');
-  }else if(/^Mega(?: [XY])?$|^Primal$/.test(sourceForm||'')){
+  }else if(/^Mega(?: [XYZ])?$|^Primal$/.test(sourceForm||'')){
    terms.push('megaevolve');
    if(form.species===80)terms.push('!galar');
    limitation='Only specimens currently eligible to transform match.';
-   if(/ [XY]$/.test(sourceForm))limitation+=' The Mega branches cannot be separated.';
+   if(/ [XYZ]$/.test(sourceForm))limitation+=' The Mega branches cannot be separated.';
   }else if(form.key==='shaymin_sky'){
    terms.push('flying');
   }else return {...form,search:{...form.search,

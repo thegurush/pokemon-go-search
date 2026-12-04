@@ -1,7 +1,25 @@
 const A=require('assert/strict'),fs=require('fs'),R=require('../rankings/core.cjs');
 const forms=require('../data/selectable-forms.json'),roster=require('../rankings/refresh-inputs/roster.json');R.validateForms(forms);
 A(forms.length>0);A(forms.every(f=>!f.shadow&&f.released&&f.releaseEvidence.length));
-for(const f of forms)A.deepEqual(f,roster.forms.find(x=>x.key===f.key),'Catalog must retain reviewed source metadata');
+const reviewed=new Map(roster.forms.map(f=>[f.key,f]));
+const sprites=new Set();
+for(const f of forms){
+ if(!f.availabilitySource){
+  A.deepEqual(f,reviewed.get(f.key),'Catalog must retain reviewed source metadata');
+  sprites.add(f.sprite);
+  continue;
+ }
+ A.equal(f.availabilitySource,'pvpoke');
+ A.equal(f.reviewed,false);
+ A.equal(f.releaseEvidence.length,1);
+ const [evidence]=f.releaseEvidence;
+ A.equal(evidence.source,'PvPoke');A.equal(evidence.id,f.key);A.equal(evidence.released,true);
+ A.match(evidence.sha256,/^[a-f0-9]{64}$/);
+ A.match(f.sprite,/\/sprites\/pokemon\/[1-9][0-9]*\.png$/);
+ A(!sprites.has(f.sprite),'New form must have its own art');
+ sprites.add(f.sprite);
+}
+A(forms.some(f=>f.key==='clefable_mega'),'Released Mega Clefable belongs in the deck');
 const html=fs.readFileSync('index.html','utf8');A.deepEqual(JSON.parse(html.match(/const TTSSelectableForms=(.*);\n/)[1]),forms);
 const snapshot=require('../data/attacker-rankings.json'),session=require('../rankings/session.cjs').create({...snapshot,forms:[...new Map([...forms,...snapshot.forms].map(f=>[f.key,f])).values()]});
 for(const f of forms){const id='form:deck/'+f.key;A.equal(session.formForTarget(id).species,f.species);const text=R.stringify(session.identify(id).ast);A(!/@[123]|!shadow/.test(text));A(text.includes(String(f.species)));}
@@ -10,6 +28,7 @@ const expected={
  moltres_galarian:'146&galar',articuno_galarian:'144&galar',zapdos_galarian:'145&galar',
  slowpoke_galarian:'79&galar',tauros_aqua:'128&paldea&water',
  zacian_crowned_sword:'888&@behemoth blade',zamazenta_crowned_shield:'889&@behemoth bash',
+ clefable_mega:'36&megaevolve',
  charizard_mega_x:'6&megaevolve',groudon_primal:'383&megaevolve'
 };
 for(const [key,query] of Object.entries(expected)){
