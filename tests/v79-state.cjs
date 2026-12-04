@@ -1,11 +1,15 @@
 const fs=require('fs'),vm=require('vm'),A=require('assert/strict');const html=fs.readFileSync('index.html','utf8');
 const forms=JSON.parse(html.match(/const TTSSelectableForms=(.*);\n/)[1]);
 const state={main:{},mainMode:{},filterMode:{},builder:null};let closes=0,refreshes=0;
-const c={S:state,TTSSelectableForms:forms,POKEMON:JSON.parse(html.match(/const POKEMON=(\[.*?\]);/s)[1]),closeFormPicker:()=>closes++,refresh:()=>refreshes++,selectedCount:scope=>scope?state.builder.filter.scope.length:Object.keys(state.main).length,resetEmptySelected:()=>{}};
+const c={S:state,TTSSelectableForms:forms,TTSRankingSession:require('../rankings/session.cjs'),POKEMON:JSON.parse(html.match(/const POKEMON=(\[.*?\]);/s)[1]),closeFormPicker:()=>closes++,refresh:()=>refreshes++,selectedCount:scope=>scope?state.builder.filter.scope.length:Object.keys(state.main).length,resetEmptySelected:()=>{}};
 vm.createContext(c);
 for(const [start,end] of [['function shortFormName(', 'function closeFormPicker('],['function chooseCard(', 'function openFormPicker(']])vm.runInContext(html.slice(html.indexOf(start),html.indexOf(end)),c);
 const x={id:'form:charizard_mega_x'},y={id:'form:charizard_mega_y'};c.chooseCard(x);c.chooseCard(y);A.deepEqual(Object.keys(state.main).sort(),[x.id,y.id]);c.chooseCard(x);A.deepEqual(Object.keys(state.main),[y.id]);A.equal(closes,3);
 state.mainMode.exclude=true;c.chooseCard(y);A.equal(state.main[y.id],'exclude');c.chooseCard(y);A.equal(Object.keys(state.main).length,0);
 state.visit={};state.builder={filter:{scope:[]}};c.chooseCard(x);c.chooseCard(y);c.chooseCard(x);A.deepEqual(Array.from(state.builder.filter.scope),[y.id]);
-A.equal(c.shortFormName({species:6,name:'Charizard (Mega X)'}),'Mega X');A.equal(c.shortFormName({species:150,name:'Mewtwo (Shadow)'}),'Mewtwo (Shadow)');A.equal(c.availableForms(386).length,3);
+A.equal(c.shortFormName({species:6,name:'Charizard (Mega X)'}),'Mega X');A.equal(c.shortFormName({species:150,name:'Mewtwo (Shadow)'}),'Mewtwo (Shadow)');A.equal(c.availableForms(386).length,0);
+A.equal(c.availableForms(412).length,0);
+A.equal(c.availableForms(479).length,5);
+A(c.cardSelectionKeys(351).includes('form:deck/base/351'));
+A(c.cardSelectionKeys(386).includes('form:deoxys_speed'));
 console.log('PASS V79 actual selection handlers: main/scope multi-selection, deselect/exclude, close after every choice, naming and full alternate roster');
