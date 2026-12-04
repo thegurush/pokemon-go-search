@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validated, additive species update from independent release sources. Fails closed before publication."""
+"""Validated, additive species and battle-form availability updates."""
 import argparse, csv, datetime as dt, hashlib, html, json, math, re, unicodedata, struct, zlib
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -38,13 +38,17 @@ def parse_release_source(kind, payload, today):
             states[pid] = {'id': pid, 'name': name, 'eligible': day < today, 'released': day.isoformat()}
     return states
 
+def download(url):
+    with urlopen(Request(url, headers={'User-Agent': 'TapToSearchAvailabilityUpdater/2.0'}), timeout=45) as response:
+        data = response.read(5_000_001)
+    if len(data) > 5_000_000:
+        raise ValueError('Source response too large')
+    return data
+
+
 def collect_releases(today, existing, fetch=None):
-    def download(url):
-        with urlopen(Request(url, headers={'User-Agent': 'TapToSearchAvailabilityUpdater/2.0', 'Accept': 'application/json'}), timeout=45) as response:
-            data = response.read(5_000_001)
-        if len(data) > 5_000_000: raise ValueError('Source response too large')
-        return data
     fetch = fetch or download
+    form_feed = None
     valid = {}; audit = []
     for kind, url in SOURCES.items():
         entry = {'source': kind, 'url': url}
@@ -57,6 +61,8 @@ def collect_releases(today, existing, fetch=None):
             entry.update(status='ok', species=len(positive), sha256=hashlib.sha256(raw).hexdigest())
             if kind == 'dated': entry['snapshotDate'] = payload['date']
             valid[kind] = states
+            if kind == 'pvpoke':
+                form_feed = (payload['pokemon'], entry['sha256'])
         except (ValueError, KeyError, TypeError, OSError) as error:
             entry.update(status='unavailable', error=str(error))
             print('WARNING: '+kind+': '+str(error))
@@ -71,7 +77,7 @@ def collect_releases(today, existing, fetch=None):
             item['confirmedBy'] = confirmations
             released[pid] = item
             if negatives: disagreements.append({'id': pid, 'confirmedBy': confirmations, 'notConfirmedBy': negatives})
-    return released, {'sources': audit, 'disagreements': disagreements}
+    return released, {'sources': audit, 'disagreements': disagreements}, form_feed
 
 
 def parse(source, today):
@@ -175,18 +181,107 @@ def validate_png(data):
         if img.convert('RGBA').getchannel('A').getbbox() is None: raise ValueError('Empty sprite')
 
 
+POKEAPI_POKEMON = 'https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon.csv'
+SPRITE_ROOT = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/'
+REGIONAL_IDS = {'alolan': 'alola', 'galarian': 'galar', 'hisuian': 'hisui', 'paldean': 'paldea'}
+
+
+def form_identifier(key):
+    return '-'.join(REGIONAL_IDS.get(part, part) for part in key.split('_'))
+
+
+def battle_profile(row):
+    stats = row.get('baseStats', {})
+    types = row.get('types', [])
+    if not isinstance(stats, dict) or not all(type(stats.get(stat)) is int and stats[stat] > 0 for stat in ('atk', 'def', 'hp')):
+        return None
+    if not isinstance(types, list) or not 1 <= len(types) <= 2 or any(t not in TYPES and t != 'none' for t in types):
+        return None
+    return stats, set(types) - {'none'}
+
+
+def collect_forms(deck, existing, form_feed, pokemon_csv, fetch=None):
+    """Add positively released, independently identifiable battle variants."""
+    if form_feed is None:
+        return [], []
+    fetch = fetch or download
+    rows, digest = form_feed
+    names = {row['id']: row['name'] for row in deck}
+    bases = {r['dex']: r for r in rows if r['speciesName'].casefold() == names.get(r['dex'], '').casefold()}
+    keys = {f['key'] for f in existing}
+    sprites = {f['sprite'] for f in existing}
+    local = {r['identifier']: r for r in csv.DictReader(pokemon_csv.splitlines())}
+    remote = None
+    added, held = [], []
+    for row in sorted(rows, key=lambda r: (r['dex'], r['speciesId'])):
+        dex, key = row['dex'], row['speciesId']
+        if not row['released'] or dex not in names or dex == 25 or key in keys or 'shadow' in key.split('_'):
+            continue
+        # A source row also needs a specific battle identity. Appearance-only
+        # variants, costumes, and aliases of the base card never auto-publish.
+        tags = row.get('tags', [])
+        label = re.fullmatch(r"(.+) \(([A-Za-z0-9][A-Za-z0-9 .’-]*)\)", row['speciesName'])
+        if not label or any(tag in tags for tag in ('costume', 'shadow')) or any(part in key.split('_') for part in ('costume', 'cosplay')):
+            continue
+        if not re.fullmatch(r'[a-z0-9]+(?:_[a-z0-9]+)*', key):
+            continue
+        if label[1].casefold() != names[dex].casefold():
+            continue
+        name = label[2]
+        base = bases.get(dex)
+        profile = battle_profile(row)
+        base_profile = battle_profile(base) if base else None
+        if not profile or not base_profile or profile == base_profile:
+            continue
+        identifier = form_identifier(key)
+        asset = local.get(identifier)
+        if not asset:
+            if remote is None:
+                try:
+                    remote = {r['identifier']: r for r in csv.DictReader(fetch(POKEAPI_POKEMON).decode().splitlines())}
+                except (ValueError, KeyError, OSError) as error:
+                    print('WARNING: PokéAPI form mapping: '+str(error))
+                    remote = {}
+            asset = remote.get(identifier)
+        if not asset or asset.get('species_id') != str(dex) or asset.get('is_default') != '0' or not re.fullmatch(r'[1-9][0-9]*', asset.get('id') or ''):
+            held.append({'key': key, 'reason': 'No exact alternate-form sprite identifier'})
+            continue
+        sprite = SPRITE_ROOT + asset['id'] + '.png'
+        if sprite in sprites:
+            continue
+        if len(added) == 30:
+            raise ValueError('Unexpectedly large form update; manual review required')
+        try:
+            validate_png(fetch(sprite))
+        except (ValueError, OSError, SyntaxError) as error:
+            held.append({'key': key, 'reason': 'Sprite validation failed: '+str(error)})
+            continue
+        added.append({
+            'key': key, 'species': dex, 'name': f'{names[dex]} ({name})', 'shadow': False, 'released': True,
+            'releaseEvidence': [{'source': 'PvPoke', 'id': key, 'released': True, 'sha256': digest}],
+            'sprite': sprite,
+            'search': {'terms': [str(dex), '!shadow'], 'accuracy': 'partial',
+                       'limitation': 'Species and Shadow status only; other forms may also match.'},
+            'upstreamForm': name, 'sourceTypes': row['types'], 'reviewed': False,
+            'availabilitySource': 'pvpoke',
+        })
+        sprites.add(sprite)
+    return added, held
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--html',required=True,type=Path);p.add_argument('--source-file',type=Path);p.add_argument('--today',default=dt.datetime.now(dt.timezone.utc).date().isoformat());args=p.parse_args()
     root=Path(__file__).resolve().parent.parent
     text=args.html.read_text()
     current=json.loads(re.search(r'const POKEMON=(\[.*?\]);',text,re.S)[1]); ids={p['id'] for p in current}
     validate_data(current, extract(text,'TTS_META'))
+    form_feed = None
     if args.source_file:
         source=args.source_file.read_text()
         released=parse(source,dt.date.fromisoformat(args.today))
         audit={'sources':[{'source':'legacy-fixture','sha256':hashlib.sha256(source.encode()).hexdigest()}], 'disagreements':[]}
     else:
-        released,audit=collect_releases(dt.date.fromisoformat(args.today),ids)
+        released,audit,form_feed=collect_releases(dt.date.fromisoformat(args.today),ids)
     if len(set(released)&ids)<len(ids)*0.98:raise ValueError('Release table lost substantial baseline coverage')
     new=[released[i] for i in sorted(set(released)-ids)]
     with (root/'data/pokemon_species.csv').open() as f:
@@ -206,10 +301,20 @@ def main():
     meta.update({str(k):v for k,v in metadata({x['id'] for x in new},root).items()})
     validate_data(combined,meta)
     output=replace_one(replace_one(text,'POKEMON',combined),'TTS_META',meta)
-    report={**audit,'checkedUTC':dt.datetime.now(dt.timezone.utc).isoformat(),'dateCutoffExclusive':args.today,'count':len(combined),'added':new,'retainedWithoutConfirmation':sorted(ids-set(released)),'policy':'Additive species only. Either valid source confirms release; disagreements do not veto. Dated releases require the following UTC day. Preserve existing entries; no duplicate form cards.'}
+    form_path = root/'data/selectable-forms.json'
+    catalog = json.loads(form_path.read_text())
+    if catalog != extract(text, 'TTSSelectableForms'):
+        raise ValueError('Form catalog and embedded data disagree')
+    new_forms, held_forms = collect_forms(combined, catalog, form_feed, (root/'data/pokemon.csv').read_text())
+    if new_forms:
+        catalog.extend(new_forms)
+        output = replace_one(output, 'TTSSelectableForms', catalog)
+    report={**audit,'checkedUTC':dt.datetime.now(dt.timezone.utc).isoformat(),'dateCutoffExclusive':args.today,'count':len(combined),'added':new,'retainedWithoutConfirmation':sorted(ids-set(released)),'policy':'Additive species and battle forms. Either valid source confirms species; dated releases require the following UTC day. New forms require a positive PvPoke form flag and validated alternate art.','forms':{'count':len(catalog),'status':'checked' if form_feed else 'source unavailable','added':new_forms,'held':held_forms}}
     # All validation has passed before any output is replaced.
     tmp=args.html.with_suffix('.tmp');tmp.write_text(output);tmp.replace(args.html)
     (root/'data/pokemon_available.json').write_text(json.dumps(combined,indent=2)+'\n')
     (root/'data/availability-check.json').write_text(json.dumps(report,indent=2)+'\n')
+    if new_forms:
+        form_path.write_text(json.dumps(catalog,indent=2)+'\n')
     print(json.dumps(report,indent=2))
 if __name__=='__main__':main()

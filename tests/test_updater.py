@@ -52,7 +52,6 @@ class Tests(unittest.TestCase):
    run([{'id':pid,'name':names[pid]}],png.getvalue())
    updated=page.read_text();self.assertEqual(len(u.extract(updated,'POKEMON')),len(deck)+1)
    prior=u.extract(original,'TTS_META');after=u.extract(updated,'TTS_META');self.assertTrue(all(after[k]==v for k,v in prior.items()))
-   (ROOT/'tests/future.html').write_text(updated)
  def test_safe_replace(self):
   with self.assertRaises(ValueError):u.replace_one('const POKEMON=[];const POKEMON=[];','POKEMON',[])
 if __name__=='__main__':unittest.main()
