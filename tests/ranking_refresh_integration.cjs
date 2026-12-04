@@ -8,7 +8,7 @@ const git=(...args)=>cp.execFileSync('git',args,{encoding:'utf8',stdio:['ignore'
 try{
  const clone=path.join(tmp,'source'),root=path.join(tmp,'app');git('clone','--shared',data,clone);git('-C',clone,'checkout','--detach',PINS.data);
  git('-C',clone,'config','user.name','Offline refresh test');git('-C',clone,'config','user.email','test@example.invalid');
- fs.mkdirSync(path.join(root,'data'),{recursive:true});fs.copyFileSync('index.html',path.join(root,'index.html'));fs.copyFileSync('data/attacker-rankings.json',path.join(root,'data/attacker-rankings.json'));
+ fs.mkdirSync(path.join(root,'data'),{recursive:true});fs.copyFileSync('index.html',path.join(root,'index.html'));fs.copyFileSync('data/attacker-rankings.json',path.join(root,'data/attacker-rankings.json'));fs.copyFileSync('data/selectable-forms.json',path.join(root,'data/selectable-forms.json'));
  refresh({site,data:clone,root});
  const beforeHtml=fs.readFileSync(path.join(root,'index.html'),'utf8'),before=JSON.parse(fs.readFileSync(path.join(root,'data/attacker-rankings.json')));
  const movesPath=path.join(clone,'pogo_fm.json'),moves=JSON.parse(fs.readFileSync(movesPath)),move=moves.find(m=>m.name==='Incinerate');A(move);move.power+=1;
@@ -18,8 +18,10 @@ try{
  A.equal(E.strip(beforeHtml),E.strip(afterHtml),'Refresh must only replace saved ranking data');A(after.sources.some(s=>s.url.includes(report.revision)),'New data provenance must be recorded');
  cp.execFileSync(process.execPath,[path.resolve('tests/ranking_real.cjs')],{cwd:root,stdio:'pipe'});
  const saved=fs.readFileSync(path.join(root,'data/attacker-rankings.json'));
- moves.push({...move,id:99999,name:'Unknown future move'});fs.writeFileSync(movesPath,JSON.stringify(moves));git('-C',clone,'add','pogo_fm.json');git('-C',clone,'commit','-m','Simulate unreviewed new move');
- A.throws(()=>refresh({site,data:clone,root}),/require review/);
+ const pokemonPath=path.join(clone,'pogo_pkm.min.json'),pokemon=JSON.parse(fs.readFileSync(pokemonPath));
+ pokemon.find(r=>r.id===36&&r.form==='Normal').fm.push('Missing future move');fs.writeFileSync(pokemonPath,JSON.stringify(pokemon));
+ git('-C',clone,'add','pogo_pkm.min.json');git('-C',clone,'commit','-m','Simulate a move missing from the source catalog');
+ A.throws(()=>refresh({site,data:clone,root}),/Unlisted move/);
  A.equal(fs.readFileSync(path.join(root,'index.html'),'utf8'),afterHtml);A(fs.readFileSync(path.join(root,'data/attacker-rankings.json')).equals(saved));
- console.log('PASS full refresh: numeric move change recalculates rankings, preserves UI, updates provenance and compiles all groups; unknown move preserves both outputs');
+ console.log('PASS full refresh: numeric move change recalculates rankings, preserves UI, updates provenance and compiles all groups; missing move preserves both outputs');
 }finally{fs.rmSync(tmp,{recursive:true,force:true});}

@@ -15,25 +15,22 @@ query accepts the charged move in either slot without requiring an unlock.
 
 `node rankings/refresh.cjs CALCULATOR_CHECKOUT DATA_CHECKOUT`
 
-Calculator code is fixed to eef2ddbb822bae0c0f4f5060115aef39dbea091a. Data is read
-from a clean, identified Git commit. Its baseline is
-e88e23950e58968f2283625a6fdd65506195796d. Only numeric stat/move balance changes
-within the reviewed schema are admitted automatically. New or removed records,
-changed types, release flags, move pools, Elite eligibility, or diverging
-cosmetic profiles stop the refresh for review. This is not an unrestricted
-new-form importer. Missing metadata is never invented.
+Calculator code is pinned to eef2ddbb822bae0c0f4f5060115aef39dbea091a. The
+refresh reads current Pokémon and move data from a clean Git checkout, checks
+its shape and move references, and recalculates from every eligible moveset.
+Existing reviewed identities must still be released and match their types.
 
-The proposed daily-rankings.yml runs daily at 12:57 UTC and supports manual runs.
-It validates source inputs, recalculates complete eligible pairs, checks review
-evidence, builds all 38 groups, decodes resulting sprites, runs regression and
-Chromium tests, commits the result, deploys through Pages, and checks hosted HTML.
-Failures before commit preserve the repository's saved application. The shared
-Pages concurrency group serializes this with the existing species updater and
-publisher. The species updater remains separate and keeps its existing sources
-and schedule.
+New deck forms confirmed by the availability updater enter ranking calculation
+when DialgaDex reports a unique released form with the same species, form,
+and types, and the sprite decodes. A form still unconfirmed by either data
+source stays out of the rankings. Unrecognized native moveset expressions block
+publication through the existing regression checks.
 
-This workflow is packaged, not yet installed or verified on GitHub. Do not call
-ranking refresh active until its hosted manual run succeeds.
+The daily-rankings.yml workflow is scheduled at 12:57 UTC and supports manual
+runs. It recalculates all 38 ranking groups, decodes ranking sprites, runs the
+regression and Chromium tests, then publishes and verifies the hosted HTML.
+The shared Pages concurrency group serializes it with the availability updater
+and publisher.
 
 ## Known limits
 
@@ -46,7 +43,7 @@ maintainer permission or legal clearance.
 ## Tests
 
 Existing preservation, slider and browser suites include the V78 behavior.
-`node tests/ranking_refresh.cjs` checks refresh rejection boundaries.
+`node tests/ranking_refresh.cjs` checks input validation and automatic form admission.
 `node tests/ranking_refresh_integration.cjs CALCULATOR_CHECKOUT DATA_CHECKOUT`
-recalculates a simulated balance change and verifies that an unknown new move
+recalculates a simulated balance change and verifies that a move missing from the source catalog
 leaves both saved outputs intact. The simulation never modifies production data.
