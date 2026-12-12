@@ -1,9 +1,13 @@
 'use strict';
 const fs=require('fs'),A=require('assert/strict');
 module.exports=function restore(html){
- const siteIcons='<link rel="icon" href="./favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">';
+ const siteIcons='<link rel="icon" href="./favicon.ico"><link rel="icon" type="image/png" sizes="96x96" href="./favicon-96x96.png"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">';
  const title='<title>Tap to Search</title>';
- A.equal(html.split(title+siteIcons).length-1,1,'Expected both site icons in the page head');
+ A.equal(html.split(title+siteIcons).length-1,1,'Expected all site icons in the page head');
+ const pngIcon=fs.readFileSync('favicon-96x96.png');
+ A.equal(pngIcon.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+ A.equal(pngIcon.readUInt32BE(16),96);
+ A.equal(pngIcon.readUInt32BE(20),96);
  const touch=fs.readFileSync('apple-touch-icon.png');
  A.equal(touch.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
  A.equal(touch.readUInt32BE(16),180);
