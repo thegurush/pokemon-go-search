@@ -1,6 +1,23 @@
 'use strict';
 const fs=require('fs'),A=require('assert/strict');
 module.exports=function restore(html){
+ const siteIcons='<link rel="icon" href="./favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">';
+ const title='<title>Tap to Search</title>';
+ A.equal(html.split(title+siteIcons).length-1,1,'Expected both site icons in the page head');
+ const touch=fs.readFileSync('apple-touch-icon.png');
+ A.equal(touch.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+ A.equal(touch.readUInt32BE(16),180);
+ A.equal(touch.readUInt32BE(20),180);
+ const favicon=fs.readFileSync('favicon.ico');
+ A.equal(favicon.readUInt32LE(0),0x00010000);
+ A.equal(favicon.readUInt16LE(4),3);
+ for(const [i,size] of [16,32,48].entries()){
+  const offset=6+i*16;
+  A.equal(favicon[offset],size);
+  A.equal(favicon[offset+1],size);
+  A(favicon.readUInt32LE(offset+12)+favicon.readUInt32LE(offset+8)<=favicon.length);
+ }
+ html=html.replace(title+siteIcons,title);
  for(const [before,after] of JSON.parse(fs.readFileSync('tests/v90-edits.json','utf8')).reverse()){
   A.equal(html.split(after).length-1,1,'V90 edit missing or duplicated');html=html.replace(after,before);
  }
