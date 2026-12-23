@@ -6043,5 +6043,36 @@
     ],
     "reviewed": false,
     "availabilitySource": "pvpoke"
+  },
+  {
+    "key": "froslass_mega",
+    "species": 478,
+    "name": "Froslass (Mega)",
+    "shadow": false,
+    "released": true,
+    "releaseEvidence": [
+      {
+        "source": "PvPoke",
+        "id": "froslass_mega",
+        "released": true,
+        "sha256": "acd72d71f1c1fb14b923c976151c46c9fc6f509396f90d4d53fb4746873a5c82"
+      }
+    ],
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10285.png",
+    "search": {
+      "terms": [
+        "478",
+        "!shadow"
+      ],
+      "accuracy": "partial",
+      "limitation": "Species and Shadow status only; other forms may also match."
+    },
+    "upstreamForm": "Mega",
+    "sourceTypes": [
+      "ice",
+      "ghost"
+    ],
+    "reviewed": false,
+    "availabilitySource": "pvpoke"
   }
 ]
