@@ -5,7 +5,7 @@
       "url": "https://raw.githubusercontent.com/pvpoke/pvpoke/master/src/data/gamemaster.json",
       "status": "ok",
       "species": 955,
-      "sha256": "acd72d71f1c1fb14b923c976151c46c9fc6f509396f90d4d53fb4746873a5c82"
+      "sha256": "2968874458793860d8f674b6323c9914cf424e84d3e65df3119c77661ee8d1f1"
     },
     {
       "source": "dated",
@@ -63,8 +63,8 @@
       ]
     }
   ],
-  "checkedUTC": "2026-12-23T19:16:32.662430+00:00",
-  "dateCutoffExclusive": "2026-12-23",
+  "checkedUTC": "2026-12-24T19:13:29.956324+00:00",
+  "dateCutoffExclusive": "2026-12-24",
   "count": 960,
   "added": [],
   "retainedWithoutConfirmation": [],
@@ -72,39 +72,7 @@
   "forms": {
     "count": 202,
     "status": "checked",
-    "added": [
-      {
-        "key": "froslass_mega",
-        "species": 478,
-        "name": "Froslass (Mega)",
-        "shadow": false,
-        "released": true,
-        "releaseEvidence": [
-          {
-            "source": "PvPoke",
-            "id": "froslass_mega",
-            "released": true,
-            "sha256": "acd72d71f1c1fb14b923c976151c46c9fc6f509396f90d4d53fb4746873a5c82"
-          }
-        ],
-        "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10285.png",
-        "search": {
-          "terms": [
-            "478",
-            "!shadow"
-          ],
-          "accuracy": "partial",
-          "limitation": "Species and Shadow status only; other forms may also match."
-        },
-        "upstreamForm": "Mega",
-        "sourceTypes": [
-          "ice",
-          "ghost"
-        ],
-        "reviewed": false,
-        "availabilitySource": "pvpoke"
-      }
-    ],
+    "added": [],
     "held": []
   }
 }
