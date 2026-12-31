@@ -5,7 +5,7 @@
       "url": "https://raw.githubusercontent.com/pvpoke/pvpoke/master/src/data/gamemaster.json",
       "status": "ok",
       "species": 955,
-      "sha256": "67f6511d64912627327def51c12451ed7bfdd6d74878d14b19506bbb9ec53d70"
+      "sha256": "cbbcf7d7c877c1215192d3cffae3e4ce7ad7b3865e489b1efd8899532459ef78"
     },
     {
       "source": "dated",
@@ -63,8 +63,8 @@
       ]
     }
   ],
-  "checkedUTC": "2026-12-30T19:53:01.091853+00:00",
-  "dateCutoffExclusive": "2026-12-30",
+  "checkedUTC": "2026-12-31T20:10:47.056155+00:00",
+  "dateCutoffExclusive": "2026-12-31",
   "count": 960,
   "added": [],
   "retainedWithoutConfirmation": [],
